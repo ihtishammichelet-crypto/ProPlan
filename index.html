@@ -240,6 +240,22 @@
                         </div>
                     </button>
                 </div>
+
+                <!-- Lien Direct Tablette Pointeuse prêt à intégrer / copier -->
+                <div class="p-3 rounded-2xl bg-amber-500/10 border border-amber-400/25 flex items-center justify-between gap-2 text-xs">
+                    <div class="min-w-0">
+                        <span class="font-bold text-amber-300 block text-[11px]">🔗 Lien Direct Tablette Pointeuse</span>
+                        <code id="auth-kiosk-direct-url" class="text-[10px] text-slate-300 font-mono truncate block"></code>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="copyKioskDirectLink()" class="px-2.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-[11px] transition">
+                            Copier
+                        </button>
+                        <a id="auth-kiosk-open-link" href="?mode=pointeuse" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-[11px] transition">
+                            Ouvrir
+                        </a>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -302,6 +318,10 @@
                 </nav>
 
                 <div class="flex items-center gap-2">
+                    <button onclick="copyKioskDirectLink()" title="Copier le lien direct de la tablette pointeuse" class="px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/30 text-xs font-bold flex items-center gap-1.5 transition">
+                        <i data-lucide="tablet" class="w-3.5 h-3.5"></i>
+                        <span class="hidden lg:inline">Lien Pointeuse</span>
+                    </button>
                     <button id="nav-sub-btn" onclick="openSubscriptionModal()" class="px-3 py-2 rounded-xl bg-gradient-to-r from-amber-500/20 to-orange-500/20 hover:from-amber-500/30 hover:to-orange-500/30 text-amber-200 border border-amber-400/30 text-xs font-bold flex items-center gap-1.5 transition">
                         <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-300"></i>
                         <span class="hidden md:inline">Abonnement</span>
@@ -481,7 +501,12 @@
                 <!-- Colonne Gauche : Horloge & Flux -->
                 <div class="lg:col-span-5 space-y-6">
                     <div class="p-6 rounded-3xl bg-white/[0.04] border border-white/10">
-                        <span class="text-xs font-bold uppercase tracking-widest text-indigo-400">Borne Pointeuse Kiosque</span>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold uppercase tracking-widest text-indigo-400">Borne Pointeuse Kiosque</span>
+                            <button type="button" onclick="copyKioskDirectLink()" class="px-2.5 py-1 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/30 text-amber-300 font-bold text-[11px] transition">
+                                🔗 Copier lien tablette
+                            </button>
+                        </div>
                         <div id="kiosk-clock" class="font-display text-5xl font-extrabold text-white mt-2 tracking-tight">12:00:00</div>
                         <div id="kiosk-date" class="text-sm text-slate-400 mt-1 capitalize">Mardi 15 Décembre 2026</div>
                     </div>
@@ -922,6 +947,9 @@
                         <button onclick="copyAppLinkForTeam()" class="px-3 py-2 rounded-xl bg-white hover:bg-indigo-100 border border-indigo-300 text-indigo-800 font-bold transition">
                             🔗 Copier le lien du site
                         </button>
+                        <button onclick="copyKioskDirectLink()" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 font-bold transition">
+                            📟 Lien Tablette Pointeuse
+                        </button>
                         <button onclick="sendBulkEmailPlanning()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-sm transition">
                             ✉️ Email groupé à tous
                         </button>
@@ -1219,6 +1247,43 @@
         let supabaseClient = null;
         let currentSession = null;
         let editingShiftTarget = { empId: null, dayKey: null };
+
+        // -------------------------------------------------------------------------
+        // LIEN DIRECT TABLETTE POINTEUSE (URL PRÊTE À INTÉGRER / PARTAGER)
+        // -------------------------------------------------------------------------
+        function getKioskDirectUrl() {
+            const url = new URL(window.location.href);
+            url.searchParams.set('mode', 'pointeuse');
+            url.hash = '';
+            return url.toString();
+        }
+
+        function isKioskUrlRequested() {
+            const params = new URLSearchParams(window.location.search);
+            const mode = (params.get('mode') || '').toLowerCase();
+            const hash = (window.location.hash || '').toLowerCase();
+            return mode === 'pointeuse' || mode === 'kiosk' || mode === 'tablette' ||
+                   hash === '#pointeuse' || hash === '#kiosk' || hash === '#tablette';
+        }
+
+        function copyKioskDirectLink() {
+            const kioskUrl = getKioskDirectUrl();
+            const ta = document.createElement('textarea');
+            ta.value = kioskUrl;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+            showToast('Lien direct Tablette Pointeuse copié ! Prêt à ouvrir sur la tablette.', 'success');
+        }
+
+        function initKioskDirectUrlWidgets() {
+            const directUrl = getKioskDirectUrl();
+            const codeEl = document.getElementById('auth-kiosk-direct-url');
+            const openEl = document.getElementById('auth-kiosk-open-link');
+            if (codeEl) codeEl.textContent = directUrl;
+            if (openEl) openEl.href = directUrl;
+        }
 
         function createDefaultDemoState(companyName = 'Brasserie Le Central', isFreshCompany = false) {
             if (isFreshCompany) {
@@ -1685,8 +1750,14 @@
         function logout() {
             currentSession = null;
             localStorage.removeItem(STORAGE_SESSION);
+            if (window.location.search.includes('mode=')) {
+                const cleanUrl = new URL(window.location.href);
+                cleanUrl.searchParams.delete('mode');
+                window.history.replaceState({}, '', cleanUrl.toString());
+            }
             document.getElementById('app-shell').classList.add('hidden');
             document.getElementById('auth-screen').classList.remove('hidden');
+            initKioskDirectUrlWidgets();
             lucide.createIcons();
         }
 
@@ -3228,10 +3299,17 @@
         window.addEventListener('DOMContentLoaded', () => {
             initSupabaseClient();
             initMobileSelector();
+            initKioskDirectUrlWidgets();
             updateKioskClock();
             lucide.createIcons();
 
-            // Restaurer session si existante
+            // 1. Si l'URL contient ?mode=pointeuse (ou #pointeuse), ouvrir directement la borne tablette
+            if (isKioskUrlRequested()) {
+                quickDemoLogin('tablette');
+                return;
+            }
+
+            // 2. Sinon restaurer session si existante
             const savedSession = localStorage.getItem(STORAGE_SESSION);
             if (savedSession) {
                 try {
