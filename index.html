@@ -302,6 +302,10 @@
                 </nav>
 
                 <div class="flex items-center gap-2">
+                    <button onclick="openAccountSettingsModal()" title="Réglages du compte client" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 border border-white/15 text-xs font-bold flex items-center gap-1.5 transition">
+                        <i data-lucide="settings" class="w-3.5 h-3.5 text-indigo-300"></i>
+                        <span class="hidden md:inline">Réglages compte</span>
+                    </button>
                     <button onclick="copyKioskDirectLink()" title="Copier le lien direct de la tablette pointeuse" class="px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/30 text-xs font-bold flex items-center gap-1.5 transition">
                         <i data-lucide="tablet" class="w-3.5 h-3.5"></i>
                         <span class="hidden lg:inline">Lien Pointeuse</span>
@@ -696,6 +700,65 @@
     </div>
 
     <!-- ===================================================================== -->
+    <!-- MODALE : RÉGLAGES DU COMPTE CLIENT & SUPPRESSION DE COMPTE            -->
+    <!-- ===================================================================== -->
+    <div id="account-settings-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-5 text-xs">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div>
+                    <h3 class="font-display font-bold text-base text-slate-900">Réglages du Compte Client</h3>
+                    <p class="text-[11px] text-slate-500">Informations de votre établissement et gestion de votre compte.</p>
+                </div>
+                <button onclick="closeAccountSettingsModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100">✕</button>
+            </div>
+
+            <!-- Informations du compte actif -->
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                <div class="flex items-center justify-between">
+                    <span class="font-semibold text-slate-500">Établissement / Espace :</span>
+                    <span id="acc-settings-company" class="font-bold text-slate-900">—</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="font-semibold text-slate-500">Email connecté :</span>
+                    <span id="acc-settings-email" class="font-bold text-slate-900">—</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="font-semibold text-slate-500">Profil / Rôle :</span>
+                    <span id="acc-settings-role" class="font-bold text-indigo-700 uppercase">—</span>
+                </div>
+            </div>
+
+            <!-- Zone dangereuse : Suppression définitive du compte -->
+            <div class="p-4 rounded-2xl bg-rose-50/90 border border-rose-200 space-y-3">
+                <div class="flex items-start gap-2.5">
+                    <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-600 shrink-0 mt-0.5"></i>
+                    <div>
+                        <h4 class="font-display font-bold text-sm text-rose-900">Supprimer mon compte client</h4>
+                        <p id="acc-delete-desc" class="text-[11px] text-rose-700 mt-0.5 leading-relaxed">
+                            Cette action supprime définitivement votre espace client, vos plannings, pointages et données locales associées. Elle est irréversible.
+                        </p>
+                    </div>
+                </div>
+
+                <div id="acc-delete-controls" class="space-y-2.5 pt-1">
+                    <label class="block font-semibold text-rose-900">
+                        Saisissez <code class="px-1.5 py-0.5 rounded bg-rose-200/70 text-rose-950 font-mono font-bold">SUPPRIMER</code> pour confirmer :
+                    </label>
+                    <input type="text" id="acc-delete-confirm-input" placeholder="SUPPRIMER" oninput="onDeleteConfirmInput()" class="w-full rounded-xl border border-rose-300 bg-white px-3 py-2 font-mono font-bold text-rose-900 focus:outline-none focus:border-rose-500">
+                    <p id="acc-delete-error" class="text-[11px] text-rose-600 font-semibold hidden"></p>
+                    <div class="flex justify-end gap-2 pt-1">
+                        <button type="button" onclick="closeAccountSettingsModal()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 font-semibold">Annuler</button>
+                        <button type="button" id="btn-confirm-delete-account" onclick="deleteClientAccount()" disabled class="px-4 py-2 rounded-xl bg-rose-600 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-rose-700 text-white font-bold transition flex items-center gap-1.5">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            <span>Supprimer définitivement le compte</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
     <!-- MODALE : GESTION DE L'ÉQUIPE (AJOUT / MODIF / SUPPRESSION SALARIÉS)   -->
     <!-- ===================================================================== -->
     <div id="team-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-md z-50 hidden items-center justify-center p-4">
@@ -902,191 +965,191 @@
                 </div>
                 <div>
                     <label class="font-bold text-slate-700 block mb-1">Statut de la journée</label>
-                    <select id="shift-type" onchange="toggleShiftInputs()" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 font-semibold">
-                        <option value="WORK">Journée travaillée</option>
-                        <option value="CFA">Formation / École / CFA</option>
-                        <option value="RH">Repos Hebdomadaire (RH)</option>
-                        <option value="CP">Congés Payés (CP)</option>
-                        <option value="RCR">Récupération (RTT / RCR)</option>
-                        <option value="MAL">Arrêt Maladie</option>
-                    </select>
-                </div>
-                <div id="absence-note-field" class="hidden space-y-2 p-3 rounded-2xl bg-violet-50/80 border border-violet-200">
-                    <label class="font-bold text-violet-900 block">Note personnelle / Détail Formation ou Absence</label>
-                    <input type="text" id="absence-note" placeholder="Ex: Centre de formation, Télétravail, RDV..." class="w-full rounded-xl border border-violet-300 bg-white px-3 py-2 text-slate-800">
-                    <p class="text-[11px] text-violet-700">Visible sur la grille planning, l'espace mobile du salarié et la feuille d'émargement.</p>
-                </div>
-                <div id="work-fields" class="space-y-3">
-                    <div class="grid grid-cols-2 gap-2">
-                        <div>
-                            <label class="font-semibold text-slate-600 block mb-1">Début Période 1 (Matin / Midi)</label>
-                            <input type="time" id="s1-start" oninput="onShiftTimeChange()" class="w-full rounded-xl border border-slate-300 px-3 py-2">
-                        </div>
-                        <div>
-                            <label class="font-semibold text-slate-600 block mb-1">Fin Période 1</label>
-                            <input type="time" id="s1-end" oninput="onShiftTimeChange()" class="w-full rounded-xl border border-slate-300 px-3 py-2">
-                        </div>
-                    </div>
-                    <label class="flex items-center gap-2 font-semibold text-slate-700 cursor-pointer">
-                        <input type="checkbox" id="has-s2" onchange="toggleS2(); onShiftTimeChange();" class="rounded text-indigo-600">
-                        <span>Ajouter une 2ème plage (Après-midi / Soir)</span>
-                    </label>
-                    <div id="s2-inputs" class="grid grid-cols-2 gap-2 hidden">
-                        <div>
-                            <label class="font-semibold text-slate-600 block mb-1">Début Période 2</label>
-                            <input type="time" id="s2-start" oninput="onShiftTimeChange()" class="w-full rounded-xl border border-slate-300 px-3 py-2">
-                        </div>
-                        <div>
-                            <label class="font-semibold text-slate-600 block mb-1">Fin Période 2</label>
-                            <input type="time" id="s2-end" oninput="onShiftTimeChange()" class="w-full rounded-xl border border-slate-300 px-3 py-2">
-                        </div>
-                    </div>
+        function closeCertProofModal() {
+            const m = document.getElementById('cert-proof-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
 
-                    <!-- Règle de déduction automatique de pause -->
-                    <div class="p-3 rounded-2xl bg-indigo-50/70 border border-indigo-200/80 space-y-2">
-                        <div class="flex items-center justify-between">
-                            <label class="flex items-center gap-2 font-bold text-indigo-950 cursor-pointer">
-                                <input type="checkbox" id="auto-break-cb" checked onchange="onShiftTimeChange()" class="rounded text-indigo-600">
-                                <span>Déduction auto de pause (midi ou soir)</span>
-                            </label>
-                            <span id="shift-net-preview" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-indigo-600 text-white">Net : 7h30</span>
-                        </div>
-                        <div class="grid grid-cols-2 gap-2 items-center">
-                            <div>
-                                <label class="font-semibold text-slate-600 block mb-1">Pause déduite (min)</label>
-                                <input type="number" id="shift-break" value="30" min="0" max="180" step="5" oninput="updateShiftNetPreview()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 font-bold text-slate-900">
-                            </div>
-                            <div>
-                                <label class="font-semibold text-slate-600 block mb-1">Fonction / Poste</label>
-                                <input type="text" id="shift-role" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5">
-                            </div>
-                        </div>
-                        <p id="auto-break-hint" class="text-[10px] text-indigo-700 leading-tight">
-                            Règle auto : déduit automatiquement la pause repas/coupure dès 6h de travail continu (midi ou soir).
-                        </p>
-                    </div>
+        // -------------------------------------------------------------------------
+        // 9. BORNE POINTEUSE KIOSQUE & SIGNATURE TACTILE
+        // -------------------------------------------------------------------------
+        let kioskPinBuffer = '';
+        let activeKioskEmp = null;
 
+        function updateKioskClock() {
+            const now = new Date();
+            const clockEl = document.getElementById('kiosk-clock');
+            const dateEl = document.getElementById('kiosk-date');
+            if (clockEl) clockEl.textContent = now.toLocaleTimeString('fr-FR');
+            if (dateEl) dateEl.textContent = now.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+        }
+        setInterval(updateKioskClock, 1000);
+
+        function updatePinDots() {
+            const dots = document.querySelectorAll('.pin-dot');
+            dots.forEach((dot, idx) => {
+                if (idx < kioskPinBuffer.length) {
+                    dot.classList.add('bg-indigo-500', 'border-indigo-400', 'scale-110');
+                } else {
+                    dot.classList.remove('bg-indigo-500', 'border-indigo-400', 'scale-110');
+                }
+            });
+        }
+
+        function kioskPress(digit) {
+            if (kioskPinBuffer.length >= 4) return;
+            kioskPinBuffer += digit;
+            updatePinDots();
+            if (kioskPinBuffer.length === 4) kioskValidatePin();
+        }
+
+        function quickPin(pin) {
+            kioskPinBuffer = pin;
+            updatePinDots();
+            kioskValidatePin();
+        }
+
+        function kioskClear() {
+            kioskPinBuffer = '';
+            const errEl = document.getElementById('kiosk-pin-error');
+            if (errEl) errEl.textContent = '';
+            updatePinDots();
+        }
+
+        function kioskValidatePin() {
+            const emp = state.employees.find(e => e.pin === kioskPinBuffer);
+            if (!emp) {
+                const errEl = document.getElementById('kiosk-pin-error');
+                if (errEl) errEl.textContent = 'Code PIN inconnu. Réessayez.';
+                kioskPinBuffer = '';
+                updatePinDots();
+                return;
+            }
+            activeKioskEmp = emp;
+            document.getElementById('kiosk-pin-screen').classList.add('hidden');
+            document.getElementById('kiosk-employee-screen').classList.remove('hidden');
+            document.getElementById('kiosk-emp-avatar').textContent = emp.initials;
+            document.getElementById('kiosk-emp-name').textContent = emp.name;
+            document.getElementById('kiosk-emp-role').textContent = `${emp.role} • ${emp.pole}`;
+        }
+
+        function kioskLogout() {
+            activeKioskEmp = null;
+            kioskClear();
+            document.getElementById('kiosk-employee-screen').classList.add('hidden');
+            document.getElementById('kiosk-pin-screen').classList.remove('hidden');
+        }
+
+        function recordPunch(actionLabel, color) {
+            if (!activeKioskEmp) return;
+            const timeStr = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+            state.punchLogs.unshift({
+                time: timeStr,
+                empName: activeKioskEmp.name,
+                action: actionLabel,
+                status: 'Enregistré',
+                color
+            });
+            saveCurrentTenantState();
+            renderKioskFeed();
+            showToast(`${activeKioskEmp.name} : ${actionLabel} à ${timeStr}`, 'success');
+            kioskLogout();
+        }
+
+        function renderKioskFeed() {
+            const feed = document.getElementById('kiosk-feed-list');
+            if (!feed) return;
+            feed.innerHTML = state.punchLogs.slice(0, 6).map(log => `
+                <div class="p-3 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between text-xs">
                     <div>
-                        <label class="font-semibold text-slate-600 block mb-1">Consigne / Note de mission (visible mobile)</label>
-                        <input type="text" id="shift-note" placeholder="Ex: Ouverture, Chantier Nord, Réunion..." class="w-full rounded-xl border border-slate-300 px-3 py-2">
+                        <span class="font-bold text-white block">${log.empName}</span>
+                        <span class="text-[11px] text-slate-400">${log.action}</span>
                     </div>
+                    <span class="font-mono font-bold text-emerald-400">${log.time}</span>
                 </div>
-            </div>
-            <div class="flex items-center justify-between pt-3 border-t border-slate-100">
-                <button onclick="deleteShiftDay()" class="px-3 py-2 rounded-xl text-rose-600 hover:bg-rose-50 text-xs font-bold">Passer en Repos</button>
-                <div class="flex gap-2">
-                    <button onclick="closeShiftModal()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold">Annuler</button>
-                    <button onclick="saveShiftModal()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-xs font-bold">Enregistrer</button>
-                </div>
-            </div>
-        </div>
-    </div>
+            `).join('');
+        }
 
-    <!-- ===================================================================== -->
-    <!-- MODALE : CA PRÉVISIONNEL                                              -->
-    <!-- ===================================================================== -->
-    <div id="forecast-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-md z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <div>
-                    <h3 class="font-display font-bold text-base text-slate-900">Chiffre d'Affaires Prévisionnel (€ HT)</h3>
-                    <p class="text-[11px] text-slate-500">Ajustez le CA journalier (Semaine) et l'objectif global du mois.</p>
-                </div>
-                <button onclick="closeForecastModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100">✕</button>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-indigo-50/80 border border-indigo-200 flex items-center justify-between gap-3 text-xs">
-                <div>
-                    <span class="font-bold text-indigo-950 block">Objectif CA Mensuel (Décembre 2026)</span>
-                    <span class="text-[11px] text-indigo-700">Utilisé pour calculer le ratio Masse Salariale / CA du mois.</span>
-                </div>
-                <input type="number" id="fc-monthly-input" step="500" class="w-32 rounded-xl border border-indigo-300 bg-white px-3 py-2 text-sm font-extrabold text-indigo-950 text-right">
-            </div>
-            <div id="forecast-inputs" class="grid grid-cols-2 gap-2.5 text-xs"></div>
-            <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
-                <button onclick="closeForecastModal()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold">Annuler</button>
-                <button onclick="saveForecasts()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-xs font-bold">Appliquer</button>
-            </div>
-        </div>
-    </div>
+        function setupCanvasDrawing(canvasId) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas || canvas.dataset.ready) return;
+            canvas.dataset.ready = '1';
+            const ctx = canvas.getContext('2d');
+            let drawing = false;
 
-    <!-- ===================================================================== -->
-    <!-- MODALE : CONFIGURATION SUPABASE CLOUD                                 -->
-    <!-- ===================================================================== -->
-    <div id="supabase-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-md z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 class="font-display font-bold text-base text-slate-900">Connexion Base Supabase Cloud</h3>
-                <button onclick="closeSupabaseConfigModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100">✕</button>
-            </div>
-            <div class="space-y-3 text-xs">
-                <div>
-                    <label class="font-bold text-slate-700 block mb-1">Project URL Supabase</label>
-                    <input type="url" id="sb-url-input" placeholder="https://xyz.supabase.co" class="w-full rounded-xl border border-slate-300 px-3 py-2.5">
-                </div>
-                <div>
-                    <label class="font-bold text-slate-700 block mb-1">Clé Publique (anon public key)</label>
-                    <input type="text" id="sb-key-input" placeholder="eyJhbGciOi..." class="w-full rounded-xl border border-slate-300 px-3 py-2.5">
-                </div>
-            </div>
-            <div class="flex items-center justify-between pt-3 border-t border-slate-100">
-                <button onclick="resetSupabaseConfig()" class="text-xs font-semibold text-slate-500 hover:underline">Mode Démo Local</button>
-                <div class="flex gap-2">
-                    <button onclick="closeSupabaseConfigModal()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold">Fermer</button>
-                    <button onclick="saveSupabaseConfig()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">Connecter</button>
-                </div>
-            </div>
-        </div>
-    </div>
+            const getPos = (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                return {
+                    x: (clientX - rect.left) * (canvas.width / rect.width),
+                    y: (clientY - rect.top) * (canvas.height / rect.height)
+                };
+            };
 
-    <!-- ===================================================================== -->
-    <!-- MODALE : SIGNATURE SUR BORNE POINTEUSE                                -->
-    <!-- ===================================================================== -->
-    <div id="signature-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-md z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <div>
-                    <h3 class="font-display font-bold text-base text-slate-900">Signature Hebdomadaire Borne</h3>
-                    <p id="sig-emp-label" class="text-xs text-slate-500"></p>
-                </div>
-                <button onclick="closeSignatureModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100">✕</button>
-            </div>
-            <div class="bg-slate-50 border-2 border-dashed border-indigo-300 rounded-2xl overflow-hidden">
-                <canvas id="signature-canvas" class="w-full h-36 cursor-crosshair touch-none block"></canvas>
-            </div>
-            <div class="flex justify-between pt-2">
-                <button onclick="clearSignatureCanvas()" class="px-3 py-2 rounded-xl text-rose-600 text-xs font-bold">Effacer</button>
-                <div class="flex gap-2">
-                    <button onclick="closeSignatureModal()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold">Annuler</button>
-                    <button onclick="confirmSignature()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Valider Signature</button>
-                </div>
-            </div>
-        </div>
-    </div>
+            const start = (e) => {
+                drawing = true;
+                ctx.lineWidth = 2.5;
+                ctx.lineCap = 'round';
+                ctx.strokeStyle = '#0f172a';
+                const p = getPos(e);
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+            };
+            const move = (e) => {
+                if (!drawing) return;
+                e.preventDefault();
+                const p = getPos(e);
+                ctx.lineTo(p.x, p.y);
+                ctx.stroke();
+            };
+            const end = () => { drawing = false; };
 
-    <!-- ===================================================================== -->
-    <!-- MODALE : ACTION SALARIÉ MOBILE (ÉCHANGE / CONGÉ)                      -->
-    <!-- ===================================================================== -->
-    <div id="mobile-action-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-md z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
-                <h3 id="mob-modal-title" class="font-display font-bold text-sm text-slate-900">Demande RH</h3>
-                <button onclick="closeMobileActionModal()" class="p-1 rounded-xl text-slate-400 hover:bg-slate-100">✕</button>
-            </div>
-            <div id="mob-modal-body" class="space-y-3 text-xs"></div>
-            <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
-                <button onclick="closeMobileActionModal()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold">Annuler</button>
-                <button onclick="submitMobileAction()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">Envoyer</button>
-            </div>
-        </div>
-    </div>
+            canvas.addEventListener('mousedown', start);
+            canvas.addEventListener('mousemove', move);
+            window.addEventListener('mouseup', end);
+            canvas.addEventListener('touchstart', start, { passive: false });
+            canvas.addEventListener('touchmove', move, { passive: false });
+            canvas.addEventListener('touchend', end);
+        }
 
-    <!-- TOAST NOTIFICATIONS -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
+        function openKioskSignatureModal() {
+            if (!activeKioskEmp) return;
+            document.getElementById('sig-emp-label').textContent = `${activeKioskEmp.name} • Semaine ${51 + state.weekOffset}`;
+            const m = document.getElementById('signature-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            setupCanvasDrawing('signature-canvas');
+            clearSignatureCanvas();
+        }
 
-    <!-- ===================================================================== -->
-    <!-- LOGIQUE JAVASCRIPT COMPLÈTE                                           -->
-    <!-- ===================================================================== -->
-    <script>
+        function closeSignatureModal() {
+            const m = document.getElementById('signature-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function clearSignatureCanvas() {
+            const c = document.getElementById('signature-canvas');
+            if (c) c.getContext('2d').clearRect(0, 0, c.width, c.height);
+        }
+
+        async function confirmSignature() {
+            if (!activeKioskEmp) return;
+            const c = document.getElementById('signature-canvas');
+            activeKioskEmp.signatureStatus = 'signed';
+            activeKioskEmp.signatureData = c.toDataURL('image/png');
+            activeKioskEmp.signedAt = new Date().toLocaleString('fr-FR') + ' (Borne)';
+            activeKioskEmp.signatureHash = await computeWeeklySHA256(activeKioskEmp);
+            saveCurrentTenantState();
+            closeSignatureModal();
+            showToast(`Relevé signé et certifié pour ${activeKioskEmp.name} !`, 'success');
+            kioskLogout();
+        }
+
+        // -------------------------------------------------------------------------
+        // 10. APPLICATION MOBILE SALARIÉ
         // -------------------------------------------------------------------------
         // 1. CONSTANTES, PLANS D'ABONNEMENT & ÉTAT MULTI-ENTREPRISES
         // -------------------------------------------------------------------------
@@ -1625,572 +1688,98 @@
             lucide.createIcons();
         }
 
-        async function computeWeeklySHA256(emp) {
-            const payload = JSON.stringify({
-                empId: emp.id,
-                matricule: emp.matricule,
-                week: 51 + state.weekOffset,
-                shifts: state.shifts[emp.id] || {}
-            });
-            if (window.crypto && window.crypto.subtle) {
-                const msgBuffer = new TextEncoder().encode(payload);
-                const hashBuffer = await window.crypto.subtle.digest('SHA-256', msgBuffer);
-                const hashArray = Array.from(new Uint8Array(hashBuffer));
-                return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-            }
-            return 'sha256-' + btoa(unescape(encodeURIComponent(payload))).slice(0, 48);
-        }
-
         // -------------------------------------------------------------------------
-        // 6. GESTION DE L'ÉQUIPE (100 % GRATUIT & ILLIMITÉ)
+        // RÉGLAGES DU COMPTE CLIENT & SUPPRESSION DÉFINITIVE
         // -------------------------------------------------------------------------
-        function openTeamModal() {
-            resetEmployeeForm();
-            renderTeamMembersList();
-            const m = document.getElementById('team-modal');
-            m.classList.remove('hidden');
-            m.classList.add('flex');
-        }
+        function openAccountSettingsModal() {
+            if (!currentSession) return;
+            document.getElementById('acc-settings-company').textContent = currentSession.companyName || state.companyName || 'ProPlan';
+            document.getElementById('acc-settings-email').textContent = currentSession.email || '—';
+            document.getElementById('acc-settings-role').textContent = currentSession.role || 'client';
 
-        function closeTeamModal() {
-            const m = document.getElementById('team-modal');
-            m.classList.add('hidden');
-            m.classList.remove('flex');
-        }
+            const inputEl = document.getElementById('acc-delete-confirm-input');
+            const errEl = document.getElementById('acc-delete-error');
+            const btnEl = document.getElementById('btn-confirm-delete-account');
+            const controlsEl = document.getElementById('acc-delete-controls');
+            const descEl = document.getElementById('acc-delete-desc');
 
-        function resetEmployeeForm() {
-            document.getElementById('emp-edit-id').value = '';
-            document.getElementById('emp-form-title').textContent = '+ Ajouter un salarié';
-            document.getElementById('emp-form-reset-btn').classList.add('hidden');
-            document.getElementById('emp-name-input').value = '';
-            document.getElementById('emp-email-input').value = '';
-            document.getElementById('emp-phone-input').value = '';
-            document.getElementById('emp-role-input').value = '';
-            document.getElementById('emp-pole-input').value = 'Équipe Principale';
-            document.getElementById('emp-contract-input').value = '35';
-            document.getElementById('emp-access-role-input').value = 'employe';
-            document.getElementById('emp-pin-input').value = String(Math.floor(1000 + Math.random() * 9000));
-            document.getElementById('emp-rate-input').value = '19.50';
-            document.getElementById('emp-rcr-input').value = '0';
-            document.getElementById('emp-cp-input').value = '2.5';
-        }
+            inputEl.value = '';
+            errEl.classList.add('hidden');
+            btnEl.disabled = true;
 
-        function editEmployeeInModal(empId) {
-            const emp = state.employees.find(e => e.id === empId);
-            if (!emp) return;
-            document.getElementById('emp-edit-id').value = emp.id;
-            document.getElementById('emp-form-title').textContent = `Modifier : ${emp.name}`;
-            document.getElementById('emp-form-reset-btn').classList.remove('hidden');
-            document.getElementById('emp-name-input').value = emp.name;
-            document.getElementById('emp-email-input').value = emp.email || '';
-            document.getElementById('emp-phone-input').value = emp.phone || '';
-            document.getElementById('emp-role-input').value = emp.role;
-            document.getElementById('emp-pole-input').value = emp.pole;
-            document.getElementById('emp-contract-input').value = emp.contractHours;
-            document.getElementById('emp-access-role-input').value = emp.accessRole || 'employe';
-            document.getElementById('emp-pin-input').value = emp.pin;
-            document.getElementById('emp-rate-input').value = emp.loadedHourlyRate;
-            document.getElementById('emp-rcr-input').value = ((emp.rcrMinutes || 0) / 60).toFixed(1);
-            document.getElementById('emp-cp-input').value = emp.cpDays;
-        }
-
-        function deleteEmployee(empId) {
-            if (state.employees.length <= 1) {
-                showToast('Vous devez conserver au moins un collaborateur dans l\'équipe.', 'warning');
-                return;
-            }
-            state.employees = state.employees.filter(e => e.id !== empId);
-            delete state.shifts[empId];
-            renderTeamMembersList();
-            initMobileSelector();
-            renderManagerView();
-            showToast('Collaborateur retiré de l\'équipe.', 'info');
-        }
-
-        function renderTeamMembersList() {
-            document.getElementById('team-count-label').textContent = state.employees.length;
-            const list = document.getElementById('team-members-list');
-            list.innerHTML = state.employees.map(emp => `
-                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
-                    <div class="min-w-0">
-                        <div class="flex items-center gap-2">
-                            <span class="font-bold text-slate-900 truncate">${emp.name}</span>
-                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${emp.accessRole === 'manager' ? 'bg-violet-100 text-violet-800' : 'bg-slate-200 text-slate-700'}">${emp.accessRole === 'manager' ? 'Manager' : 'Salarié'}</span>
-                        </div>
-                        <div class="text-[11px] text-slate-500">${emp.role} • ${emp.pole} • ${emp.contractHours}h • PIN: <b class="font-mono">${emp.pin}</b></div>
-                        <div class="text-[10px] text-slate-400 truncate">${emp.email || 'Aucun email'} • ${emp.phone || 'Aucun tél.'}</div>
-                    </div>
-                    <div class="flex items-center gap-1.5 shrink-0">
-                        <button type="button" onclick="editEmployeeInModal('${emp.id}')" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold hover:bg-slate-100">Éditer</button>
-                        <button type="button" onclick="deleteEmployee('${emp.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 font-bold hover:bg-rose-100">✕</button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function saveEmployeeForm(e) {
-            e.preventDefault();
-            const editId = document.getElementById('emp-edit-id').value;
-
-            const name = document.getElementById('emp-name-input').value.trim();
-            const parts = name.split(' ').filter(Boolean);
-            const initials = parts.length >= 2 ? (parts[0][0] + parts[1][0]).toUpperCase() : name.slice(0, 2).toUpperCase();
-
-            const empPayload = {
-                name,
-                email: document.getElementById('emp-email-input').value.trim(),
-                phone: document.getElementById('emp-phone-input').value.trim(),
-                initials,
-                role: document.getElementById('emp-role-input').value.trim(),
-                pole: document.getElementById('emp-pole-input').value.trim() || 'Équipe Principale',
-                contractHours: Number(document.getElementById('emp-contract-input').value) || 35,
-                accessRole: document.getElementById('emp-access-role-input').value || 'employe',
-                pin: document.getElementById('emp-pin-input').value.trim() || '1234',
-                loadedHourlyRate: Number(document.getElementById('emp-rate-input').value) || 19.5,
-                rcrMinutes: Math.round((Number(document.getElementById('emp-rcr-input').value) || 0) * 60),
-                cpDays: Number(document.getElementById('emp-cp-input').value) || 0
-            };
-
-            if (editId) {
-                const idx = state.employees.findIndex(emp => emp.id === editId);
-                if (idx !== -1) state.employees[idx] = { ...state.employees[idx], ...empPayload };
-                showToast('Collaborateur mis à jour.', 'success');
+            if (currentSession.role === 'employe' || currentSession.role === 'tablette') {
+                controlsEl.classList.add('hidden');
+                descEl.textContent = 'La suppression définitive du compte entreprise est réservée au Gérant / Responsable du compte.';
             } else {
-                const newId = 'emp_' + Date.now();
-                state.employees.push({
-                    id: newId,
-                    matricule: 'EMP-' + String(state.employees.length + 1).padStart(3, '0'),
-                    signatureStatus: 'pending',
-                    signatureData: null,
-                    signedAt: null,
-                    signatureHash: null,
-                    contestReason: '',
-                    ...empPayload
-                });
-                state.shifts[newId] = {
-                    lun: { type: 'RH' }, mar: { type: 'RH' }, mer: { type: 'RH' },
-                    jeu: { type: 'RH' }, ven: { type: 'RH' }, sam: { type: 'RH' }, dim: { type: 'RH' }
-                };
-                showToast(`${name} ajouté à l'équipe !`, 'success');
+                controlsEl.classList.remove('hidden');
+                descEl.textContent = 'Cette action supprime définitivement votre espace client, vos plannings, pointages et données locales associées. Elle est irréversible.';
             }
 
-            resetEmployeeForm();
-            renderTeamMembersList();
-            initMobileSelector();
-            renderManagerView();
-        }
-
-        // -------------------------------------------------------------------------
-        // 7. DIFFUSION DU PLANNING (EMAIL, WHATSAPP, SMS) & EXPORT CSV
-        // -------------------------------------------------------------------------
-        function buildEmployeePlanningSummaryText(emp) {
-            const weekNum = 51 + state.weekOffset;
-            const lines = DAYS.map(d => {
-                const sh = state.shifts[emp.id]?.[d.key] || { type: 'RH' };
-                if (sh.type === 'WORK') {
-                    return `• ${d.label} ${d.date} : ${sh.s1Start}-${sh.s1End}${sh.hasS2 ? ' / ' + sh.s2Start + '-' + sh.s2End : ''}`;
-                }
-                return `• ${d.label} ${d.date} : ${sh.type}`;
-            });
-            return `Bonjour ${emp.name},\nVoici ton planning Semaine ${weekNum} (${state.companyName}) :\n\n${lines.join('\n')}\n\nConnexion mobile : ${window.location.href} (Email : ${emp.email || 'ton email'} / PIN : ${emp.pin})`;
-        }
-
-        function openSharePlanningModal() {
-            const container = document.getElementById('share-employees-list');
-            container.innerHTML = state.employees.map(emp => {
-                const msg = encodeURIComponent(buildEmployeePlanningSummaryText(emp));
-                const subj = encodeURIComponent(`Ton planning Semaine ${51 + state.weekOffset} - ${state.companyName}`);
-                const cleanPhone = (emp.phone || '').replace(/\s+/g, '').replace(/^0/, '33');
-                const mailHref = emp.email ? `mailto:${emp.email}?subject=${subj}&body=${msg}` : '#';
-                const waHref = cleanPhone ? `https://wa.me/${cleanPhone}?text=${msg}` : `https://wa.me/?text=${msg}`;
-                const smsHref = emp.phone ? `sms:${emp.phone}?body=${msg}` : '#';
-
-                return `
-                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-3">
-                        <div>
-                            <div class="font-bold text-slate-900">${emp.name} <span class="text-[11px] font-normal text-slate-500">(${emp.role})</span></div>
-                            <div class="text-[11px] text-slate-500">${emp.email || 'Pas d\'email'} • ${emp.phone || 'Pas de mobile'} • PIN: ${emp.pin}</div>
-                        </div>
-                        <div class="flex flex-wrap gap-1.5">
-                            <a href="${mailHref}" ${!emp.email ? 'onclick="event.preventDefault(); showToast(\'Ajoutez un email dans Gérer l\\\'Équipe\', \'warning\')"' : ''} class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-indigo-50 border border-slate-300 text-slate-800 font-bold">✉️ Email</a>
-                            <a href="${waHref}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">💬 WhatsApp</a>
-                            <a href="${smsHref}" ${!emp.phone ? 'onclick="event.preventDefault(); showToast(\'Ajoutez un mobile dans Gérer l\\\'Équipe\', \'warning\')"' : ''} class="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold">📱 SMS</a>
-                            <button type="button" onclick="copyEmployeePlanningText('${emp.id}')" class="px-2.5 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold">📋 Copier</button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            const m = document.getElementById('share-planning-modal');
+            const m = document.getElementById('account-settings-modal');
             m.classList.remove('hidden');
             m.classList.add('flex');
+            lucide.createIcons();
         }
 
-        function closeSharePlanningModal() {
-            const m = document.getElementById('share-planning-modal');
+        function closeAccountSettingsModal() {
+            const m = document.getElementById('account-settings-modal');
             m.classList.add('hidden');
             m.classList.remove('flex');
         }
 
-        function copyEmployeePlanningText(empId) {
-            const emp = state.employees.find(e => e.id === empId);
-            if (!emp) return;
-            const ta = document.createElement('textarea');
-            ta.value = buildEmployeePlanningSummaryText(emp);
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            ta.remove();
-            showToast(`Planning de ${emp.name} copié !`, 'success');
+        function onDeleteConfirmInput() {
+            const val = document.getElementById('acc-delete-confirm-input').value.trim().toUpperCase();
+            const errEl = document.getElementById('acc-delete-error');
+            const btnEl = document.getElementById('btn-confirm-delete-account');
+            errEl.classList.add('hidden');
+            btnEl.disabled = (val !== 'SUPPRIMER');
         }
 
-        function copyAppLinkForTeam() {
-            const ta = document.createElement('textarea');
-            ta.value = window.location.href;
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            ta.remove();
-            showToast('Lien de l\'application copié dans le presse-papiers !', 'success');
-        }
-
-        function sendBulkEmailPlanning() {
-            const emails = state.employees.map(e => e.email).filter(Boolean);
-            if (emails.length === 0) {
-                showToast('Aucune adresse email renseignée dans l\'équipe.', 'warning');
+        async function deleteClientAccount() {
+            const val = document.getElementById('acc-delete-confirm-input').value.trim().toUpperCase();
+            const errEl = document.getElementById('acc-delete-error');
+            if (val !== 'SUPPRIMER') {
+                errEl.textContent = 'Veuillez taper exactement SUPPRIMER pour confirmer.';
+                errEl.classList.remove('hidden');
                 return;
             }
-            const subj = encodeURIComponent(`Planning Semaine ${51 + state.weekOffset} - ${state.companyName}`);
-            const body = encodeURIComponent(`Bonjour à toute l'équipe,\n\nLe planning de la semaine ${51 + state.weekOffset} est publié.\nConsultez vos horaires sur : ${window.location.href}\n\nBonne semaine !`);
-            window.location.href = `mailto:${emails.join(',')}?subject=${subj}&body=${body}`;
-        }
 
-        function exportPayrollCSV() {
-            const header = ['Matricule', 'Collaborateur', 'Service', 'Contrat_H', 'Heures_Planifiees', 'Ecart_H', 'RCR_H', 'Solde_CP_J', 'Taux_Charge_EUR', 'Cout_Total_EUR'];
-            const rows = state.employees.map(emp => {
-                let mins = 0;
-                DAYS.forEach(d => { mins += calcDayWorkedMinutes(state.shifts[emp.id]?.[d.key]); });
-                const hours = (mins / 60).toFixed(2);
-                const diff = ((mins / 60) - emp.contractHours).toFixed(2);
-                const cost = ((mins / 60) * emp.loadedHourlyRate).toFixed(2);
-                return [emp.matricule, `"${emp.name}"`, `"${emp.pole}"`, emp.contractHours, hours, diff, (emp.rcrMinutes / 60).toFixed(2), emp.cpDays, emp.loadedHourlyRate.toFixed(2), cost].join(';');
-            });
-            const csvContent = '\uFEFF' + [header.join(';'), ...rows].join('\n');
-            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `Export_Paie_Semaine_${51 + state.weekOffset}.csv`;
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast('Export CSV Paie téléchargé !', 'success');
-        }
+            if (!currentSession) return;
 
-        // -------------------------------------------------------------------------
-        // 8. FEUILLE D'ÉMARGEMENT PDF (1 PAGE PAYSAGE) & CERTIFICAT SHA-256
-        // -------------------------------------------------------------------------
-        function openEmargementModal() {
-            const sel = document.getElementById('emargement-emp-select');
-            sel.innerHTML = `<option value="ALL">Toute l'équipe (1 seule page PDF)</option>` +
-                state.employees.map(e => `<option value="${e.id}">${e.name} (${e.pole})</option>`).join('');
-            renderEmargementPreview();
-            const m = document.getElementById('emargement-modal');
-            m.classList.remove('hidden');
-            m.classList.add('flex');
-        }
-
-        function closeEmargementModal() {
-            const m = document.getElementById('emargement-modal');
-            m.classList.add('hidden');
-            m.classList.remove('flex');
-        }
-
-        function renderEmargementPreview() {
-            const selectedId = document.getElementById('emargement-emp-select').value;
-            const list = selectedId === 'ALL' ? state.employees : state.employees.filter(e => e.id === selectedId);
-            const weekNum = 51 + state.weekOffset;
-
-            const rowsHtml = list.map(emp => {
-                let totalMins = 0;
-                const dayCols = DAYS.map(d => {
-                    const sh = state.shifts[emp.id]?.[d.key] || { type: 'RH' };
-                    const mins = calcDayWorkedMinutes(sh);
-                    totalMins += mins;
-                    if (sh.type === 'WORK') {
-                        return `<td class="border border-slate-300 p-1.5 text-center text-[10px] leading-tight">
-                            <b>${sh.s1Start}-${sh.s1End}</b>${sh.hasS2 ? `<br>${sh.s2Start}-${sh.s2End}` : ''}
-                            <span class="block text-slate-500">(${formatMinutes(mins)})</span>
-                        </td>`;
+            try {
+                // Supprimer l'entrée du registre multi-entreprises local si présente
+                if (currentSession.tenantId && currentSession.tenantId !== 'demo_central') {
+                    const reg = getTenantsRegistry();
+                    if (reg[currentSession.tenantId]) {
+                        delete reg[currentSession.tenantId];
+                        saveTenantsRegistry(reg);
                     }
-                    return `<td class="border border-slate-300 p-1.5 text-center text-[10px] font-semibold text-slate-500">${sh.type}</td>`;
-                }).join('');
-
-                const sigCell = emp.signatureStatus === 'signed' && emp.signatureData
-                    ? `<div class="flex flex-col items-center">
-                        <img src="${emp.signatureData}" alt="Signature ${emp.name}" class="h-9 object-contain">
-                        <span class="text-[8px] text-emerald-700 font-bold">✓ ${emp.signedAt || 'Certifié SHA-256'}</span>
-                       </div>`
-                    : `<div class="h-10 flex items-end justify-center text-[9px] text-slate-400 italic">Signature : _______________</div>`;
-
-                return `
-                    <tr>
-                        <td class="border border-slate-300 p-2 text-left">
-                            <div class="font-bold text-slate-900 text-xs">${emp.name}</div>
-                            <div class="text-[10px] text-slate-500">${emp.role} • Contrat ${emp.contractHours}h</div>
-                        </td>
-                        ${dayCols}
-                        <td class="border border-slate-300 p-2 text-center font-extrabold text-xs text-slate-900">${formatMinutes(totalMins)}</td>
-                        <td class="border border-slate-300 p-1.5 text-center min-w-[145px]">${sigCell}</td>
-                    </tr>
-                `;
-            }).join('');
-
-            document.getElementById('emargement-printable-area').innerHTML = `
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-                    <div class="flex items-center justify-between border-b-2 border-slate-900 pb-3">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-slate-900 flex items-center justify-center shrink-0">
-                                <svg width="22" height="22" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <rect x="4" y="6" width="24" height="22" rx="6" stroke="#818cf8" stroke-width="2.5"/>
-                                    <path d="M10 3.5V8.5M22 3.5V8.5M4 12.5H28" stroke="#818cf8" stroke-width="2.5" stroke-linecap="round"/>
-                                    <path d="M11 19.5L14.5 23L21.5 16" stroke="#34d399" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </div>
-                            <div>
-                                <h2 class="font-display font-extrabold text-lg text-slate-900">${state.companyName} — Relevé Hebdomadaire & Émargement</h2>
-                                <p class="text-xs text-slate-600">Semaine ${weekNum} • Décompte légal du temps de travail effectif (hors pauses déduites)</p>
-                            </div>
-                        </div>
-                        <div class="text-right text-[11px] text-slate-500">
-                            <div>Édité le ${new Date().toLocaleDateString('fr-FR')}</div>
-                            <div class="font-bold text-slate-800">Certifié par ProPlan</div>
-                        </div>
-                    </div>
-
-                    <table class="w-full border-collapse text-xs">
-                        <thead>
-                            <tr class="bg-slate-100">
-                                <th class="border border-slate-300 p-2 text-left">Salarié</th>
-                                ${DAYS.map(d => `<th class="border border-slate-300 p-2 text-center">${d.label}<br><span class="font-normal text-[10px]">${d.date}</span></th>`).join('')}
-                                <th class="border border-slate-300 p-2 text-center">Total Sem.</th>
-                                <th class="border border-slate-300 p-2 text-center">Signature Salarié</th>
-                            </tr>
-                        </thead>
-                        <tbody>${rowsHtml}</tbody>
-                    </table>
-
-                    <div class="flex justify-between items-center pt-2 text-[11px] text-slate-600">
-                        <span>Chaque signature électronique est horodatée et scellée par empreinte SHA-256.</span>
-                        <span class="font-bold text-slate-900">Visa Direction / Gérant : ___________________________</span>
-                    </div>
-                </div>
-            `;
-        }
-
-        function openCertProofModal(empId) {
-            const emp = state.employees.find(e => e.id === empId);
-            if (!emp) return;
-            document.getElementById('cert-modal-subtitle').textContent = `${emp.name} (${emp.matricule})`;
-            document.getElementById('cert-modal-body').innerHTML = `
-                <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-center space-y-2">
-                    <span class="font-bold text-emerald-900 block">✓ Signature Électronique Certifiée</span>
-                    ${emp.signatureData ? `<img src="${emp.signatureData}" alt="Signature" class="h-16 mx-auto bg-white p-1.5 rounded-xl border border-emerald-200">` : ''}
-                    <div class="text-[11px] text-emerald-800">Horodatage : <b>${emp.signedAt || 'Non renseigné'}</b></div>
-                </div>
-                <div class="p-3 rounded-2xl bg-slate-100 border border-slate-200 space-y-1">
-                    <span class="font-bold text-slate-600 block">Empreinte cryptographique SHA-256 :</span>
-                    <code class="text-[10px] font-mono text-slate-800 break-all block">${emp.signatureHash || 'Non générée'}</code>
-                </div>
-            `;
-            const m = document.getElementById('cert-proof-modal');
-            m.classList.remove('hidden');
-            m.classList.add('flex');
-        }
-
-        function closeCertProofModal() {
-            const m = document.getElementById('cert-proof-modal');
-            m.classList.add('hidden');
-            m.classList.remove('flex');
-        }
-
-        // -------------------------------------------------------------------------
-        // 9. BORNE POINTEUSE KIOSQUE & SIGNATURE TACTILE
-        // -------------------------------------------------------------------------
-        let kioskPinBuffer = '';
-        let activeKioskEmp = null;
-
-        function updateKioskClock() {
-            const now = new Date();
-            const clockEl = document.getElementById('kiosk-clock');
-            const dateEl = document.getElementById('kiosk-date');
-            if (clockEl) clockEl.textContent = now.toLocaleTimeString('fr-FR');
-            if (dateEl) dateEl.textContent = now.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-        }
-        setInterval(updateKioskClock, 1000);
-
-        function updatePinDots() {
-            const dots = document.querySelectorAll('.pin-dot');
-            dots.forEach((dot, idx) => {
-                if (idx < kioskPinBuffer.length) {
-                    dot.classList.add('bg-indigo-500', 'border-indigo-400', 'scale-110');
-                } else {
-                    dot.classList.remove('bg-indigo-500', 'border-indigo-400', 'scale-110');
+                } else if (currentSession.tenantId === 'demo_central') {
+                    localStorage.removeItem('proplan_demo_state_v1');
                 }
-            });
-        }
 
-        function kioskPress(digit) {
-            if (kioskPinBuffer.length >= 4) return;
-            kioskPinBuffer += digit;
-            updatePinDots();
-            if (kioskPinBuffer.length === 4) kioskValidatePin();
-        }
+                // Tenter la suppression de la ligne dans Supabase si configuré
+                if (supabaseClient && currentSession.tenantId) {
+                    try {
+                        await supabaseClient
+                            .from('proplan_tenants')
+                            .delete()
+                            .eq('tenant_id', currentSession.tenantId);
+                        await supabaseClient.auth.signOut();
+                    } catch (sbErr) {
+                        console.warn('Suppression distante Supabase non effectuée ou hors ligne:', sbErr);
+                    }
+                }
 
-        function quickPin(pin) {
-            kioskPinBuffer = pin;
-            updatePinDots();
-            kioskValidatePin();
-        }
-
-        function kioskClear() {
-            kioskPinBuffer = '';
-            document.getElementById('kiosk-pin-error').textContent = '';
-            updatePinDots();
-        }
-
-        function kioskValidatePin() {
-            const emp = state.employees.find(e => e.pin === kioskPinBuffer);
-            if (!emp) {
-                document.getElementById('kiosk-pin-error').textContent = 'Code PIN inconnu. Réessayez.';
-                kioskPinBuffer = '';
-                updatePinDots();
-                return;
+                closeAccountSettingsModal();
+                logout();
+                showToast('Votre compte client et ses données associées ont été supprimés.', 'info');
+            } catch (err) {
+                errEl.textContent = err?.message || 'Une erreur est survenue lors de la suppression du compte.';
+                errEl.classList.remove('hidden');
             }
-            activeKioskEmp = emp;
-            document.getElementById('kiosk-pin-screen').classList.add('hidden');
-            document.getElementById('kiosk-employee-screen').classList.remove('hidden');
-            document.getElementById('kiosk-emp-avatar').textContent = emp.initials;
-            document.getElementById('kiosk-emp-name').textContent = emp.name;
-            document.getElementById('kiosk-emp-role').textContent = `${emp.role} • ${emp.pole}`;
         }
 
-        function kioskLogout() {
-            activeKioskEmp = null;
-            kioskClear();
-            document.getElementById('kiosk-employee-screen').classList.add('hidden');
-            document.getElementById('kiosk-pin-screen').classList.remove('hidden');
-        }
-
-        function recordPunch(actionLabel, color) {
-            if (!activeKioskEmp) return;
-            const timeStr = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-            state.punchLogs.unshift({
-                time: timeStr,
-                empName: activeKioskEmp.name,
-                action: actionLabel,
-                status: 'Enregistré',
-                color
-            });
-            saveCurrentTenantState();
-            renderKioskFeed();
-            showToast(`${activeKioskEmp.name} : ${actionLabel} à ${timeStr}`, 'success');
-            kioskLogout();
-        }
-
-        function renderKioskFeed() {
-            const feed = document.getElementById('kiosk-feed-list');
-            if (!feed) return;
-            feed.innerHTML = state.punchLogs.slice(0, 6).map(log => `
-                <div class="p-3 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between text-xs">
-                    <div>
-                        <span class="font-bold text-white block">${log.empName}</span>
-                        <span class="text-[11px] text-slate-400">${log.action}</span>
-                    </div>
-                    <span class="font-mono font-bold text-emerald-400">${log.time}</span>
-                </div>
-            `).join('');
-        }
-
-        function setupCanvasDrawing(canvasId) {
-            const canvas = document.getElementById(canvasId);
-            if (!canvas || canvas.dataset.ready) return;
-            canvas.dataset.ready = '1';
-            const ctx = canvas.getContext('2d');
-            let drawing = false;
-
-            const getPos = (e) => {
-                const rect = canvas.getBoundingClientRect();
-                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-                return {
-                    x: (clientX - rect.left) * (canvas.width / rect.width),
-                    y: (clientY - rect.top) * (canvas.height / rect.height)
-                };
-            };
-
-            const start = (e) => {
-                drawing = true;
-                ctx.lineWidth = 2.5;
-                ctx.lineCap = 'round';
-                ctx.strokeStyle = '#0f172a';
-                const p = getPos(e);
-                ctx.beginPath();
-                ctx.moveTo(p.x, p.y);
-            };
-            const move = (e) => {
-                if (!drawing) return;
-                e.preventDefault();
-                const p = getPos(e);
-                ctx.lineTo(p.x, p.y);
-                ctx.stroke();
-            };
-            const end = () => { drawing = false; };
-
-            canvas.addEventListener('mousedown', start);
-            canvas.addEventListener('mousemove', move);
-            window.addEventListener('mouseup', end);
-            canvas.addEventListener('touchstart', start, { passive: false });
-            canvas.addEventListener('touchmove', move, { passive: false });
-            canvas.addEventListener('touchend', end);
-        }
-
-        function openKioskSignatureModal() {
-            if (!activeKioskEmp) return;
-            document.getElementById('sig-emp-label').textContent = `${activeKioskEmp.name} • Semaine ${51 + state.weekOffset}`;
-            const m = document.getElementById('signature-modal');
-            m.classList.remove('hidden');
-            m.classList.add('flex');
-            setupCanvasDrawing('signature-canvas');
-            clearSignatureCanvas();
-        }
-
-        function closeSignatureModal() {
-            const m = document.getElementById('signature-modal');
-            m.classList.add('hidden');
-            m.classList.remove('flex');
-        }
-
-        function clearSignatureCanvas() {
-            const c = document.getElementById('signature-canvas');
-            if (c) c.getContext('2d').clearRect(0, 0, c.width, c.height);
-        }
-
-        async function confirmSignature() {
-            if (!activeKioskEmp) return;
-            const c = document.getElementById('signature-canvas');
-            activeKioskEmp.signatureStatus = 'signed';
-            activeKioskEmp.signatureData = c.toDataURL('image/png');
-            activeKioskEmp.signedAt = new Date().toLocaleString('fr-FR') + ' (Borne)';
-            activeKioskEmp.signatureHash = await computeWeeklySHA256(activeKioskEmp);
-            saveCurrentTenantState();
-            closeSignatureModal();
-            showToast(`Relevé signé et certifié pour ${activeKioskEmp.name} !`, 'success');
-            kioskLogout();
-        }
-
-        // -------------------------------------------------------------------------
-        // 10. APPLICATION MOBILE SALARIÉ
-        // -------------------------------------------------------------------------
         let activeMobileModalMode = 'swap';
 
         function initMobileSelector() {
