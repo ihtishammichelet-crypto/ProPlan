@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ProPlan — Planning, Pointeuse & Pilotage HCR</title>
+    <title>ProPlan — Planning, Pointeuse & Pilotage Multi-Secteurs</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- SDK Officiel Supabase -->
@@ -102,9 +102,9 @@
                     <div>
                         <div class="flex items-center gap-2">
                             <h1 class="font-extrabold text-2xl text-white tracking-tight">ProPlan</h1>
-                            <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-500/25 to-violet-500/25 text-indigo-300 border border-indigo-400/30">Suite Pro</span>
+                            <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-500/25 to-violet-500/25 text-indigo-300 border border-indigo-400/30">Multi-Secteurs</span>
                         </div>
-                        <p class="text-xs text-slate-400 mt-0.5">Intelligence RH, Planning & Pointeuse</p>
+                        <p class="text-xs text-slate-400 mt-0.5">Planning, Pointeuse & Pilotage pour toutes les entreprises</p>
                     </div>
                 </div>
                 <button onclick="openSupabaseConfigModal()" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition" title="Paramètres Supabase Cloud">
@@ -163,12 +163,14 @@
                         <input type="text" id="reg-manager-name" required placeholder="Camille Durand" class="w-full rounded-xl bg-slate-950/80 border border-white/10 text-white placeholder-slate-500 px-3 py-2.5 text-sm focus:outline-none focus:border-indigo-500 transition">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-1">Secteur</label>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Secteur d'activité</label>
                         <select id="reg-sector" class="w-full rounded-xl bg-slate-950/80 border border-white/10 text-white px-3 py-2.5 text-sm focus:outline-none focus:border-indigo-500 transition">
-                            <option value="Restauration / HCR">Restauration / HCR</option>
+                            <option value="Entreprise / Bureau">Entreprise / Bureau</option>
                             <option value="Commerce / Retail">Commerce / Retail</option>
-                            <option value="Boulangerie / Métiers de bouche">Boulangerie</option>
-                            <option value="Autre entreprise">Autre secteur</option>
+                            <option value="BTP / Artisanat">BTP / Artisanat</option>
+                            <option value="Industrie / Logistique">Industrie / Logistique</option>
+                            <option value="Santé / Services">Santé / Services</option>
+                            <option value="Restauration / HCR">Restauration / HCR</option>
                         </select>
                     </div>
                 </div>
@@ -359,12 +361,9 @@
                     <span id="planning-status-badge" class="inline-flex items-center gap-1 text-[11px] font-bold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full">Brouillon en cours</span>
                 </div>
 
-                <!-- Filtres Pôles -->
-                <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-2xl text-xs">
-                    <button onclick="filterPole('ALL')" data-pole="ALL" class="pole-filter px-3.5 py-2 rounded-xl font-bold bg-white text-slate-900 shadow-sm transition">Tous</button>
-                    <button onclick="filterPole('Salle')" data-pole="Salle" class="pole-filter px-3.5 py-2 rounded-xl font-medium text-slate-600 hover:text-slate-900 transition">Salle</button>
-                    <button onclick="filterPole('Cuisine')" data-pole="Cuisine" class="pole-filter px-3.5 py-2 rounded-xl font-medium text-slate-600 hover:text-slate-900 transition">Cuisine</button>
-                    <button onclick="filterPole('Bar/Plonge')" data-pole="Bar/Plonge" class="pole-filter px-3.5 py-2 rounded-xl font-medium text-slate-600 hover:text-slate-900 transition">Bar / Plonge</button>
+                <!-- Filtres Services / Équipes (Dynamiques selon l'entreprise) -->
+                <div id="pole-filters-container" class="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-2xl text-xs">
+                    <button onclick="filterPole('ALL')" data-pole="ALL" class="pole-filter px-3.5 py-2 rounded-xl font-bold bg-white text-slate-900 shadow-sm transition">Tous les services</button>
                 </div>
 
                 <!-- Actions Export & Publication -->
@@ -417,12 +416,12 @@
                         <div id="weekly-signatures-list" class="space-y-2 text-xs"></div>
                     </div>
 
-                    <!-- Alertes Légales HCR -->
+                    <!-- Alertes Légales Code du Travail -->
                     <div class="premium-card rounded-3xl p-5 border border-slate-200/80 space-y-3">
                         <div class="flex items-center justify-between">
                             <h3 class="font-display font-bold text-sm text-slate-900 flex items-center gap-2">
                                 <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-600"></i>
-                                <span>Alertes Légales HCR</span>
+                                <span>Alertes Temps de Travail</span>
                             </h3>
                             <span id="panel-alert-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800">0</span>
                         </div>
@@ -805,16 +804,21 @@
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label class="font-bold text-slate-700 block mb-1">Poste *</label>
-                            <input type="text" id="emp-role-input" required placeholder="Ex: Serveur, Chef..." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2">
+                            <label class="font-bold text-slate-700 block mb-1">Poste / Fonction *</label>
+                            <input type="text" id="emp-role-input" required placeholder="Ex: Technicien, Vendeur..." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2">
                         </div>
                         <div>
-                            <label class="font-bold text-slate-700 block mb-1">Pôle</label>
-                            <select id="emp-pole-input" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-semibold">
-                                <option value="Salle">Salle</option>
-                                <option value="Cuisine">Cuisine</option>
-                                <option value="Bar/Plonge">Bar / Plonge</option>
-                            </select>
+                            <label class="font-bold text-slate-700 block mb-1">Service / Équipe *</label>
+                            <input type="text" id="emp-pole-input" list="pole-suggestions" required placeholder="Ex: Atelier, Magasin, Bureau..." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-semibold">
+                            <datalist id="pole-suggestions">
+                                <option value="Équipe Principale">
+                                <option value="Bureau / Admin">
+                                <option value="Magasin / Vente">
+                                <option value="Atelier / Chantier">
+                                <option value="Logistique">
+                                <option value="Salle">
+                                <option value="Cuisine">
+                            </datalist>
                         </div>
                     </div>
                     <div class="grid grid-cols-3 gap-2">
@@ -904,21 +908,21 @@
     <!-- MODALE : FEUILLE D'ÉMARGEMENT PDF / IMPRESSION                        -->
     <!-- ===================================================================== -->
     <div id="emargement-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-md z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-5xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+        <div class="bg-white rounded-3xl max-w-6xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
             <div class="p-5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-slate-50">
-                <div class="flex items-center gap-3">
-                    <h3 class="font-display font-bold text-base text-slate-900">Feuille d'Émargement & Export PDF</h3>
+                <div class="flex flex-wrap items-center gap-3">
+                    <h3 class="font-display font-bold text-base text-slate-900">Feuille d'Émargement Équipe (1 Page PDF)</h3>
                     <select id="emargement-emp-select" onchange="renderEmargementPreview()" class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-semibold"></select>
                 </div>
                 <div class="flex items-center gap-2">
                     <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5">
                         <i data-lucide="printer" class="w-4 h-4"></i>
-                        <span>Imprimer / Enregistrer PDF</span>
+                        <span>Imprimer / Enregistrer PDF (1 page)</span>
                     </button>
                     <button onclick="closeEmargementModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-200">✕</button>
                 </div>
             </div>
-            <div id="emargement-printable-area" class="p-6 overflow-y-auto space-y-6 bg-slate-100"></div>
+            <div id="emargement-printable-area" class="p-6 overflow-y-auto bg-slate-100"></div>
         </div>
     </div>
 
@@ -954,60 +958,87 @@
                 <button onclick="closeShiftModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100">✕</button>
             </div>
             <div class="space-y-3 text-xs">
+                <!-- Ajout rapide à la Squadra en 1 clic -->
+                <div class="p-2.5 rounded-2xl bg-indigo-50/70 border border-indigo-200/80 space-y-1.5">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-700 block">⚡ Modèles rapides Squadra (1 clic)</span>
+                    <div class="grid grid-cols-3 gap-1.5">
+                        <button type="button" onclick="applyQuickShiftPreset('MIDI')" class="py-1.5 px-2 rounded-xl bg-white hover:bg-indigo-600 hover:text-white border border-indigo-200 text-indigo-950 font-bold transition text-[11px]">☀️ Midi 10h-15h</button>
+                        <button type="button" onclick="applyQuickShiftPreset('SOIR')" class="py-1.5 px-2 rounded-xl bg-white hover:bg-indigo-600 hover:text-white border border-indigo-200 text-indigo-950 font-bold transition text-[11px]">🌙 Soir 18h-23h</button>
+                        <button type="button" onclick="applyQuickShiftPreset('COUPURE')" class="py-1.5 px-2 rounded-xl bg-white hover:bg-indigo-600 hover:text-white border border-indigo-200 text-indigo-950 font-bold transition text-[11px]">⇄ Coupure</button>
+                        <button type="button" onclick="applyQuickShiftPreset('JOURNEE')" class="py-1.5 px-2 rounded-xl bg-white hover:bg-indigo-600 hover:text-white border border-indigo-200 text-indigo-950 font-bold transition text-[11px]">⏱ Journée 9h-17h</button>
+                        <button type="button" onclick="applyQuickShiftPreset('CFA')" class="py-1.5 px-2 rounded-xl bg-white hover:bg-violet-600 hover:text-white border border-violet-200 text-violet-900 font-bold transition text-[11px]">🎓 CFA / École</button>
+                        <button type="button" onclick="applyQuickShiftPreset('RH')" class="py-1.5 px-2 rounded-xl bg-white hover:bg-slate-700 hover:text-white border border-slate-300 text-slate-700 font-bold transition text-[11px]">🛌 Repos</button>
+                    </div>
+                </div>
                 <div>
                     <label class="font-bold text-slate-700 block mb-1">Statut de la journée</label>
                     <select id="shift-type" onchange="toggleShiftInputs()" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 font-semibold">
-                        <option value="WORK">Service travaillé</option>
-                        <option value="CFA">CFA / École (Apprenti)</option>
+                        <option value="WORK">Journée travaillée</option>
+                        <option value="CFA">Formation / École / CFA</option>
                         <option value="RH">Repos Hebdomadaire (RH)</option>
                         <option value="CP">Congés Payés (CP)</option>
-                        <option value="RCR">Récupération (RCR)</option>
+                        <option value="RCR">Récupération (RTT / RCR)</option>
                         <option value="MAL">Arrêt Maladie</option>
                     </select>
                 </div>
                 <div id="absence-note-field" class="hidden space-y-2 p-3 rounded-2xl bg-violet-50/80 border border-violet-200">
-                    <label class="font-bold text-violet-900 block">Note personnelle / Détail CFA ou Absence</label>
-                    <input type="text" id="absence-note" placeholder="Ex: CFA Montauban — Cours cuisine, Examen blanc..." class="w-full rounded-xl border border-violet-300 bg-white px-3 py-2 text-slate-800">
-                    <p class="text-[11px] text-violet-700">Visible sur la grille planning, l'espace mobile de l'apprenti et la feuille d'émargement.</p>
+                    <label class="font-bold text-violet-900 block">Note personnelle / Détail Formation ou Absence</label>
+                    <input type="text" id="absence-note" placeholder="Ex: Centre de formation, Télétravail, RDV..." class="w-full rounded-xl border border-violet-300 bg-white px-3 py-2 text-slate-800">
+                    <p class="text-[11px] text-violet-700">Visible sur la grille planning, l'espace mobile du salarié et la feuille d'émargement.</p>
                 </div>
                 <div id="work-fields" class="space-y-3">
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label class="font-semibold text-slate-600 block mb-1">Début Service 1</label>
-                            <input type="time" id="s1-start" class="w-full rounded-xl border border-slate-300 px-3 py-2">
+                            <label class="font-semibold text-slate-600 block mb-1">Début Période 1 (Matin / Midi)</label>
+                            <input type="time" id="s1-start" oninput="onShiftTimeChange()" class="w-full rounded-xl border border-slate-300 px-3 py-2">
                         </div>
                         <div>
-                            <label class="font-semibold text-slate-600 block mb-1">Fin Service 1</label>
-                            <input type="time" id="s1-end" class="w-full rounded-xl border border-slate-300 px-3 py-2">
+                            <label class="font-semibold text-slate-600 block mb-1">Fin Période 1</label>
+                            <input type="time" id="s1-end" oninput="onShiftTimeChange()" class="w-full rounded-xl border border-slate-300 px-3 py-2">
                         </div>
                     </div>
                     <label class="flex items-center gap-2 font-semibold text-slate-700 cursor-pointer">
-                        <input type="checkbox" id="has-s2" onchange="toggleS2()" class="rounded text-indigo-600">
-                        <span>Activer une coupure (Service du soir)</span>
+                        <input type="checkbox" id="has-s2" onchange="toggleS2(); onShiftTimeChange();" class="rounded text-indigo-600">
+                        <span>Ajouter une 2ème plage (Après-midi / Soir)</span>
                     </label>
                     <div id="s2-inputs" class="grid grid-cols-2 gap-2 hidden">
                         <div>
-                            <label class="font-semibold text-slate-600 block mb-1">Début Service 2</label>
-                            <input type="time" id="s2-start" class="w-full rounded-xl border border-slate-300 px-3 py-2">
+                            <label class="font-semibold text-slate-600 block mb-1">Début Période 2</label>
+                            <input type="time" id="s2-start" oninput="onShiftTimeChange()" class="w-full rounded-xl border border-slate-300 px-3 py-2">
                         </div>
                         <div>
-                            <label class="font-semibold text-slate-600 block mb-1">Fin Service 2</label>
-                            <input type="time" id="s2-end" class="w-full rounded-xl border border-slate-300 px-3 py-2">
+                            <label class="font-semibold text-slate-600 block mb-1">Fin Période 2</label>
+                            <input type="time" id="s2-end" oninput="onShiftTimeChange()" class="w-full rounded-xl border border-slate-300 px-3 py-2">
                         </div>
                     </div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <div>
-                            <label class="font-semibold text-slate-600 block mb-1">Pause déduite (min)</label>
-                            <input type="number" id="shift-break" value="30" step="5" class="w-full rounded-xl border border-slate-300 px-3 py-2">
+
+                    <!-- Règle de déduction automatique de pause -->
+                    <div class="p-3 rounded-2xl bg-indigo-50/70 border border-indigo-200/80 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <label class="flex items-center gap-2 font-bold text-indigo-950 cursor-pointer">
+                                <input type="checkbox" id="auto-break-cb" checked onchange="onShiftTimeChange()" class="rounded text-indigo-600">
+                                <span>Déduction auto de pause (midi ou soir)</span>
+                            </label>
+                            <span id="shift-net-preview" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-indigo-600 text-white">Net : 7h30</span>
                         </div>
-                        <div>
-                            <label class="font-semibold text-slate-600 block mb-1">Poste occupé</label>
-                            <input type="text" id="shift-role" class="w-full rounded-xl border border-slate-300 px-3 py-2">
+                        <div class="grid grid-cols-2 gap-2 items-center">
+                            <div>
+                                <label class="font-semibold text-slate-600 block mb-1">Pause déduite (min)</label>
+                                <input type="number" id="shift-break" value="30" min="0" max="180" step="5" oninput="updateShiftNetPreview()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 font-bold text-slate-900">
+                            </div>
+                            <div>
+                                <label class="font-semibold text-slate-600 block mb-1">Fonction / Poste</label>
+                                <input type="text" id="shift-role" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5">
+                            </div>
                         </div>
+                        <p id="auto-break-hint" class="text-[10px] text-indigo-700 leading-tight">
+                            Règle auto : déduit automatiquement la pause repas/coupure dès 6h de travail continu (midi ou soir).
+                        </p>
                     </div>
+
                     <div>
-                        <label class="font-semibold text-slate-600 block mb-1">Consigne de service (visible mobile)</label>
-                        <input type="text" id="shift-note" placeholder="Ex: Briefing 18h45..." class="w-full rounded-xl border border-slate-300 px-3 py-2">
+                        <label class="font-semibold text-slate-600 block mb-1">Consigne / Note de mission (visible mobile)</label>
+                        <input type="text" id="shift-note" placeholder="Ex: Ouverture, Chantier Nord, Réunion..." class="w-full rounded-xl border border-slate-300 px-3 py-2">
                     </div>
                 </div>
             </div>
@@ -1156,19 +1187,19 @@
                     employees: [
                         {
                             id: 'emp_init_1', matricule: 'EMP-001', name: 'Camille Moreau', email: 'camille@entreprise.fr', phone: '06 11 22 33 44',
-                            initials: 'CM', role: 'Chef de Rang', pole: 'Salle', contractHours: 35, accessRole: 'employe',
-                            loadedHourlyRate: 19.80, pin: '1234', rcrMinutes: 0, cpDays: 2.5,
+                            initials: 'CM', role: 'Responsable Opérationnel', pole: 'Équipe Principale', contractHours: 35, accessRole: 'employe',
+                            loadedHourlyRate: 21.50, pin: '1234', rcrMinutes: 0, cpDays: 2.5,
                             signatureStatus: 'pending', signatureData: null, signedAt: null, signatureHash: null, contestReason: ''
                         }
                     ],
                     shifts: {
                         emp_init_1: {
-                            lun: { type: 'WORK', s1Start: '11:00', s1End: '15:00', hasS2: true, s2Start: '18:30', s2End: '22:30', breakMin: 30, role: 'Salle', note: '' },
-                            mar: { type: 'WORK', s1Start: '11:00', s1End: '15:00', hasS2: true, s2Start: '18:30', s2End: '22:30', breakMin: 30, role: 'Salle', note: '' },
-                            mer: { type: 'RH' },
-                            jeu: { type: 'WORK', s1Start: '11:30', s1End: '15:00', hasS2: true, s2Start: '18:30', s2End: '23:00', breakMin: 30, role: 'Salle', note: '' },
-                            ven: { type: 'WORK', s1Start: '11:30', s1End: '15:00', hasS2: true, s2Start: '18:30', s2End: '23:30', breakMin: 30, role: 'Salle', note: '' },
-                            sam: { type: 'WORK', s1Start: '12:00', s1End: '15:30', hasS2: true, s2Start: '18:30', s2End: '23:30', breakMin: 30, role: 'Salle', note: '' },
+                            lun: { type: 'WORK', s1Start: '09:00', s1End: '17:00', hasS2: false, breakMin: 60, autoBreak: true, role: 'Responsable Opérationnel', note: '' },
+                            mar: { type: 'WORK', s1Start: '09:00', s1End: '17:00', hasS2: false, breakMin: 60, autoBreak: true, role: 'Responsable Opérationnel', note: '' },
+                            mer: { type: 'WORK', s1Start: '09:00', s1End: '17:00', hasS2: false, breakMin: 60, autoBreak: true, role: 'Responsable Opérationnel', note: '' },
+                            jeu: { type: 'WORK', s1Start: '09:00', s1End: '17:00', hasS2: false, breakMin: 60, autoBreak: true, role: 'Responsable Opérationnel', note: '' },
+                            ven: { type: 'WORK', s1Start: '09:00', s1End: '17:00', hasS2: false, breakMin: 60, autoBreak: true, role: 'Responsable Opérationnel', note: '' },
+                            sam: { type: 'RH' },
                             dim: { type: 'RH' }
                         }
                     },
@@ -1188,26 +1219,26 @@
                     {
                         id: 'emp1', matricule: 'EMP-001', name: 'Lucas Martin', email: 'lucas@proplan.fr', phone: '06 12 34 56 78',
                         initials: 'LM', role: 'Chef de Rang', pole: 'Salle', contractHours: 39, accessRole: 'employe',
-                        loadedHourlyRate: 21.40, pin: '1234', rcrMinutes: 180, cpDays: 18.5,
+                        loadedHourlyRate: 21.40, pin: '1234', rcrMinutes: 180, cpDays: 18.5, cpTakenMonth: 1, priorMonthWorkedMins: 7140,
                         signatureStatus: 'signed', signatureData: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="50"><path d="M12 36 Q 38 8, 62 34 T 118 22 T 148 35" stroke="%230f172a" stroke-width="2.5" fill="none"/></svg>',
                         signedAt: '14/12/2026 18:12 UTC', signatureHash: '8f94e2c1a7b04d39e6f1208b94c3d7a15e82f049b6c1d3e7a902f4b8c1d5e3a2', contestReason: ''
                     },
                     {
                         id: 'emp2', matricule: 'EMP-002', name: 'Thomas Bernard', email: 'thomas@proplan.fr', phone: '06 23 45 67 89',
                         initials: 'TB', role: 'Second de Cuisine', pole: 'Cuisine', contractHours: 39, accessRole: 'manager',
-                        loadedHourlyRate: 24.80, pin: '5678', rcrMinutes: 330, cpDays: 22.0,
+                        loadedHourlyRate: 24.80, pin: '5678', rcrMinutes: 330, cpDays: 22.0, cpTakenMonth: 0, priorMonthWorkedMins: 7440,
                         signatureStatus: 'pending', signatureData: null, signedAt: null, signatureHash: null, contestReason: ''
                     },
                     {
                         id: 'emp3', matricule: 'EMP-003', name: 'Chloé Petit', email: 'chloe@proplan.fr', phone: '06 34 56 78 90',
                         initials: 'CP', role: 'Barmaid / Runner', pole: 'Bar/Plonge', contractHours: 35, accessRole: 'employe',
-                        loadedHourlyRate: 18.90, pin: '9012', rcrMinutes: 90, cpDays: 12.0,
+                        loadedHourlyRate: 18.90, pin: '9012', rcrMinutes: 90, cpDays: 12.0, cpTakenMonth: 2, priorMonthWorkedMins: 6300,
                         signatureStatus: 'pending', signatureData: null, signedAt: null, signatureHash: null, contestReason: ''
                     },
                     {
                         id: 'emp4', matricule: 'EMP-004', name: 'Inès Khelifi', email: 'ines@proplan.fr', phone: '06 45 67 89 01',
                         initials: 'IK', role: 'Apprentie Cuisine', pole: 'Cuisine', contractHours: 35, accessRole: 'employe',
-                        loadedHourlyRate: 13.50, pin: '4321', rcrMinutes: 240, cpDays: 15.5,
+                        loadedHourlyRate: 13.50, pin: '4321', rcrMinutes: 240, cpDays: 15.5, cpTakenMonth: 0, priorMonthWorkedMins: 6120,
                         signatureStatus: 'pending', signatureData: null, signedAt: null, signatureHash: null, contestReason: ''
                     }
                 ],
@@ -1763,39 +1794,57 @@
             document.getElementById('kpi-revenue').textContent = `${totalForecastCA.toLocaleString('fr-FR')} €`;
             document.getElementById('kpi-productivity').textContent = `${Math.round(productivity)} €/h`;
             document.getElementById('kpi-signatures-count').textContent = `${signedCount} / ${state.employees.length} signés`;
-            document.getElementById('kpi-alerts-count').textContent = alerts.length > 0 ? `${alerts.length} alerte(s) HCR` : '✓ Conforme HCR';
+            document.getElementById('kpi-alerts-count').textContent = alerts.length > 0 ? `${alerts.length} alerte(s) légale(s)` : '✓ Conforme Code du travail';
+
+            // Boutons de filtres Services / Équipes dynamiques
+            const uniquePoles = [...new Set(state.employees.map(e => e.pole).filter(Boolean))];
+            if (state.activePole !== 'ALL' && !uniquePoles.includes(state.activePole)) {
+                state.activePole = 'ALL';
+            }
+            const poleContainer = document.getElementById('pole-filters-container');
+            if (poleContainer) {
+                poleContainer.innerHTML = [
+                    `<button onclick="filterPole('ALL')" data-pole="ALL" class="pole-filter px-3.5 py-2 rounded-xl transition ${state.activePole === 'ALL' ? 'font-bold bg-white text-slate-900 shadow-sm' : 'font-medium text-slate-600 hover:text-slate-900'}">Tous (${state.employees.length})</button>`,
+                    ...uniquePoles.map(pole => `
+                        <button onclick="filterPole('${pole.replace(/'/g, "\\'")}')" data-pole="${pole}" class="pole-filter px-3.5 py-2 rounded-xl transition ${state.activePole === pole ? 'font-bold bg-white text-slate-900 shadow-sm' : 'font-medium text-slate-600 hover:text-slate-900'}">${pole}</button>
+                    `)
+                ].join('');
+            }
 
             // En-tête Grille
             const thead = document.getElementById('schedule-thead');
             thead.innerHTML = `
-                <th class="p-4 min-w-[215px] sticky left-0 bg-slate-50 z-10 border-r border-slate-200/80 font-display text-slate-800">Collaborateur / Contrat</th>
+                <th class="p-4 min-w-[205px] sticky left-0 bg-slate-50 z-10 border-r border-slate-200/80 font-display text-slate-800">Collaborateur / Contrat</th>
                 ${DAYS.map(d => `
                     <th class="p-3.5 text-center min-w-[125px]">
                         <span class="block font-display text-slate-900 font-bold">${d.label}</span>
                         <span class="text-[11px] font-medium text-slate-400">${d.date}${showFinances ? ` • CA ${state.forecasts[d.key]}€` : ''}</span>
                     </th>
                 `).join('')}
-                <th class="p-4 text-right min-w-[115px] bg-slate-100/70 font-display text-slate-800">Total / Contrat</th>
+                <th class="p-3.5 text-right min-w-[175px] bg-slate-100/80 font-display text-slate-800 border-l border-slate-200/80">Hebdo & Récap Mois</th>
             `;
 
             // Corps Grille
             const tbody = document.getElementById('schedule-tbody');
             tbody.innerHTML = filteredEmployees.map(emp => {
                 let empWeekMins = 0;
+                let weekCpDays = 0;
                 const cells = DAYS.map(d => {
                     const sh = state.shifts[emp.id]?.[d.key] || { type: 'RH' };
                     const mins = calcDayWorkedMinutes(sh);
                     empWeekMins += mins;
+                    if (sh.type === 'CP') weekCpDays += 1;
 
                     if (sh.type === 'WORK') {
+                        const breakTag = (Number(sh.breakMin) || 0) > 0 ? `-${sh.breakMin}m` : '';
                         return `
                             <td onclick="openShiftModal('${emp.id}', '${d.key}')" class="p-2 cursor-pointer align-top">
                                 <div class="shift-card p-2.5 rounded-2xl bg-gradient-to-br from-indigo-50 to-violet-50/70 border border-indigo-200/80 space-y-1">
                                     <div class="font-bold text-indigo-950 text-[11px]">${sh.s1Start} – ${sh.s1End}</div>
                                     ${sh.hasS2 ? `<div class="font-bold text-violet-900 text-[11px]">${sh.s2Start} – ${sh.s2End}</div>` : ''}
-                                    <div class="flex items-center justify-between pt-1">
-                                        <span class="text-[10px] font-bold text-indigo-600">${formatMinutes(mins)}</span>
-                                        ${sh.note ? `<span class="text-[10px] text-amber-700 truncate max-w-[70px]" title="${sh.note}">📌 ${sh.note}</span>` : ''}
+                                    <div class="flex items-center justify-between pt-1 gap-1">
+                                        <span class="text-[10px] font-bold text-indigo-600">${formatMinutes(mins)} ${breakTag ? `<span class="text-[9px] font-normal text-slate-500">(${breakTag})</span>` : ''}</span>
+                                        ${sh.note ? `<span class="text-[10px] text-amber-700 truncate max-w-[65px]" title="${sh.note}">📌 ${sh.note}</span>` : ''}
                                     </div>
                                 </div>
                             </td>
@@ -1811,8 +1860,15 @@
                         `;
                     } else if (sh.type === 'RH') {
                         return `
-                            <td onclick="openShiftModal('${emp.id}', '${d.key}')" class="p-2 cursor-pointer align-middle text-center">
-                                <span class="inline-block px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-400 font-semibold text-[11px] transition">Repos</span>
+                            <td onclick="openShiftModal('${emp.id}', '${d.key}')" class="p-2 cursor-pointer align-middle text-center group">
+                                <div class="inline-flex flex-col items-center gap-1">
+                                    <span class="inline-block px-3 py-1.5 rounded-xl bg-slate-100 group-hover:bg-indigo-50 text-slate-400 group-hover:text-indigo-600 font-semibold text-[11px] transition">Repos</span>
+                                    <div class="hidden group-hover:flex items-center gap-1" onclick="event.stopPropagation()">
+                                        <button type="button" onclick="quickAddCellPreset('${emp.id}', '${d.key}', 'MIDI')" class="px-1.5 py-0.5 rounded bg-indigo-600 text-white text-[9px] font-bold" title="Ajouter Midi 10h-15h">+Midi</button>
+                                        <button type="button" onclick="quickAddCellPreset('${emp.id}', '${d.key}', 'SOIR')" class="px-1.5 py-0.5 rounded bg-violet-600 text-white text-[9px] font-bold" title="Ajouter Soir 18h-23h">+Soir</button>
+                                        <button type="button" onclick="quickAddCellPreset('${emp.id}', '${d.key}', 'COUPURE')" class="px-1.5 py-0.5 rounded bg-slate-800 text-white text-[9px] font-bold" title="Ajouter Coupure">+Coup.</button>
+                                    </div>
+                                </div>
                             </td>
                         `;
                     } else {
@@ -1829,6 +1885,11 @@
 
                 const diffMins = empWeekMins - emp.contractHours * 60;
                 const diffLabel = diffMins === 0 ? 'Conforme' : (diffMins > 0 ? `+${formatMinutes(diffMins)}` : `-${formatMinutes(Math.abs(diffMins))}`);
+                const priorMonthMins = emp.priorMonthWorkedMins !== undefined ? emp.priorMonthWorkedMins : Math.round(emp.contractHours * 60 * 3.1);
+                const monthTotalMins = priorMonthMins + empWeekMins;
+                const monthTargetMins = Math.round(emp.contractHours * 4.33 * 60);
+                const monthDeltaMins = monthTotalMins - monthTargetMins;
+                const monthCpTaken = (emp.cpTakenMonth || 0) + weekCpDays;
 
                 return `
                     <tr class="hover:bg-slate-50/70 transition">
@@ -1842,9 +1903,29 @@
                             </div>
                         </td>
                         ${cells}
-                        <td class="p-3.5 text-right bg-slate-50/60">
-                            <div class="font-display font-extrabold text-slate-900">${formatMinutes(empWeekMins)}</div>
-                            <div class="text-[10px] font-bold ${diffMins > 0 ? 'text-amber-600' : 'text-emerald-600'}">${diffLabel} / ${emp.contractHours}h</div>
+                        <td class="p-3 text-right bg-slate-50/80 border-l border-slate-200/80 align-top space-y-1.5">
+                            <div>
+                                <div class="font-display font-extrabold text-sm text-slate-900">${formatMinutes(empWeekMins)} <span class="text-[10px] font-normal text-slate-400">/ ${emp.contractHours}h</span></div>
+                                <div class="text-[10px] font-bold ${diffMins > 0 ? 'text-amber-600' : 'text-emerald-600'}">${diffLabel} hebdo</div>
+                            </div>
+                            <div class="pt-1.5 border-t border-slate-200/90 text-[10px] space-y-0.5 text-left bg-white p-2 rounded-xl border border-slate-200/70">
+                                <div class="flex justify-between font-bold text-indigo-950">
+                                    <span>Mois Déc. :</span>
+                                    <span>${formatMinutes(monthTotalMins)}</span>
+                                </div>
+                                <div class="flex justify-between text-slate-500">
+                                    <span>Écart mois :</span>
+                                    <span class="font-bold ${monthDeltaMins >= 0 ? 'text-amber-600' : 'text-slate-600'}">${monthDeltaMins >= 0 ? '+' : '-'}${formatMinutes(Math.abs(monthDeltaMins))}</span>
+                                </div>
+                                <div class="flex justify-between text-slate-500">
+                                    <span>CP pris / solde :</span>
+                                    <span class="font-bold text-emerald-700">${monthCpTaken}j / ${emp.cpDays}j</span>
+                                </div>
+                                <div class="flex justify-between text-slate-500">
+                                    <span>Récup RCR :</span>
+                                    <span class="font-bold text-indigo-600">+${formatMinutes(emp.rcrMinutes)}</span>
+                                </div>
+                            </div>
                         </td>
                     </tr>
                 `;
@@ -1900,7 +1981,7 @@
             // Panneau Latéral : Alertes Légales
             document.getElementById('panel-alert-badge').textContent = alerts.length;
             document.getElementById('legal-alerts-list').innerHTML = alerts.length === 0
-                ? `<div class="p-3 rounded-2xl bg-emerald-50 text-emerald-800 font-semibold">✓ Aucune infraction HCR détectée.</div>`
+                ? `<div class="p-3 rounded-2xl bg-emerald-50 text-emerald-800 font-semibold">✓ Aucune infraction légale détectée.</div>`
                 : alerts.map(a => `
                     <div class="p-2.5 rounded-2xl bg-rose-50 border border-rose-200">
                         <div class="font-bold text-rose-900">${a.empName} • ${a.title}</div>
@@ -2074,7 +2155,7 @@
             document.getElementById('emp-email-input').value = '';
             document.getElementById('emp-phone-input').value = '';
             document.getElementById('emp-role-input').value = '';
-            document.getElementById('emp-pole-input').value = 'Salle';
+            document.getElementById('emp-pole-input').value = 'Équipe Principale';
             document.getElementById('emp-contract-input').value = '35';
             document.getElementById('emp-access-role-input').value = 'employe';
             document.getElementById('emp-rate-input').value = '19.50';
@@ -2191,184 +2272,78 @@
         }
 
         // -------------------------------------------------------------------------
-        // 5C. DIFFUSION DU PLANNING (EMAIL, WHATSAPP, SMS, COPIE)
-        // -------------------------------------------------------------------------
-        function buildEmployeeScheduleMessage(emp) {
-            const weekNum = 51 + state.weekOffset;
-            const company = currentSession?.companyName || state.companyName || 'Notre Établissement';
-            let totalMins = 0;
-            const lines = DAYS.map(d => {
-                const sh = state.shifts[emp.id]?.[d.key] || { type: 'RH' };
-                if (sh.type === 'WORK') {
-                    totalMins += calcDayWorkedMinutes(sh);
-                    return `• ${d.label} ${d.date} : ${sh.s1Start}-${sh.s1End}${sh.hasS2 ? ' / ' + sh.s2Start + '-' + sh.s2End : ''}${sh.note ? ' (' + sh.note + ')' : ''}`;
-                }
-                const label = sh.type === 'CFA' ? `CFA / École${sh.note ? ' (' + sh.note + ')' : ''}` : (sh.type === 'RH' ? 'Repos' : sh.type);
-                return `• ${d.label} ${d.date} : ${label}`;
-            });
-
-            return `Bonjour ${emp.name},\n\nVoici ton planning ${company} pour la Semaine ${weekNum} (Total : ${formatMinutes(totalMins)}) :\n\n${lines.join('\n')}\n\nTon code PIN borne pointeuse : ${emp.pin}\nAccès ProPlan : ${window.location.href}`;
-        }
-
-        function formatPhoneForWhatsApp(phone) {
-            if (!phone) return '';
-            let digits = phone.replace(/\D/g, '');
-            if (digits.startsWith('0') && digits.length === 10) {
-                digits = '33' + digits.slice(1);
-            }
-            return digits;
-        }
-
-        function openSharePlanningModal() {
-            const weekNum = 51 + state.weekOffset;
-            document.getElementById('share-modal-subtitle').textContent = `Semaine ${weekNum} • Cliquez sur Email, WhatsApp ou SMS pour envoyer ses horaires à chaque salarié.`;
-            const listEl = document.getElementById('share-employees-list');
-
-            listEl.innerHTML = state.employees.map(emp => {
-                const hasEmail = emp.email && emp.email.includes('@');
-                return `
-                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-3">
-                        <div class="flex items-center gap-3 min-w-0">
-                            <div class="w-9 h-9 rounded-xl bg-slate-900 text-white font-bold text-xs flex items-center justify-center shrink-0">${emp.initials}</div>
-                            <div>
-                                <div class="font-bold text-slate-900">${emp.name} <span class="text-[11px] font-normal text-slate-500">(${emp.role})</span></div>
-                                <div class="text-[11px] text-slate-500">
-                                    ${hasEmail ? `✉️ ${emp.email}` : '<span class="text-rose-500">Aucun email</span>'} •
-                                    ${emp.phone ? `📱 ${emp.phone}` : '<span class="text-rose-500">Aucun téléphone</span>'}
-                                </div>
-                            </div>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-1.5">
-                            <button onclick="sendEmployeeEmail('${emp.id}')" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition">
-                                ✉️ Email
-                            </button>
-                            <button onclick="sendEmployeeWhatsApp('${emp.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition">
-                                💬 WhatsApp
-                            </button>
-                            <button onclick="sendEmployeeSMS('${emp.id}')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold transition">
-                                📱 SMS
-                            </button>
-                            <button onclick="copyEmployeeMessage('${emp.id}')" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold transition">
-                                📋 Copier
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            const m = document.getElementById('share-planning-modal');
-            m.classList.remove('hidden');
-            m.classList.add('flex');
-        }
-
-        function closeSharePlanningModal() {
-            const m = document.getElementById('share-planning-modal');
-            m.classList.add('hidden');
-            m.classList.remove('flex');
-        }
-
-        function sendEmployeeEmail(empId) {
-            const emp = state.employees.find(e => e.id === empId);
-            if (!emp) return;
-            if (!emp.email) {
-                showToast(`Ajoutez d'abord l'email de ${emp.name} dans "Gérer l'Équipe".`, 'warning');
-                return;
-            }
-            const weekNum = 51 + state.weekOffset;
-            const subject = encodeURIComponent(`Votre planning ProPlan - Semaine ${weekNum}`);
-            const body = encodeURIComponent(buildEmployeeScheduleMessage(emp));
-            window.open(`mailto:${emp.email}?subject=${subject}&body=${body}`, '_blank');
-        }
-
-        function sendEmployeeWhatsApp(empId) {
-            const emp = state.employees.find(e => e.id === empId);
-            if (!emp) return;
-            const waPhone = formatPhoneForWhatsApp(emp.phone);
-            const text = encodeURIComponent(buildEmployeeScheduleMessage(emp));
-            const url = waPhone ? `https://wa.me/${waPhone}?text=${text}` : `https://wa.me/?text=${text}`;
-            window.open(url, '_blank');
-        }
-
-        function sendEmployeeSMS(empId) {
-            const emp = state.employees.find(e => e.id === empId);
-            if (!emp) return;
-            if (!emp.phone) {
-                showToast(`Ajoutez d'abord le téléphone de ${emp.name} dans "Gérer l'Équipe".`, 'warning');
-                return;
-            }
-            const cleanPhone = emp.phone.replace(/\s+/g, '');
-            const body = encodeURIComponent(buildEmployeeScheduleMessage(emp));
-            window.location.href = `sms:${cleanPhone}?body=${body}`;
-        }
-
-        function copyEmployeeMessage(empId) {
-            const emp = state.employees.find(e => e.id === empId);
-            if (!emp) return;
-            copyTextFallback(buildEmployeeScheduleMessage(emp));
-            showToast(`Planning de ${emp.name} copié ! Collez-le où vous voulez.`, 'success');
-        }
-
-        function copyAppLinkForTeam() {
-            copyTextFallback(window.location.href);
-            showToast('Lien ProPlan copié ! Envoyez-le à votre équipe.', 'success');
-        }
-
-        function sendBulkEmailPlanning() {
-            const emails = state.employees.map(e => e.email).filter(e => e && e.includes('@'));
-            if (emails.length === 0) {
-                showToast('Aucun email renseigné dans "Gérer l\'Équipe".', 'warning');
-                return;
-            }
-            const weekNum = 51 + state.weekOffset;
-            const subject = encodeURIComponent(`Planning Équipe ProPlan - Semaine ${weekNum}`);
-            const body = encodeURIComponent(`Bonjour à tous,\n\nLe planning de la Semaine ${weekNum} est disponible sur ProPlan :\n${window.location.href}\n\nBonne semaine !`);
-            window.open(`mailto:?bcc=${emails.join(',')}&subject=${subject}&body=${body}`, '_blank');
-        }
-
-        function copyTextFallback(text) {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-        }
-
-        function approveRequest(reqId) {
-            const idx = state.requests.findIndex(r => r.id === reqId);
-            if (idx === -1) return;
-            const req = state.requests[idx];
-            const emp = state.employees.find(e => e.id === req.empId);
-
-            if (req.type === 'ECART' && emp && req.minutesDelta) {
-                emp.rcrMinutes += req.minutesDelta;
-                showToast(`+${req.minutesDelta} min ajoutées au compteur RCR de ${emp.name}`, 'success');
-            } else if (req.type === 'SWAP' && req.targetEmpId && req.dayKey) {
-                const temp = state.shifts[req.empId][req.dayKey];
-                state.shifts[req.empId][req.dayKey] = state.shifts[req.targetEmpId][req.dayKey];
-                state.shifts[req.targetEmpId][req.dayKey] = temp;
-                showToast('Échange de shift appliqué sur le planning !', 'success');
-            } else if (req.type === 'CONGE' && req.dayKey) {
-                state.shifts[req.empId][req.dayKey] = { type: req.leaveCode || 'CP' };
-                showToast('Absence validée et intégrée au planning.', 'success');
-            }
-
-            state.requests.splice(idx, 1);
-            renderManagerView();
-        }
-
-        function rejectRequest(reqId) {
-            state.requests = state.requests.filter(r => r.id !== reqId);
-            renderManagerView();
-            showToast('Demande refusée.', 'info');
-        }
-
-        // -------------------------------------------------------------------------
-        // 6. ÉDITION D'UN CRÉNEAU & CA PRÉVISIONNEL
+        // 6. ÉDITION D'UN CRÉNEAU, DÉDUCTION AUTO DE PAUSE & CA PRÉVISIONNEL
         // -------------------------------------------------------------------------
         let editingTarget = { empId: null, dayKey: null };
+
+        function calculateAutoBreakMinutes(s1Start, s1End, hasS2, s2Start, s2End) {
+            const start1 = parseTimeToMinutes(s1Start);
+            let end1 = parseTimeToMinutes(s1End);
+            if (end1 <= start1) end1 += 24 * 60;
+            const dur1 = Math.max(0, end1 - start1);
+
+            if (!hasS2 || !s2Start || !s2End) {
+                // Journée continue ou service long (midi ou soir)
+                if (dur1 >= 8 * 60) {
+                    // Chevauchement pause méridienne (12h-14h) -> 45 min, sinon (soir/nuit) -> 30 min
+                    const coversLunch = start1 <= 12 * 60 && end1 >= 14 * 60;
+                    return { breakMin: coversLunch ? 45 : 30, reason: coversLunch ? '45 min auto (journée ≥ 8h avec pause midi)' : '30 min auto (service continu ≥ 8h)' };
+                }
+                if (dur1 >= 6 * 60) {
+                    // Obligation légale : 20 à 30 min dès 6h de travail consécutif (midi ou soir)
+                    const isEvening = start1 >= 16 * 60 || end1 > 21 * 60;
+                    return { breakMin: 30, reason: isEvening ? '30 min auto (service du soir ≥ 6h)' : '30 min auto (service continu ≥ 6h)' };
+                }
+                return { breakMin: 0, reason: '0 min auto (plage continue < 6h)' };
+            } else {
+                // Deux plages saisies (ex: matin/après-midi ou service midi + service soir)
+                const start2 = parseTimeToMinutes(s2Start);
+                let end2 = parseTimeToMinutes(s2End);
+                if (end2 <= start2) end2 += 24 * 60;
+                const dur2 = Math.max(0, end2 - start2);
+                const maxContinuous = Math.max(dur1, dur2);
+                if (maxContinuous >= 6 * 60) {
+                    return { breakMin: 30, reason: '30 min auto (une des plages atteint ≥ 6h)' };
+                }
+                return { breakMin: 0, reason: '0 min auto (coupure déjà déduite entre les 2 plages)' };
+            }
+        }
+
+        function onShiftTimeChange() {
+            const autoCb = document.getElementById('auto-break-cb');
+            const breakInput = document.getElementById('shift-break');
+            const hintEl = document.getElementById('auto-break-hint');
+
+            if (autoCb && autoCb.checked) {
+                const res = calculateAutoBreakMinutes(
+                    document.getElementById('s1-start').value,
+                    document.getElementById('s1-end').value,
+                    document.getElementById('has-s2').checked,
+                    document.getElementById('s2-start').value,
+                    document.getElementById('s2-end').value
+                );
+                breakInput.value = res.breakMin;
+                if (hintEl) hintEl.textContent = `Règle auto active : ${res.reason}.`;
+            } else if (hintEl) {
+                hintEl.textContent = 'Saisie manuelle de la pause déduite.';
+            }
+            updateShiftNetPreview();
+        }
+
+        function updateShiftNetPreview() {
+            const previewEl = document.getElementById('shift-net-preview');
+            if (!previewEl) return;
+            const netMins = calcDayWorkedMinutes({
+                type: 'WORK',
+                s1Start: document.getElementById('s1-start').value,
+                s1End: document.getElementById('s1-end').value,
+                hasS2: document.getElementById('has-s2').checked,
+                s2Start: document.getElementById('s2-start').value,
+                s2End: document.getElementById('s2-end').value,
+                breakMin: Number(document.getElementById('shift-break').value) || 0
+            });
+            previewEl.textContent = `Net : ${formatMinutes(netMins)}`;
+        }
 
         function openShiftModal(empId, dayKey) {
             editingTarget = { empId, dayKey };
@@ -2378,11 +2353,12 @@
 
             document.getElementById('modal-shift-subtitle').textContent = `${emp.name} • ${dayObj.label} ${dayObj.date}`;
             document.getElementById('shift-type').value = sh.type || 'WORK';
-            document.getElementById('s1-start').value = sh.s1Start || '10:30';
-            document.getElementById('s1-end').value = sh.s1End || '15:00';
+            document.getElementById('s1-start').value = sh.s1Start || '09:00';
+            document.getElementById('s1-end').value = sh.s1End || '17:00';
             document.getElementById('has-s2').checked = !!sh.hasS2;
             document.getElementById('s2-start').value = sh.s2Start || '18:30';
             document.getElementById('s2-end').value = sh.s2End || '22:30';
+            document.getElementById('auto-break-cb').checked = sh.autoBreak !== false;
             document.getElementById('shift-break').value = sh.breakMin !== undefined ? sh.breakMin : 30;
             document.getElementById('shift-role').value = sh.role || emp.role;
             document.getElementById('shift-note').value = sh.note || '';
@@ -2390,6 +2366,11 @@
 
             toggleShiftInputs();
             toggleS2();
+            if (sh.type !== 'WORK' && document.getElementById('auto-break-cb').checked) {
+                onShiftTimeChange();
+            } else {
+                updateShiftNetPreview();
+            }
 
             const m = document.getElementById('shift-modal');
             m.classList.remove('hidden');
@@ -2414,6 +2395,48 @@
             document.getElementById('s2-inputs').classList.toggle('hidden', !hasS2);
         }
 
+        function getSquadraPresetShift(presetKey, roleLabel = 'Service') {
+            const presets = {
+                MIDI: { type: 'WORK', s1Start: '10:00', s1End: '15:00', hasS2: false, breakMin: 0, role: roleLabel, note: '' },
+                SOIR: { type: 'WORK', s1Start: '18:00', s1End: '23:00', hasS2: false, breakMin: 0, role: roleLabel, note: '' },
+                COUPURE: { type: 'WORK', s1Start: '11:00', s1End: '15:00', hasS2: true, s2Start: '18:30', s2End: '22:30', breakMin: 30, role: roleLabel, note: '' },
+                JOURNEE: { type: 'WORK', s1Start: '09:00', s1End: '17:00', hasS2: false, breakMin: 30, role: roleLabel, note: '' },
+                CFA: { type: 'CFA', note: 'CFA / École' },
+                RH: { type: 'RH', note: '' }
+            };
+            return presets[presetKey] || presets.MIDI;
+        }
+
+        function quickAddCellPreset(empId, dayKey, presetKey) {
+            const emp = state.employees.find(e => e.id === empId);
+            if (!emp) return;
+            if (!state.shifts[empId]) state.shifts[empId] = {};
+            state.shifts[empId][dayKey] = getSquadraPresetShift(presetKey, emp.role);
+            renderManagerView();
+            showToast(`Créneau ${presetKey} ajouté pour ${emp.name} !`, 'success');
+        }
+
+        function applyQuickShiftPreset(presetKey) {
+            const { empId } = editingTarget;
+            const emp = state.employees.find(e => e.id === empId);
+            const preset = getSquadraPresetShift(presetKey, emp ? emp.role : 'Service');
+
+            document.getElementById('shift-type').value = preset.type;
+            if (preset.type === 'WORK') {
+                document.getElementById('s1-start').value = preset.s1Start;
+                document.getElementById('s1-end').value = preset.s1End;
+                document.getElementById('has-s2').checked = !!preset.hasS2;
+                document.getElementById('s2-start').value = preset.s2Start || '18:30';
+                document.getElementById('s2-end').value = preset.s2End || '22:30';
+                document.getElementById('shift-break').value = preset.breakMin || 0;
+            } else if (preset.type === 'CFA') {
+                document.getElementById('absence-note').value = preset.note || 'CFA / École';
+            }
+            toggleShiftInputs();
+            toggleS2();
+            saveShiftModal();
+        }
+
         function saveShiftModal() {
             const { empId, dayKey } = editingTarget;
             const type = document.getElementById('shift-type').value;
@@ -2425,6 +2448,7 @@
                     hasS2: document.getElementById('has-s2').checked,
                     s2Start: document.getElementById('s2-start').value,
                     s2End: document.getElementById('s2-end').value,
+                    autoBreak: document.getElementById('auto-break-cb').checked,
                     breakMin: Number(document.getElementById('shift-break').value) || 0,
                     role: document.getElementById('shift-role').value,
                     note: document.getElementById('shift-note').value
@@ -2435,7 +2459,7 @@
             }
             closeShiftModal();
             renderManagerView();
-            showToast('Créneau mis à jour & ratio recalculé.', 'success');
+            showToast('Créneau enregistré avec pause déduite & ratio recalculé.', 'success');
         }
 
         function deleteShiftDay() {
@@ -2476,79 +2500,126 @@
         }
 
         // -------------------------------------------------------------------------
-        // 7. EXPORT CSV PAIE (COMPATIBLE EXCEL FRANÇAIS UTF-8 BOM)
+        // 6B. DIFFUSION DU PLANNING (EMAIL / WHATSAPP / SMS) & VALIDATION DEMANDES
         // -------------------------------------------------------------------------
-        function exportPayrollCSV() {
-            const headers = [
-                'Matricule',
-                'Nom_Prenom',
-                'Poste',
-                'Pole',
-                'Heures_Contrat_Hebdo',
-                'Heures_Planifiees_Decimales',
-                'Heures_Normales',
-                'Heures_Supplementaires',
-                'Jours_Repos_RH',
-                'Jours_CFA_Ecole',
-                'Jours_CP',
-                'Solde_Recup_RCR_Heures',
-                'Solde_CP_Jours',
-                'Cout_Charge_Estime_EUR',
-                'Feuille_Signee'
-            ];
-
-            const rows = state.employees.map(emp => {
-                let workedMins = 0;
-                let rhDays = 0;
-                let cfaDays = 0;
-                let cpDays = 0;
-
-                DAYS.forEach(d => {
-                    const sh = state.shifts[emp.id]?.[d.key];
-                    if (!sh || sh.type === 'RH') rhDays++;
-                    else if (sh.type === 'CFA') cfaDays++;
-                    else if (sh.type === 'CP') cpDays++;
-                    else if (sh.type === 'WORK') workedMins += calcDayWorkedMinutes(sh);
-                });
-
-                const workedHours = workedMins / 60;
-                const normalHours = Math.min(emp.contractHours, workedHours);
-                const overtimeHours = Math.max(0, workedHours - emp.contractHours);
-                const cost = workedHours * emp.loadedHourlyRate;
-
-                return [
-                    emp.matricule,
-                    emp.name,
-                    emp.role,
-                    emp.pole,
-                    emp.contractHours.toFixed(2).replace('.', ','),
-                    workedHours.toFixed(2).replace('.', ','),
-                    normalHours.toFixed(2).replace('.', ','),
-                    overtimeHours.toFixed(2).replace('.', ','),
-                    rhDays,
-                    cfaDays,
-                    cpDays,
-                    emp.rcrMinutes ? (emp.rcrMinutes / 60).toFixed(2).replace('.', ',') : '0,00',
-                    emp.cpDays.toFixed(1).replace('.', ','),
-                    cost.toFixed(2).replace('.', ','),
-                    emp.signatureStatus === 'signed' ? `OUI (${emp.signedAt})` : (emp.signatureStatus === 'contested' ? 'CONTESTE' : 'EN_ATTENTE')
-                ].join(';');
+        function buildEmployeeScheduleMessage(emp) {
+            const weekNum = 51 + state.weekOffset;
+            const company = currentSession?.companyName || state.companyName || 'ProPlan';
+            const lines = DAYS.map(d => {
+                const sh = state.shifts[emp.id]?.[d.key] || { type: 'RH' };
+                if (sh.type === 'WORK') {
+                    const p2 = sh.hasS2 && sh.s2Start ? ` & ${sh.s2Start}-${sh.s2End}` : '';
+                    return `• ${d.label} ${d.date} : ${sh.s1Start}-${sh.s1End}${p2} (${formatMinutes(calcDayWorkedMinutes(sh))})`;
+                }
+                return `• ${d.label} ${d.date} : ${sh.type === 'RH' ? 'Repos' : sh.type}`;
             });
+            return `Bonjour ${emp.name},\nVoici votre planning ${company} (Semaine ${weekNum}) :\n\n${lines.join('\n')}\n\nCode PIN Borne : ${emp.pin}\nAccès espace salarié : ${window.location.href}`;
+        }
 
-            // Ajout du BOM UTF-8 (\uFEFF) pour une ouverture parfaite des accents dans Excel
-            const csvContent = '\uFEFF' + [headers.join(';'), ...rows].join('\n');
-            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
+        function openSharePlanningModal() {
+            const weekNum = 51 + state.weekOffset;
+            document.getElementById('share-modal-subtitle').textContent = `Semaine ${weekNum} • Envoyez à chaque salarié ses horaires personnalisés.`;
+            const listEl = document.getElementById('share-employees-list');
+            listEl.innerHTML = state.employees.map(emp => {
+                const msg = encodeURIComponent(buildEmployeeScheduleMessage(emp));
+                const subj = encodeURIComponent(`Votre planning ProPlan - Semaine ${weekNum}`);
+                const cleanPhone = (emp.phone || '').replace(/[^0-9+]/g, '').replace(/^0/, '33');
+                const mailHref = emp.email ? `mailto:${emp.email}?subject=${subj}&body=${msg}` : null;
+                const waHref = cleanPhone ? `https://wa.me/${cleanPhone}?text=${msg}` : `https://wa.me/?text=${msg}`;
+                const smsHref = cleanPhone ? `sms:${cleanPhone}?body=${msg}` : `sms:?body=${msg}`;
 
-            const link = document.createElement('a');
-            link.href = url;
-            link.setAttribute('download', `Export_Paie_ProPlan_Semaine_${51 + state.weekOffset}.csv`);
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            URL.revokeObjectURL(url);
+                return `
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <div class="font-bold text-slate-900">${emp.name} <span class="text-[11px] font-normal text-slate-500">(${emp.role} • ${emp.pole})</span></div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">
+                                ${emp.email ? `✉️ ${emp.email}` : 'Pas d\'email'} • ${emp.phone ? `📱 ${emp.phone}` : 'Pas de mobile'} • PIN : <b>${emp.pin}</b>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            ${mailHref ? `<a href="${mailHref}" class="px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition">✉️ Email</a>` : ''}
+                            <a href="${waHref}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition">💬 WhatsApp</a>
+                            <a href="${smsHref}" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold transition">📱 SMS</a>
+                            <button type="button" onclick="copyEmployeePlanningText('${emp.id}')" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold transition">📋 Copier</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
 
-            showToast('Fichier CSV Paie ProPlan téléchargé (format Excel ; UTF-8) !', 'success');
+            const m = document.getElementById('share-planning-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeSharePlanningModal() {
+            const m = document.getElementById('share-planning-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function copyTextFallback(text, successMsg) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg, 'success');
+            } catch (e) {
+                showToast('Copie impossible sur ce navigateur.', 'warning');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function copyEmployeePlanningText(empId) {
+            const emp = state.employees.find(e => e.id === empId);
+            if (!emp) return;
+            copyTextFallback(buildEmployeeScheduleMessage(emp), `Planning de ${emp.name} copié dans le presse-papiers !`);
+        }
+
+        function copyAppLinkForTeam() {
+            copyTextFallback(window.location.href, 'Lien d\'accès salarié copié !');
+        }
+
+        function sendBulkEmailPlanning() {
+            const emails = state.employees.map(e => e.email).filter(Boolean);
+            if (emails.length === 0) {
+                showToast('Aucune adresse email renseignée dans l\'équipe.', 'warning');
+                return;
+            }
+            const weekNum = 51 + state.weekOffset;
+            const subj = encodeURIComponent(`Planning Semaine ${weekNum} disponible sur ProPlan`);
+            const body = encodeURIComponent(`Bonjour à toute l'équipe,\n\nLe planning de la Semaine ${weekNum} est publié.\nConsultez vos horaires sur : ${window.location.href}\n\nBonne semaine !`);
+            window.location.href = `mailto:?bcc=${encodeURIComponent(emails.join(','))}&subject=${subj}&body=${body}`;
+        }
+
+        function approveRequest(reqId) {
+            const idx = state.requests.findIndex(r => r.id === reqId);
+            if (idx === -1) return;
+            const req = state.requests[idx];
+            const emp = state.employees.find(e => e.id === req.empId);
+
+            if (req.type === 'ECART' && emp) {
+                emp.rcrMinutes = (emp.rcrMinutes || 0) + (req.minutesDelta || 0);
+            } else if (req.type === 'CONGE' && emp && req.dayKey) {
+                state.shifts[emp.id][req.dayKey] = { type: req.leaveCode || 'CP', note: 'Validé' };
+                if (req.leaveCode === 'CP') emp.cpDays = Math.max(0, (emp.cpDays || 0) - 1);
+                if (req.leaveCode === 'RCR') emp.rcrMinutes = Math.max(0, (emp.rcrMinutes || 0) - 420);
+            } else if (req.type === 'SWAP' && emp && req.targetEmpId && req.dayKey) {
+                const tmp = state.shifts[emp.id]?.[req.dayKey];
+                state.shifts[emp.id][req.dayKey] = state.shifts[req.targetEmpId]?.[req.dayKey] || { type: 'RH' };
+                state.shifts[req.targetEmpId][req.dayKey] = tmp || { type: 'RH' };
+            }
+
+            state.requests.splice(idx, 1);
+            renderManagerView();
+            showToast('Demande validée et planning mis à jour !', 'success');
+        }
+
+        function rejectRequest(reqId) {
+            state.requests = state.requests.filter(r => r.id !== reqId);
+            renderManagerView();
+            showToast('Demande refusée.', 'info');
         }
 
         // -------------------------------------------------------------------------
@@ -2576,64 +2647,84 @@
             const targetEmps = selectedId === 'ALL' ? state.employees : state.employees.filter(e => e.id === selectedId);
             const area = document.getElementById('emargement-printable-area');
             const weekNum = 51 + state.weekOffset;
+            const company = currentSession?.companyName || state.companyName || 'ProPlan';
 
-            area.innerHTML = targetEmps.map((emp, index) => {
+            const rowsHtml = targetEmps.map(emp => {
                 let totalMins = 0;
-                const rowsHtml = DAYS.map(d => {
+                const dayCells = DAYS.map(d => {
                     const sh = state.shifts[emp.id]?.[d.key] || { type: 'RH' };
                     const mins = calcDayWorkedMinutes(sh);
                     totalMins += mins;
-                    const horaires = sh.type === 'WORK'
-                        ? `${sh.s1Start} – ${sh.s1End}${sh.hasS2 ? ' / ' + sh.s2Start + ' – ' + sh.s2End : ''}`
-                        : (sh.type === 'CFA' ? `CFA / École${sh.note ? ' (' + sh.note + ')' : ''}` : (sh.type === 'RH' ? 'Repos Hebdomadaire' : sh.type));
-                    return `
-                        <tr class="border-b border-slate-200">
-                            <td class="p-2 font-bold">${d.label} ${d.date}</td>
-                            <td class="p-2">${horaires}</td>
-                            <td class="p-2 text-center">${sh.type === 'WORK' ? (sh.breakMin || 0) + ' min' : '—'}</td>
-                            <td class="p-2 text-right font-bold">${sh.type === 'WORK' ? formatMinutes(mins) : '0h00'}</td>
-                        </tr>
-                    `;
+
+                    if (sh.type === 'WORK') {
+                        return `
+                            <td class="border border-slate-300 p-1.5 text-center leading-tight">
+                                <div class="font-semibold text-slate-900">${sh.s1Start}-${sh.s1End}</div>
+                                ${sh.hasS2 ? `<div class="text-slate-700">${sh.s2Start}-${sh.s2End}</div>` : ''}
+                                <div class="text-[9px] text-indigo-700 font-bold">${formatMinutes(mins)}</div>
+                            </td>
+                        `;
+                    }
+                    const badge = sh.type === 'CFA' ? 'CFA' : (sh.type === 'RH' ? 'Repos' : sh.type);
+                    return `<td class="border border-slate-300 p-1.5 text-center text-[10px] text-slate-500 bg-slate-50/70">${badge}</td>`;
                 }).join('');
 
+                const sigCell = emp.signatureStatus === 'signed' && emp.signatureData
+                    ? `<div class="flex flex-col items-center justify-center">
+                           <img src="${emp.signatureData}" alt="Signature" class="h-8 object-contain">
+                           <span class="text-[8px] text-emerald-700 font-semibold">Signé ${emp.signedAt.split(' ')[0]}</span>
+                       </div>`
+                    : `<div class="h-8 flex items-center justify-center text-[9px] text-slate-400 italic">Signature :</div>`;
+
                 return `
-                    <div class="bg-white p-6 rounded-2xl border border-slate-300 shadow-sm space-y-4 text-xs ${index < targetEmps.length - 1 ? 'page-break' : ''}">
-                        <div class="flex items-center justify-between border-b-2 border-slate-900 pb-3">
-                            <div>
-                                <h4 class="font-display font-extrabold text-base text-slate-900">${currentSession?.companyName || state.companyName || 'ProPlan'} — Feuille d'Émargement</h4>
-                                <p class="text-slate-600">Collaborateur : <b>${emp.name}</b> (${emp.matricule}) • ${emp.role} • Contrat ${emp.contractHours}h</p>
-                            </div>
-                            <div class="text-right">
-                                <span class="font-bold text-sm text-indigo-700 block">Semaine ${weekNum}</span>
-                                <span class="text-[11px] text-slate-500">Total certifié : <b>${formatMinutes(totalMins)}</b></span>
-                            </div>
-                        </div>
-                        <table class="w-full text-left border-collapse">
-                            <thead>
-                                <tr class="bg-slate-100 border-b border-slate-300">
-                                    <th class="p-2">Jour</th>
-                                    <th class="p-2">Horaires / Statut</th>
-                                    <th class="p-2 text-center">Pause</th>
-                                    <th class="p-2 text-right">Durée</th>
-                                </tr>
-                            </thead>
-                            <tbody>${rowsHtml}</tbody>
-                        </table>
-                        <div class="grid grid-cols-2 gap-4 pt-2">
-                            <div class="border border-slate-300 rounded p-3 h-32 flex flex-col justify-between">
-                                <span class="font-bold text-slate-700">Signature Salarié :</span>
-                                ${emp.signatureStatus === 'signed' && emp.signatureData
-                                    ? `<img src="${emp.signatureData}" alt="Signature" class="h-14 object-contain"><span class="text-[10px] text-emerald-700">Signé électroniquement le ${emp.signedAt}</span>`
-                                    : `<span class="text-[11px] text-slate-400 italic">En attente de signature</span>`}
-                            </div>
-                            <div class="border border-slate-300 rounded p-3 h-32 flex flex-col justify-between">
-                                <span class="font-bold text-slate-700">Visa Direction / Manager :</span>
-                                <span class="text-[11px] text-slate-500">Certifié conforme sur ProPlan le ${new Date().toLocaleDateString('fr-FR')}</span>
-                            </div>
-                        </div>
-                    </div>
+                    <tr>
+                        <td class="border border-slate-300 p-1.5 font-bold text-slate-900">
+                            <div>${emp.name}</div>
+                            <div class="text-[9px] font-normal text-slate-500">${emp.role} (${emp.contractHours}h)</div>
+                        </td>
+                        ${dayCells}
+                        <td class="border border-slate-300 p-1.5 text-center font-display font-extrabold text-slate-900 bg-slate-50">${formatMinutes(totalMins)}</td>
+                        <td class="border border-slate-300 p-1 min-w-[130px] bg-white">${sigCell}</td>
+                    </tr>
                 `;
             }).join('');
+
+            area.innerHTML = `
+                <div class="bg-white p-5 rounded-2xl border border-slate-300 shadow-sm space-y-3 text-[11px]">
+                    <div class="flex items-center justify-between border-b-2 border-slate-900 pb-2.5">
+                        <div>
+                            <h4 class="font-display font-extrabold text-base text-slate-900">${company} — Feuille d'Émargement Hebdomadaire</h4>
+                            <p class="text-[11px] text-slate-600">Récapitulatif des heures planifiées et réalisées • Effectif : <b>${targetEmps.length} collaborateur(s)</b></p>
+                        </div>
+                        <div class="text-right">
+                            <span class="font-bold text-sm text-indigo-700 block">Semaine ${weekNum}</span>
+                            <span class="text-[10px] text-slate-500">Édité le ${new Date().toLocaleDateString('fr-FR')}</span>
+                        </div>
+                    </div>
+
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-900">
+                                <th class="border border-slate-300 p-1.5 min-w-[140px]">Salarié / Poste</th>
+                                ${DAYS.map(d => `<th class="border border-slate-300 p-1.5 text-center">${d.label.slice(0, 3)}. ${d.date}</th>`).join('')}
+                                <th class="border border-slate-300 p-1.5 text-center bg-slate-200/70">Total</th>
+                                <th class="border border-slate-300 p-1.5 text-center min-w-[135px]">Signature Salarié</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${rowsHtml}
+                        </tbody>
+                    </table>
+
+                    <div class="flex items-center justify-between pt-2 text-[10px] text-slate-600 border-t border-slate-200">
+                        <span>Document certifié conforme via <b>ProPlan</b> • Horodatage et empreintes cryptographiques SHA-256 archivés.</span>
+                        <div class="border border-slate-300 rounded px-4 py-2 min-w-[220px]">
+                            <span class="font-bold text-slate-800 block">Visa Direction / Manager :</span>
+                            <span class="text-[9px] text-slate-400">Date et signature :</span>
+                        </div>
+                    </div>
+                </div>
+            `;
         }
 
         // Modale Certificat de Preuve (Manager)
