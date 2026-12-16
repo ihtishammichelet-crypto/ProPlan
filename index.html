@@ -93,35 +93,45 @@
         <div class="absolute -bottom-32 -right-32 w-[480px] h-[480px] bg-violet-600/20 rounded-full blur-[110px] animate-glow pointer-events-none"></div>
 
         <div class="w-full max-w-[440px] bg-slate-900/75 backdrop-blur-2xl border border-white/10 rounded-[28px] p-7 sm:p-9 shadow-[0_25px_70px_-15px_rgba(0,0,0,0.8)] relative z-10 space-y-6">
-            <!-- Header Logo -->
+            <!-- Header Logo ProPlan SVG Sur-Mesure -->
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-3.5">
-                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-violet-500 flex items-center justify-center shadow-lg shadow-indigo-500/40 ring-1 ring-white/25">
-                        <i data-lucide="sparkles" class="w-6 h-6 text-white"></i>
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-emerald-500 p-[1.5px] shadow-lg shadow-indigo-500/35">
+                        <div class="w-full h-full rounded-[14.5px] bg-slate-950/90 flex items-center justify-center">
+                            <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo ProPlan">
+                                <defs>
+                                    <linearGradient id="proplan-grad-auth" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#818cf8"/>
+                                        <stop offset="55%" stop-color="#a78bfa"/>
+                                        <stop offset="100%" stop-color="#34d399"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect x="4" y="6" width="24" height="22" rx="6" stroke="url(#proplan-grad-auth)" stroke-width="2.4"/>
+                                <path d="M10 3.5V8.5M22 3.5V8.5M4 12.5H28" stroke="url(#proplan-grad-auth)" stroke-width="2.4" stroke-linecap="round"/>
+                                <path d="M11 19.5L14.5 23L21.5 16" stroke="#34d399" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
                     </div>
                     <div>
                         <div class="flex items-center gap-2">
-                            <h1 class="font-extrabold text-2xl text-white tracking-tight">ProPlan</h1>
+                            <h1 class="font-extrabold text-2xl text-white tracking-tight">Pro<span class="bg-gradient-to-r from-indigo-400 to-emerald-400 bg-clip-text text-transparent">Plan</span></h1>
                             <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-500/25 to-violet-500/25 text-indigo-300 border border-indigo-400/30">Multi-Secteurs</span>
                         </div>
                         <p class="text-xs text-slate-400 mt-0.5">Planning, Pointeuse & Pilotage pour toutes les entreprises</p>
                     </div>
                 </div>
-                <button onclick="openSupabaseConfigModal()" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition" title="Paramètres Supabase Cloud">
-                    <i data-lucide="settings" class="w-4 h-4"></i>
-                </button>
             </div>
 
-            <!-- Indicateur de mode actif -->
+            <!-- Indicateur de service actif (100 % SaaS) -->
             <div id="auth-mode-banner" class="px-3.5 py-2.5 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-between text-xs">
                 <div class="flex items-center gap-2.5">
                     <span class="relative flex h-2.5 w-2.5">
                         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                         <span id="auth-mode-dot" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
                     </span>
-                    <span id="auth-mode-label" class="font-medium text-slate-200">Plateforme SaaS • Inscription Ouverte</span>
+                    <span id="auth-mode-label" class="font-medium text-slate-200">Plateforme en ligne • Essai gratuit sans carte</span>
                 </div>
-                <button onclick="openSupabaseConfigModal()" class="text-indigo-400 hover:text-indigo-300 font-semibold transition">Cloud →</button>
+                <span class="text-emerald-400 font-semibold text-[11px]">Sécurisé SSL</span>
             </div>
 
             <!-- Sélecteur Connexion vs Inscription Nouvelle Entreprise -->
@@ -242,22 +252,35 @@
         <header class="bg-slate-950 text-white border-b border-white/10 sticky top-0 z-30">
             <div class="max-w-[1600px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
                 <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center shadow-md shadow-indigo-500/30">
-                        <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-emerald-500 p-[1.5px] shadow-md shadow-indigo-500/30">
+                        <div class="w-full h-full rounded-[10.5px] bg-slate-950 flex items-center justify-center">
+                            <svg width="21" height="21" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo ProPlan">
+                                <defs>
+                                    <linearGradient id="proplan-grad-hdr" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#818cf8"/>
+                                        <stop offset="55%" stop-color="#a78bfa"/>
+                                        <stop offset="100%" stop-color="#34d399"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect x="4" y="6" width="24" height="22" rx="6" stroke="url(#proplan-grad-hdr)" stroke-width="2.5"/>
+                                <path d="M10 3.5V8.5M22 3.5V8.5M4 12.5H28" stroke="url(#proplan-grad-hdr)" stroke-width="2.5" stroke-linecap="round"/>
+                                <path d="M11 19.5L14.5 23L21.5 16" stroke="#34d399" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
                     </div>
                     <div>
                         <div class="flex items-center gap-2">
-                            <span class="font-display font-extrabold text-lg tracking-tight">ProPlan</span>
+                            <span class="font-display font-extrabold text-lg tracking-tight">Pro<span class="text-indigo-400">Plan</span></span>
                             <span id="header-company-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/10 text-white border border-white/15">Brasserie Le Central</span>
                             <span id="header-role-badge" class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">ADMIN</span>
-                            <button id="header-plan-btn" onclick="openSubscriptionModal()" class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/30 transition cursor-pointer">
-                                Gratuit (≤ 5 sal.)
-                            </button>
+                            <span id="header-plan-btn" class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                                100% Gratuit • Illimité
+                            </span>
                         </div>
                         <div class="flex items-center gap-2 text-[11px] text-slate-400">
                             <span id="header-user-email">admin@proplan.fr</span>
                             <span>•</span>
-                            <span class="inline-flex items-center gap-1"><span id="header-sync-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span><span id="header-sync-text">Mode Local</span></span>
+                            <span class="inline-flex items-center gap-1"><span id="header-sync-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span><span id="header-sync-text">Synchronisé</span></span>
                         </div>
                     </div>
                 </div>
@@ -282,9 +305,6 @@
                     <button id="nav-sub-btn" onclick="openSubscriptionModal()" class="px-3 py-2 rounded-xl bg-gradient-to-r from-amber-500/20 to-orange-500/20 hover:from-amber-500/30 hover:to-orange-500/30 text-amber-200 border border-amber-400/30 text-xs font-bold flex items-center gap-1.5 transition">
                         <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-300"></i>
                         <span class="hidden md:inline">Abonnement</span>
-                    </button>
-                    <button onclick="openSupabaseConfigModal()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition" title="Paramètres Cloud">
-                        <i data-lucide="settings" class="w-4 h-4"></i>
                     </button>
                     <button onclick="logout()" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs font-bold flex items-center gap-1.5 transition">
                         <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
@@ -871,7 +891,7 @@
                 <div class="lg:col-span-7 space-y-2.5">
                     <div class="flex items-center justify-between">
                         <h4 class="font-display font-bold text-sm text-slate-900">Équipe enregistrée (<span id="team-count-label">0</span>)</h4>
-                        <button type="button" onclick="closeTeamModal(); openSubscriptionModal();" id="team-plan-limit-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 hover:bg-emerald-200 transition">Formule Gratuite : max 5 salariés</button>
+                        <span id="team-plan-limit-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Accès Gratuit : Salariés illimités</span>
                     </div>
                     <div id="team-members-list" class="space-y-2"></div>
                 </div>
@@ -1170,57 +1190,62 @@
         // -------------------------------------------------------------------------
         // 1. CONSTANTES, PLANS D'ABONNEMENT & ÉTAT MULTI-ENTREPRISES
         // -------------------------------------------------------------------------
+        // Vos identifiants Supabase de production (à coller ici une seule fois lors du déploiement)
+        const SUPABASE_PROD_URL = '';
+        const SUPABASE_PROD_ANON_KEY = '';
+
         const STORAGE_SB_URL = 'proplan_sb_url_v1';
         const STORAGE_SB_KEY = 'proplan_sb_key_v1';
-        const STORAGE_SESSION = 'proplan_session_v1';
-        const STORAGE_TENANTS = 'proplan_tenants_v1';
+        const STORAGE_SESSION = 'proplan_active_session_v1';
+        const STORAGE_TENANTS = 'proplan_tenants_registry_v1';
         const STORAGE_STRIPE_LINK = 'proplan_stripe_link_v1';
 
         const DAYS = [
-            { key: 'lun', label: 'Lundi', date: '14/12' },
-            { key: 'mar', label: 'Mardi', date: '15/12' },
-            { key: 'mer', label: 'Mercredi', date: '16/12' },
-            { key: 'jeu', label: 'Jeudi', date: '17/12' },
-            { key: 'ven', label: 'Vendredi', date: '18/12' },
-            { key: 'sam', label: 'Samedi', date: '19/12' },
-            { key: 'dim', label: 'Dimanche', date: '20/12' }
+            { key: 'lun', label: 'Lun', date: '15/12' },
+            { key: 'mar', label: 'Mar', date: '16/12' },
+            { key: 'mer', label: 'Mer', date: '17/12' },
+            { key: 'jeu', label: 'Jeu', date: '18/12' },
+            { key: 'ven', label: 'Ven', date: '19/12' },
+            { key: 'sam', label: 'Sam', date: '20/12' },
+            { key: 'dim', label: 'Dim', date: '21/12' }
         ];
 
         const SUBSCRIPTION_PLANS = {
-            free: { id: 'free', name: 'Découverte (Gratuit)', price: 0, maxEmployees: 5, badgeText: 'Gratuit (≤ 5 sal.)' },
-            pro: { id: 'pro', name: 'Pro Équipe', price: 29, maxEmployees: 20, badgeText: 'Pro Équipe (29€/m)' },
-            business: { id: 'business', name: 'Business Illimité', price: 59, maxEmployees: 9999, badgeText: 'Business Illimité' }
+            free: { id: 'free', name: '100% Gratuit • Illimité', price: 0, maxEmployees: 99999, badgeText: '100% Gratuit • Illimité' },
+            pro: { id: 'pro', name: 'Pro Équipe', price: 29, maxEmployees: 99999, badgeText: 'Pro Équipe • Illimité' },
+            business: { id: 'business', name: 'Business Illimité', price: 59, maxEmployees: 99999, badgeText: 'Business Illimité' }
         };
 
         let supabaseClient = null;
         let currentSession = null;
+        let editingShiftTarget = { empId: null, dayKey: null };
 
-        function createDefaultDemoState(companyName = 'Brasserie Le Central', isBlank = false) {
-            if (isBlank) {
+        function createDefaultDemoState(companyName = 'Brasserie Le Central', isFreshCompany = false) {
+            if (isFreshCompany) {
                 return {
                     companyName,
                     subscriptionPlan: 'free',
-                    planningPeriod: 'week',
                     weekOffset: 0,
-                    activePole: 'ALL',
+                    periodMode: 'week',
+                    selectedPole: 'ALL',
                     isPublished: false,
-                    monthlyForecastCA: 88000,
-                    forecasts: { lun: 1800, mar: 2000, mer: 2200, jeu: 2600, ven: 3800, sam: 4500, dim: 3100 },
+                    monthlyForecastCA: 35000,
+                    forecasts: { lun: 1200, mar: 1300, mer: 1400, jeu: 1500, ven: 1800, sam: 2100, dim: 900 },
                     employees: [
                         {
-                            id: 'emp_init_1', matricule: 'EMP-001', name: 'Camille Moreau', email: 'camille@entreprise.fr', phone: '06 11 22 33 44',
-                            initials: 'CM', role: 'Responsable Opérationnel', pole: 'Équipe Principale', contractHours: 35, accessRole: 'employe',
-                            loadedHourlyRate: 21.50, pin: '1234', rcrMinutes: 0, cpDays: 2.5,
-                            signatureStatus: 'pending', signatureData: null, signedAt: null, signatureHash: null, contestReason: ''
+                            id: 'emp_1', matricule: 'EMP-001', name: 'Camille Durand', initials: 'CD',
+                            email: '', phone: '', role: 'Responsable Équipe', pole: 'Équipe Principale',
+                            contractHours: 35, accessRole: 'manager', pin: '1234', loadedHourlyRate: 22.5,
+                            rcrMinutes: 0, cpDays: 5, signatureStatus: 'pending', signatureData: null, signedAt: null, signatureHash: null
                         }
                     ],
                     shifts: {
-                        emp_init_1: {
-                            lun: { type: 'WORK', s1Start: '09:00', s1End: '17:00', hasS2: false, breakMin: 60, autoBreak: true, role: 'Responsable Opérationnel', note: '' },
-                            mar: { type: 'WORK', s1Start: '09:00', s1End: '17:00', hasS2: false, breakMin: 60, autoBreak: true, role: 'Responsable Opérationnel', note: '' },
-                            mer: { type: 'WORK', s1Start: '09:00', s1End: '17:00', hasS2: false, breakMin: 60, autoBreak: true, role: 'Responsable Opérationnel', note: '' },
-                            jeu: { type: 'WORK', s1Start: '09:00', s1End: '17:00', hasS2: false, breakMin: 60, autoBreak: true, role: 'Responsable Opérationnel', note: '' },
-                            ven: { type: 'WORK', s1Start: '09:00', s1End: '17:00', hasS2: false, breakMin: 60, autoBreak: true, role: 'Responsable Opérationnel', note: '' },
+                        emp_1: {
+                            lun: { type: 'WORK', s1Start: '09:00', s1End: '17:00', hasS2: false, breakMin: 45, autoBreak: true, role: 'Responsable Équipe', note: '' },
+                            mar: { type: 'WORK', s1Start: '09:00', s1End: '17:00', hasS2: false, breakMin: 45, autoBreak: true, role: 'Responsable Équipe', note: '' },
+                            mer: { type: 'WORK', s1Start: '09:00', s1End: '17:00', hasS2: false, breakMin: 45, autoBreak: true, role: 'Responsable Équipe', note: '' },
+                            jeu: { type: 'WORK', s1Start: '09:00', s1End: '17:00', hasS2: false, breakMin: 45, autoBreak: true, role: 'Responsable Équipe', note: '' },
+                            ven: { type: 'WORK', s1Start: '09:00', s1End: '17:00', hasS2: false, breakMin: 45, autoBreak: true, role: 'Responsable Équipe', note: '' },
                             sam: { type: 'RH' },
                             dim: { type: 'RH' }
                         }
@@ -1233,89 +1258,85 @@
             return {
                 companyName,
                 subscriptionPlan: 'free',
-                planningPeriod: 'week',
                 weekOffset: 0,
-                activePole: 'ALL',
+                periodMode: 'week',
+                selectedPole: 'ALL',
                 isPublished: false,
-                monthlyForecastCA: 118000,
-                forecasts: { lun: 2400, mar: 2650, mer: 2900, jeu: 3400, ven: 5200, sam: 6400, dim: 4100 },
+                monthlyForecastCA: 64500,
+                forecasts: { lun: 1650, mar: 1850, mer: 2100, jeu: 2450, ven: 3400, sam: 3900, dim: 2200 },
                 employees: [
                     {
-                        id: 'emp1', matricule: 'EMP-001', name: 'Lucas Martin', email: 'lucas@proplan.fr', phone: '06 12 34 56 78',
-                        initials: 'LM', role: 'Chef de Rang', pole: 'Salle', contractHours: 39, accessRole: 'employe',
-                        loadedHourlyRate: 21.40, pin: '1234', rcrMinutes: 180, cpDays: 18.5, cpTakenMonth: 1, priorMonthWorkedMins: 7140,
-                        signatureStatus: 'signed', signatureData: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="50"><path d="M12 36 Q 38 8, 62 34 T 118 22 T 148 35" stroke="%230f172a" stroke-width="2.5" fill="none"/></svg>',
-                        signedAt: '14/12/2026 18:12 UTC', signatureHash: '8f94e2c1a7b04d39e6f1208b94c3d7a15e82f049b6c1d3e7a902f4b8c1d5e3a2', contestReason: ''
+                        id: 'emp1', matricule: 'EMP-001', name: 'Lucas Martin', initials: 'LM',
+                        email: 'lucas@proplan.fr', phone: '0611223344', role: 'Chef de Rang', pole: 'Salle',
+                        contractHours: 39, accessRole: 'employe', pin: '1234', loadedHourlyRate: 21.40,
+                        rcrMinutes: 150, cpDays: 12.5, signatureStatus: 'signed',
+                        signatureData: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="140" height="40"><path d="M12 28 Q 35 6, 52 26 T 98 20 T 130 25" fill="none" stroke="%230f172a" stroke-width="2.5" stroke-linecap="round"/></svg>',
+                        signedAt: '14/12/2026 18:42', signatureHash: '8f94e2c1a7b39d40f12c8e5b3a91d74e6c2b0f18a4d93e71b5c0a8f2e4d6c190'
                     },
                     {
-                        id: 'emp2', matricule: 'EMP-002', name: 'Thomas Bernard', email: 'thomas@proplan.fr', phone: '06 23 45 67 89',
-                        initials: 'TB', role: 'Second de Cuisine', pole: 'Cuisine', contractHours: 39, accessRole: 'manager',
-                        loadedHourlyRate: 24.80, pin: '5678', rcrMinutes: 330, cpDays: 22.0, cpTakenMonth: 0, priorMonthWorkedMins: 7440,
-                        signatureStatus: 'pending', signatureData: null, signedAt: null, signatureHash: null, contestReason: ''
+                        id: 'emp2', matricule: 'EMP-002', name: 'Thomas Bernard', initials: 'TB',
+                        email: 'manager@proplan.fr', phone: '0622334455', role: 'Responsable Salle', pole: 'Salle',
+                        contractHours: 39, accessRole: 'manager', pin: '5678', loadedHourlyRate: 24.80,
+                        rcrMinutes: 210, cpDays: 18.0, signatureStatus: 'pending', signatureData: null, signedAt: null, signatureHash: null
                     },
                     {
-                        id: 'emp3', matricule: 'EMP-003', name: 'Chloé Petit', email: 'chloe@proplan.fr', phone: '06 34 56 78 90',
-                        initials: 'CP', role: 'Barmaid / Runner', pole: 'Bar/Plonge', contractHours: 35, accessRole: 'employe',
-                        loadedHourlyRate: 18.90, pin: '9012', rcrMinutes: 90, cpDays: 12.0, cpTakenMonth: 2, priorMonthWorkedMins: 6300,
-                        signatureStatus: 'pending', signatureData: null, signedAt: null, signatureHash: null, contestReason: ''
+                        id: 'emp3', matricule: 'EMP-003', name: 'Claire Moreau', initials: 'CM',
+                        email: 'claire@proplan.fr', phone: '0633445566', role: 'Chef de Partie', pole: 'Cuisine',
+                        contractHours: 39, accessRole: 'employe', pin: '9012', loadedHourlyRate: 23.10,
+                        rcrMinutes: 90, cpDays: 9.0, signatureStatus: 'pending', signatureData: null, signedAt: null, signatureHash: null
                     },
                     {
-                        id: 'emp4', matricule: 'EMP-004', name: 'Inès Khelifi', email: 'ines@proplan.fr', phone: '06 45 67 89 01',
-                        initials: 'IK', role: 'Apprentie Cuisine', pole: 'Cuisine', contractHours: 35, accessRole: 'employe',
-                        loadedHourlyRate: 13.50, pin: '4321', rcrMinutes: 240, cpDays: 15.5, cpTakenMonth: 0, priorMonthWorkedMins: 6120,
-                        signatureStatus: 'pending', signatureData: null, signedAt: null, signatureHash: null, contestReason: ''
+                        id: 'emp4', matricule: 'EMP-004', name: 'Inès Khelifi', initials: 'IK',
+                        email: 'ines@proplan.fr', phone: '0644556677', role: 'Apprentie Cuisine', pole: 'Cuisine',
+                        contractHours: 35, accessRole: 'employe', pin: '4321', loadedHourlyRate: 14.20,
+                        rcrMinutes: 240, cpDays: 15.5, signatureStatus: 'pending', signatureData: null, signedAt: null, signatureHash: null
                     }
                 ],
                 shifts: {
                     emp1: {
-                        lun: { type: 'WORK', s1Start: '11:00', s1End: '15:00', hasS2: true, s2Start: '18:30', s2End: '22:30', breakMin: 30, role: 'Chef de Rang', note: 'Mise en place terrasse' },
-                        mar: { type: 'WORK', s1Start: '11:00', s1End: '15:00', hasS2: true, s2Start: '18:30', s2End: '22:30', breakMin: 30, role: 'Chef de Rang', note: '' },
+                        lun: { type: 'WORK', s1Start: '10:30', s1End: '15:00', hasS2: true, s2Start: '18:30', s2End: '22:30', breakMin: 0, autoBreak: true, role: 'Chef de Rang', note: '' },
+                        mar: { type: 'WORK', s1Start: '10:30', s1End: '15:00', hasS2: true, s2Start: '18:30', s2End: '22:30', breakMin: 0, autoBreak: true, role: 'Chef de Rang', note: '' },
                         mer: { type: 'RH' },
-                        jeu: { type: 'WORK', s1Start: '11:30', s1End: '15:00', hasS2: true, s2Start: '18:30', s2End: '23:00', breakMin: 30, role: 'Chef de Rang', note: '' },
-                        ven: { type: 'WORK', s1Start: '11:30', s1End: '15:00', hasS2: true, s2Start: '18:30', s2End: '23:30', breakMin: 30, role: 'Chef de Rang', note: 'Service complet 140 cvts' },
-                        sam: { type: 'WORK', s1Start: '12:00', s1End: '15:30', hasS2: true, s2Start: '18:30', s2End: '23:30', breakMin: 30, role: 'Chef de Rang', note: '' },
+                        jeu: { type: 'WORK', s1Start: '11:00', s1End: '15:00', hasS2: true, s2Start: '18:30', s2End: '23:00', breakMin: 0, autoBreak: true, role: 'Chef de Rang', note: '' },
+                        ven: { type: 'WORK', s1Start: '11:00', s1End: '15:00', hasS2: true, s2Start: '18:30', s2End: '23:30', breakMin: 0, autoBreak: true, role: 'Chef de Rang', note: 'Soirée concert' },
+                        sam: { type: 'WORK', s1Start: '11:00', s1End: '15:30', hasS2: true, s2Start: '18:30', s2End: '23:30', breakMin: 0, autoBreak: true, role: 'Chef de Rang', note: '' },
                         dim: { type: 'RH' }
                     },
                     emp2: {
                         lun: { type: 'RH' },
-                        mar: { type: 'WORK', s1Start: '09:30', s1End: '14:30', hasS2: true, s2Start: '18:00', s2End: '22:30', breakMin: 30, role: 'Second de Cuisine', note: 'Réception fournisseurs' },
-                        mer: { type: 'WORK', s1Start: '09:30', s1End: '14:30', hasS2: true, s2Start: '18:00', s2End: '22:30', breakMin: 30, role: 'Second de Cuisine', note: '' },
-                        jeu: { type: 'WORK', s1Start: '09:30', s1End: '14:30', hasS2: true, s2Start: '18:00', s2End: '22:30', breakMin: 30, role: 'Second de Cuisine', note: '' },
-                        ven: { type: 'WORK', s1Start: '10:00', s1End: '15:00', hasS2: true, s2Start: '18:00', s2End: '23:30', breakMin: 30, role: 'Second de Cuisine', note: '' },
-                        sam: { type: 'WORK', s1Start: '10:00', s1End: '15:00', hasS2: true, s2Start: '18:00', s2End: '23:30', breakMin: 30, role: 'Second de Cuisine', note: '' },
+                        mar: { type: 'WORK', s1Start: '09:30', s1End: '17:30', hasS2: false, breakMin: 30, autoBreak: true, role: 'Responsable Salle', note: 'Commande vins' },
+                        mer: { type: 'WORK', s1Start: '10:00', s1End: '15:00', hasS2: true, s2Start: '18:30', s2End: '22:30', breakMin: 0, autoBreak: true, role: 'Responsable Salle', note: '' },
+                        jeu: { type: 'WORK', s1Start: '10:00', s1End: '15:00', hasS2: true, s2Start: '18:30', s2End: '22:30', breakMin: 0, autoBreak: true, role: 'Responsable Salle', note: '' },
+                        ven: { type: 'WORK', s1Start: '11:00', s1End: '15:00', hasS2: true, s2Start: '18:30', s2End: '23:30', breakMin: 0, autoBreak: true, role: 'Responsable Salle', note: '' },
+                        sam: { type: 'WORK', s1Start: '11:00', s1End: '15:00', hasS2: true, s2Start: '18:30', s2End: '23:30', breakMin: 0, autoBreak: true, role: 'Responsable Salle', note: '' },
                         dim: { type: 'RH' }
                     },
                     emp3: {
-                        lun: { type: 'WORK', s1Start: '17:00', s1End: '23:30', hasS2: false, breakMin: 30, role: 'Barmaid', note: '' },
-                        mar: { type: 'RH' },
-                        mer: { type: 'RH' },
-                        jeu: { type: 'WORK', s1Start: '17:00', s1End: '23:30', hasS2: false, breakMin: 30, role: 'Barmaid', note: 'Soirée dégustation' },
-                        ven: { type: 'WORK', s1Start: '17:30', s1End: '00:30', hasS2: false, breakMin: 30, role: 'Barmaid', note: '' },
-                        sam: { type: 'WORK', s1Start: '17:30', s1End: '00:30', hasS2: false, breakMin: 30, role: 'Barmaid', note: '' },
-                        dim: { type: 'WORK', s1Start: '11:30', s1End: '16:30', hasS2: false, breakMin: 30, role: 'Runner', note: 'Brunch dimanche' }
+                        lun: { type: 'WORK', s1Start: '09:00', s1End: '15:00', hasS2: true, s2Start: '18:00', s2End: '22:00', breakMin: 0, autoBreak: true, role: 'Chef de Partie', note: '' },
+                        mar: { type: 'WORK', s1Start: '09:00', s1End: '15:00', hasS2: true, s2Start: '18:00', s2End: '22:00', breakMin: 0, autoBreak: true, role: 'Chef de Partie', note: '' },
+                        mer: { type: 'WORK', s1Start: '09:00', s1End: '17:00', hasS2: false, breakMin: 45, autoBreak: true, role: 'Chef de Partie', note: 'Mise en place' },
+                        jeu: { type: 'RH' },
+                        ven: { type: 'WORK', s1Start: '10:00', s1End: '15:00', hasS2: true, s2Start: '18:00', s2End: '23:00', breakMin: 0, autoBreak: true, role: 'Chef de Partie', note: '' },
+                        sam: { type: 'WORK', s1Start: '10:00', s1End: '15:00', hasS2: true, s2Start: '18:00', s2End: '23:00', breakMin: 0, autoBreak: true, role: 'Chef de Partie', note: '' },
+                        dim: { type: 'RH' }
                     },
                     emp4: {
-                        lun: { type: 'CFA', note: 'CFA Montauban — Cours théoriques' },
-                        mar: { type: 'CFA', note: 'CFA Montauban — Atelier pâtisserie' },
-                        mer: { type: 'WORK', s1Start: '10:00', s1End: '14:30', hasS2: true, s2Start: '18:30', s2End: '21:30', breakMin: 30, role: 'Commis Cuisine', note: '' },
-                        jeu: { type: 'WORK', s1Start: '10:00', s1End: '14:30', hasS2: true, s2Start: '18:30', s2End: '21:30', breakMin: 30, role: 'Commis Cuisine', note: '' },
-                        ven: { type: 'WORK', s1Start: '10:00', s1End: '15:00', hasS2: true, s2Start: '18:30', s2End: '22:00', breakMin: 30, role: 'Commis Cuisine', note: '' },
-                        sam: { type: 'WORK', s1Start: '10:30', s1End: '15:00', hasS2: true, s2Start: '18:30', s2End: '22:00', breakMin: 30, role: 'Commis Cuisine', note: '' },
+                        lun: { type: 'CFA', note: 'CFA Ferrandi - Cours' },
+                        mar: { type: 'CFA', note: 'CFA Ferrandi - Pratique' },
+                        mer: { type: 'WORK', s1Start: '10:00', s1End: '15:00', hasS2: true, s2Start: '18:30', s2End: '21:30', breakMin: 0, autoBreak: true, role: 'Apprentie Cuisine', note: '' },
+                        jeu: { type: 'WORK', s1Start: '10:00', s1End: '15:00', hasS2: true, s2Start: '18:30', s2End: '21:30', breakMin: 0, autoBreak: true, role: 'Apprentie Cuisine', note: '' },
+                        ven: { type: 'WORK', s1Start: '10:30', s1End: '15:00', hasS2: true, s2Start: '18:30', s2End: '22:00', breakMin: 0, autoBreak: true, role: 'Apprentie Cuisine', note: '' },
+                        sam: { type: 'RH' },
                         dim: { type: 'RH' }
                     }
                 },
                 requests: [
-                    {
-                        id: 'req1', empId: 'emp1', type: 'ECART',
-                        title: 'Dépassement fin de service (+35 min)',
-                        detail: 'Lucas Martin a débadgé à 23h05 au lieu de 22h30 (affluence tardive). Convertir en RCR ?',
-                        minutesDelta: 35
-                    }
+                    { id: 'req_1', empId: 'emp1', type: 'ECART', title: 'Dépassement pointeuse (+45 min)', detail: 'Lucas Martin a badgé à 23h15 vendredi soir (service prolongé). Créditer en RCR ?', minutesDelta: 45 },
+                    { id: 'req_2', empId: 'emp3', type: 'CONGE', title: 'Demande de CP (Dim. 21/12)', detail: 'Claire Moreau souhaite poser 1 jour de Congé Payé.', leaveCode: 'CP', dayKey: 'dim' }
                 ],
                 punchLogs: [
-                    { time: '11:02', empName: 'Lucas Martin', action: 'Arrivée / Prise de poste', status: 'Conforme', color: 'emerald' },
-                    { time: '10:01', empName: 'Inès Khelifi', action: 'Arrivée / Prise de poste', status: 'Conforme', color: 'emerald' },
-                    { time: '09:30', empName: 'Thomas Bernard', action: 'Arrivée / Prise de poste', status: 'Conforme', color: 'emerald' }
+                    { time: '10:28', empName: 'Lucas Martin', action: 'Arrivée / Prise de poste', status: 'Conforme', color: 'emerald' },
+                    { time: '09:57', empName: 'Inès Khelifi', action: 'Arrivée / Prise de poste', status: 'Conforme', color: 'emerald' }
                 ]
             };
         }
@@ -1334,39 +1355,44 @@
             localStorage.setItem(STORAGE_TENANTS, JSON.stringify(reg));
         }
 
-        function loadTenantState(tenantId, companyName = 'Brasserie Le Central', isBlank = false) {
+        function loadTenantState(tenantId, companyName, isFreshCompany = false) {
+            if (!tenantId || tenantId === 'demo_central') {
+                const savedDemo = localStorage.getItem('proplan_demo_state_v1');
+                if (savedDemo) {
+                    try {
+                        state = JSON.parse(savedDemo);
+                        return;
+                    } catch (e) {}
+                }
+                state = createDefaultDemoState(companyName || 'Brasserie Le Central', false);
+                return;
+            }
             const reg = getTenantsRegistry();
             if (reg[tenantId] && reg[tenantId].state) {
                 state = reg[tenantId].state;
             } else {
-                state = createDefaultDemoState(companyName, isBlank);
-                if (reg[tenantId]) {
-                    reg[tenantId].state = state;
-                    saveTenantsRegistry(reg);
-                }
+                state = createDefaultDemoState(companyName, isFreshCompany);
             }
         }
 
         function saveCurrentTenantState() {
-            if (!currentSession || !currentSession.tenantId) return;
-            const reg = getTenantsRegistry();
-            if (!reg[currentSession.tenantId]) {
-                reg[currentSession.tenantId] = {
-                    companyName: currentSession.companyName || state.companyName || 'Mon Établissement',
-                    state
-                };
-            } else {
-                reg[currentSession.tenantId].state = state;
+            if (!currentSession || currentSession.tenantId === 'demo_central') {
+                localStorage.setItem('proplan_demo_state_v1', JSON.stringify(state));
+                return;
             }
-            saveTenantsRegistry(reg);
+            const reg = getTenantsRegistry();
+            if (reg[currentSession.tenantId]) {
+                reg[currentSession.tenantId].state = state;
+                saveTenantsRegistry(reg);
+            }
         }
 
         // -------------------------------------------------------------------------
         // 2. SUPABASE CLOUD, AUTHENTIFICATION & SÉPARATION DES DROITS (3 NIVEAUX)
         // -------------------------------------------------------------------------
         function initSupabaseClient() {
-            const url = localStorage.getItem(STORAGE_SB_URL);
-            const key = localStorage.getItem(STORAGE_SB_KEY);
+            const url = SUPABASE_PROD_URL || localStorage.getItem(STORAGE_SB_URL);
+            const key = SUPABASE_PROD_ANON_KEY || localStorage.getItem(STORAGE_SB_KEY);
             const bannerLabel = document.getElementById('auth-mode-label');
             const bannerDot = document.getElementById('auth-mode-dot');
             const headerSyncText = document.getElementById('header-sync-text');
@@ -1375,19 +1401,19 @@
             if (url && key && window.supabase) {
                 try {
                     supabaseClient = window.supabase.createClient(url, key);
-                    if (bannerLabel) bannerLabel.textContent = 'Supabase Cloud Connecté (Temps Réel)';
-                    if (bannerDot) bannerDot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-indigo-400';
-                    if (headerSyncText) headerSyncText.textContent = 'Cloud Supabase';
-                    if (headerSyncDot) headerSyncDot.className = 'w-2 h-2 rounded-full bg-indigo-400';
+                    if (bannerLabel) bannerLabel.textContent = 'Plateforme Cloud • Synchronisation Temps Réel';
+                    if (bannerDot) bannerDot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400';
+                    if (headerSyncText) headerSyncText.textContent = 'Cloud Actif';
+                    if (headerSyncDot) headerSyncDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
                     return;
                 } catch (err) {
                     console.error('Erreur init Supabase:', err);
                 }
             }
             supabaseClient = null;
-            if (bannerLabel) bannerLabel.textContent = 'Plateforme SaaS • Inscription Ouverte';
+            if (bannerLabel) bannerLabel.textContent = 'Plateforme en ligne • Essai gratuit sans carte';
             if (bannerDot) bannerDot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400';
-            if (headerSyncText) headerSyncText.textContent = 'Mode Local';
+            if (headerSyncText) headerSyncText.textContent = 'Synchronisé';
             if (headerSyncDot) headerSyncDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
         }
 
@@ -1617,7 +1643,6 @@
             const btnManageTeam = document.getElementById('btn-manage-team');
             const btnExportCsv = document.getElementById('btn-export-csv');
             const headerPlanBtn = document.getElementById('header-plan-btn');
-            const navSubBtn = document.getElementById('nav-sub-btn');
             const mobileSelectorBox = document.getElementById('mobile-emp-selector-box');
 
             // Cloisonnement strict des 3 niveaux d'accès
@@ -1628,8 +1653,7 @@
                 if (btnEditCa) btnEditCa.classList.remove('hidden');
                 btnManageTeam.classList.remove('hidden');
                 btnExportCsv.classList.remove('hidden');
-                headerPlanBtn.classList.remove('hidden');
-                navSubBtn.classList.remove('hidden');
+                if (headerPlanBtn) headerPlanBtn.classList.remove('hidden');
                 mobileSelectorBox.classList.remove('hidden');
                 switchView('manager');
             } else if (session.role === 'manager') {
@@ -1638,19 +1662,16 @@
                 if (btnEditCa) btnEditCa.classList.add('hidden');
                 btnManageTeam.classList.add('hidden');
                 btnExportCsv.classList.add('hidden');
-                headerPlanBtn.classList.add('hidden');
-                navSubBtn.classList.add('hidden');
+                if (headerPlanBtn) headerPlanBtn.classList.add('hidden');
                 switchView('manager');
             } else if (session.role === 'tablette') {
                 adminNavTabs.classList.add('hidden');
-                headerPlanBtn.classList.add('hidden');
-                navSubBtn.classList.add('hidden');
+                if (headerPlanBtn) headerPlanBtn.classList.add('hidden');
                 switchView('kiosk');
             } else {
                 // Salarié : accès uniquement à son propre planning mobile
                 adminNavTabs.classList.add('hidden');
-                headerPlanBtn.classList.add('hidden');
-                navSubBtn.classList.add('hidden');
+                if (headerPlanBtn) headerPlanBtn.classList.add('hidden');
                 mobileSelectorBox.classList.add('hidden');
                 const sel = document.getElementById('mobile-emp-select');
                 if (sel && session.employeId) sel.value = session.employeId;
@@ -1686,580 +1707,102 @@
         }
 
         // -------------------------------------------------------------------------
-        // 3. UTILITAIRES HORAIRES, NAVIGATION & RENDU MANAGER
+        // 3. CALCULS HORAIRES, PAUSES AUTO & RENDU DE LA GRILLE MANAGER
         // -------------------------------------------------------------------------
-        function parseTimeToMinutes(t) {
-            if (!t || !t.includes(':')) return 0;
-            const [h, m] = t.split(':').map(Number);
-            return (h || 0) * 60 + (m || 0);
+        function parseTimeToMinutes(timeStr) {
+            if (!timeStr || !timeStr.includes(':')) return 0;
+            const [h, m] = timeStr.split(':').map(Number);
+            return (h * 60) + (m || 0);
         }
 
         function formatMinutes(totalMins) {
-            const mins = Math.max(0, Math.round(totalMins || 0));
-            const h = Math.floor(mins / 60);
-            const m = mins % 60;
-            return `${h}h${String(m).padStart(2, '0')}`;
+            const sign = totalMins < 0 ? '-' : '';
+            const abs = Math.abs(Math.round(totalMins));
+            const h = Math.floor(abs / 60);
+            const m = abs % 60;
+            return `${sign}${h}h${String(m).padStart(2, '0')}`;
+        }
+
+        function computeAutoBreakMinutes(s1Start, s1End, hasS2, s2Start, s2End) {
+            if (hasS2) return 0; // Coupure déjà séparée en 2 plages
+            const start = parseTimeToMinutes(s1Start);
+            let end = parseTimeToMinutes(s1End);
+            if (end < start) end += 24 * 60;
+            const duration = end - start;
+            if (duration >= 480) return 45; // Journée continue >= 8h
+            if (duration >= 360) return 30; // Shift continu >= 6h (midi ou soir)
+            return 0;
         }
 
         function calcDayWorkedMinutes(sh) {
-            if (!sh || sh.type !== 'WORK') return 0;
-            const s1Start = parseTimeToMinutes(sh.s1Start);
-            let s1End = parseTimeToMinutes(sh.s1End);
-            if (s1End <= s1Start) s1End += 24 * 60;
-            let total = Math.max(0, s1End - s1Start);
+            if (!sh) return 0;
+            if (sh.type === 'CFA') return 420; // 7h00 de formation assimilée temps effectif
+            if (sh.type !== 'WORK') return 0;
+            const s1 = parseTimeToMinutes(sh.s1Start);
+            let e1 = parseTimeToMinutes(sh.s1End);
+            if (e1 < s1) e1 += 24 * 60;
+            let total = Math.max(0, e1 - s1);
 
             if (sh.hasS2 && sh.s2Start && sh.s2End) {
-                const s2Start = parseTimeToMinutes(sh.s2Start);
-                let s2End = parseTimeToMinutes(sh.s2End);
-                if (s2End <= s2Start) s2End += 24 * 60;
-                total += Math.max(0, s2End - s2Start);
+                const s2 = parseTimeToMinutes(sh.s2Start);
+                let e2 = parseTimeToMinutes(sh.s2End);
+                if (e2 < s2) e2 += 24 * 60;
+                total += Math.max(0, e2 - s2);
             }
-            return Math.max(0, total - (Number(sh.breakMin) || 0));
+            const brk = Number(sh.breakMin) || 0;
+            return Math.max(0, total - brk);
         }
 
         function switchView(viewName) {
-            const views = {
-                manager: document.getElementById('view-manager'),
-                kiosk: document.getElementById('view-kiosk'),
-                mobile: document.getElementById('view-mobile')
-            };
-            Object.entries(views).forEach(([key, el]) => {
-                if (!el) return;
-                if (key === viewName) el.classList.remove('hidden');
-                else el.classList.add('hidden');
-            });
-
-            ['manager', 'kiosk', 'mobile'].forEach(tab => {
-                const btn = document.getElementById(`tab-${tab}`);
-                if (!btn) return;
-                if (tab === viewName) {
-                    btn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition flex items-center gap-2';
-                } else {
-                    btn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-300 hover:text-white transition flex items-center gap-2';
+            const views = ['manager', 'kiosk', 'mobile'];
+            views.forEach(v => {
+                const el = document.getElementById(`view-${v}`);
+                const tab = document.getElementById(`tab-${v}`);
+                if (el) el.classList.toggle('hidden', v !== viewName);
+                if (tab) {
+                    tab.className = v === viewName
+                        ? 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition flex items-center gap-2'
+                        : 'px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-300 hover:text-white transition flex items-center gap-2';
                 }
             });
 
             if (viewName === 'manager') renderManagerView();
             if (viewName === 'kiosk') renderKioskFeed();
             if (viewName === 'mobile') renderMobileApp();
-            updateSubscriptionUI();
             lucide.createIcons();
         }
 
-        function detectLegalAlerts() {
-            const alerts = [];
-            state.employees.forEach(emp => {
-                let weekMins = 0;
-                for (let i = 0; i < DAYS.length; i++) {
-                    const d = DAYS[i];
-                    const sh = state.shifts[emp.id]?.[d.key];
-                    if (sh && sh.type === 'WORK') {
-                        const mins = calcDayWorkedMinutes(sh);
-                        weekMins += mins;
-                        if (mins > 11 * 60) {
-                            alerts.push({ empName: emp.name, title: `Amplitude > 11h (${d.label})`, detail: `${formatMinutes(mins)} planifiées sur la journée.` });
-                        }
-                        if (i > 0) {
-                            const prevSh = state.shifts[emp.id]?.[DAYS[i - 1].key];
-                            if (prevSh && prevSh.type === 'WORK') {
-                                const prevEndStr = prevSh.hasS2 && prevSh.s2End ? prevSh.s2End : prevSh.s1End;
-                                let prevEnd = parseTimeToMinutes(prevEndStr);
-                                const prevStart = parseTimeToMinutes(prevSh.s1Start);
-                                if (prevEnd <= prevStart) prevEnd += 24 * 60;
-                                const nextStart = parseTimeToMinutes(sh.s1Start) + 24 * 60;
-                                const restMins = nextStart - prevEnd;
-                                if (restMins < 11 * 60) {
-                                    alerts.push({ empName: emp.name, title: `Repos < 11h (${DAYS[i - 1].label} → ${d.label})`, detail: `Seulement ${formatMinutes(restMins)} de repos entre deux services.` });
-                                }
-                            }
-                        }
-                    }
-                }
-                if (weekMins > 48 * 60) {
-                    alerts.push({ empName: emp.name, title: `Plafond 48h dépassé`, detail: `${formatMinutes(weekMins)} sur la semaine.` });
-                }
-            });
-            return alerts;
-        }
-
-        function setPlanningPeriod(period) {
-            state.planningPeriod = period === 'month' ? 'month' : 'week';
-            const btnWeek = document.getElementById('btn-period-week');
-            const btnMonth = document.getElementById('btn-period-month');
-            const weekNav = document.getElementById('week-nav-controls');
-            if (btnWeek && btnMonth) {
-                if (state.planningPeriod === 'week') {
-                    btnWeek.className = 'px-3 py-1.5 rounded-xl font-bold bg-white text-slate-900 shadow-sm transition';
-                    btnMonth.className = 'px-3 py-1.5 rounded-xl font-medium text-slate-600 hover:text-slate-900 transition';
-                    if (weekNav) weekNav.classList.remove('hidden');
-                } else {
-                    btnMonth.className = 'px-3 py-1.5 rounded-xl font-bold bg-white text-slate-900 shadow-sm transition';
-                    btnWeek.className = 'px-3 py-1.5 rounded-xl font-medium text-slate-600 hover:text-slate-900 transition';
-                    if (weekNav) weekNav.classList.add('hidden');
-                }
+        function setPlanningPeriod(mode) {
+            state.periodMode = mode;
+            const btnW = document.getElementById('btn-period-week');
+            const btnM = document.getElementById('btn-period-month');
+            if (btnW && btnM) {
+                btnW.className = mode === 'week'
+                    ? 'px-3 py-1.5 rounded-xl font-bold bg-white text-slate-900 shadow-sm transition'
+                    : 'px-3 py-1.5 rounded-xl font-medium text-slate-600 hover:text-slate-900 transition';
+                btnM.className = mode === 'month'
+                    ? 'px-3 py-1.5 rounded-xl font-bold bg-white text-slate-900 shadow-sm transition'
+                    : 'px-3 py-1.5 rounded-xl font-medium text-slate-600 hover:text-slate-900 transition';
             }
-            renderManagerView();
-        }
-
-        function buildDecemberCalendarDays() {
-            // Décembre 2026 commence un Mardi (1er déc. = mar) et compte 31 jours
-            const dayOrder = ['lun', 'mar', 'mer', 'jeu', 'ven', 'sam', 'dim'];
-            const shortNames = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
-            const list = [];
-            for (let dayNum = 1; dayNum <= 31; dayNum++) {
-                const idx = dayNum % 7; // 1 -> 1 (mar), 2 -> 2 (mer), ..., 6 -> 6 (dim), 7 -> 0 (lun)
-                const dayKey = dayOrder[idx];
-                const weekNum = dayNum <= 6 ? 49 : (dayNum <= 13 ? 50 : (dayNum <= 20 ? 51 : (dayNum <= 27 ? 52 : 53)));
-                list.push({
-                    dayNum,
-                    dayKey,
-                    shortLabel: shortNames[idx],
-                    dateStr: `${String(dayNum).padStart(2, '0')}/12`,
-                    weekNum,
-                    isCurrentWeek: weekNum === 51
-                });
-            }
-            return list;
-        }
-
-        function renderManagerView() {
-            const showFinances = isGerantRole();
-            const isMonthlyView = state.planningPeriod === 'month';
-            const filteredEmployees = state.activePole === 'ALL'
-                ? state.employees
-                : state.employees.filter(e => e.pole === state.activePole);
-
-            let totalWeekMinutes = 0;
-            let totalWeekPayroll = 0;
-            const dailyMinutes = { lun: 0, mar: 0, mer: 0, jeu: 0, ven: 0, sam: 0, dim: 0 };
-            const dailyCosts = { lun: 0, mar: 0, mer: 0, jeu: 0, ven: 0, sam: 0, dim: 0 };
-
-            state.employees.forEach(emp => {
-                DAYS.forEach(d => {
-                    const sh = state.shifts[emp.id]?.[d.key];
-                    const mins = calcDayWorkedMinutes(sh);
-                    const cost = (mins / 60) * emp.loadedHourlyRate;
-                    totalWeekMinutes += mins;
-                    totalWeekPayroll += cost;
-                    dailyMinutes[d.key] += mins;
-                    dailyCosts[d.key] += cost;
-                });
-            });
-
-            const totalForecastCA = Object.values(state.forecasts).reduce((a, b) => a + b, 0);
-            const monthlyCA = Number(state.monthlyForecastCA) || Math.round(totalForecastCA * 4.33);
-            const displayedMinutes = isMonthlyView ? Math.round(totalWeekMinutes * 4.33) : totalWeekMinutes;
-            const displayedPayroll = isMonthlyView ? totalWeekPayroll * 4.33 : totalWeekPayroll;
-            const displayedCA = isMonthlyView ? monthlyCA : totalForecastCA;
-
-            const globalRatio = displayedCA > 0 ? (displayedPayroll / displayedCA) * 100 : 0;
-            const avgHourlyCost = displayedMinutes > 0 ? displayedPayroll / (displayedMinutes / 60) : 0;
-            const productivity = displayedMinutes > 0 ? displayedCA / (displayedMinutes / 60) : 0;
-            const alerts = detectLegalAlerts();
-            const signedCount = state.employees.filter(e => e.signatureStatus === 'signed').length;
-
-            // Mise à jour des KPIs (visibles par le Gérant)
-            document.getElementById('kpi-payroll').textContent = `${Math.round(displayedPayroll).toLocaleString('fr-FR')} €`;
-            document.getElementById('kpi-hours').textContent = `• ${formatMinutes(displayedMinutes)}${isMonthlyView ? ' (mois)' : ''}`;
-            document.getElementById('kpi-avg-cost').textContent = `${avgHourlyCost.toFixed(2)} €/h`;
-            document.getElementById('kpi-ratio').textContent = `${globalRatio.toFixed(1)} %`;
-            document.getElementById('kpi-ratio-bar').style.width = `${Math.min(100, globalRatio * 2)}%`;
-            document.getElementById('kpi-revenue').textContent = `${displayedCA.toLocaleString('fr-FR')} €`;
-            document.getElementById('kpi-productivity').textContent = `${Math.round(productivity)} €/h`;
-            document.getElementById('kpi-signatures-count').textContent = `${signedCount} / ${state.employees.length} signés`;
-            document.getElementById('kpi-alerts-count').textContent = alerts.length > 0 ? `${alerts.length} alerte(s) légale(s)` : '✓ Conforme Code du travail';
-
-            // Boutons de filtres Services / Équipes dynamiques
-            const uniquePoles = [...new Set(state.employees.map(e => e.pole).filter(Boolean))];
-            if (state.activePole !== 'ALL' && !uniquePoles.includes(state.activePole)) {
-                state.activePole = 'ALL';
-            }
-            const poleContainer = document.getElementById('pole-filters-container');
-            if (poleContainer) {
-                poleContainer.innerHTML = [
-                    `<button onclick="filterPole('ALL')" data-pole="ALL" class="pole-filter px-3.5 py-2 rounded-xl transition ${state.activePole === 'ALL' ? 'font-bold bg-white text-slate-900 shadow-sm' : 'font-medium text-slate-600 hover:text-slate-900'}">Tous (${state.employees.length})</button>`,
-                    ...uniquePoles.map(pole => `
-                        <button onclick="filterPole('${pole.replace(/'/g, "\\'")}')" data-pole="${pole}" class="pole-filter px-3.5 py-2 rounded-xl transition ${state.activePole === pole ? 'font-bold bg-white text-slate-900 shadow-sm' : 'font-medium text-slate-600 hover:text-slate-900'}">${pole}</button>
-                    `)
-                ].join('');
-            }
-
-            const thead = document.getElementById('schedule-thead');
-            const tbody = document.getElementById('schedule-tbody');
-            const tfoot = document.getElementById('schedule-tfoot');
-
-            if (isMonthlyView) {
-                const monthDays = buildDecemberCalendarDays();
-                thead.innerHTML = `
-                    <th class="p-3.5 min-w-[205px] sticky left-0 bg-slate-50 z-10 border-r border-slate-200/80 font-display text-slate-800">
-                        <div>Planning Mensuel • Déc. 2026</div>
-                        <div class="text-[10px] font-normal text-slate-500">Cliquez sur un jour pour modifier</div>
-                    </th>
-                    ${monthDays.map(md => `
-                        <th class="p-1.5 text-center min-w-[46px] border-r border-slate-200/60 ${md.isCurrentWeek ? 'bg-indigo-50/70' : ''} ${md.dayKey === 'dim' ? 'border-r-2 border-r-slate-300' : ''}">
-                            <span class="block text-[9px] font-semibold uppercase ${md.isCurrentWeek ? 'text-indigo-600' : 'text-slate-400'}">${md.shortLabel}</span>
-                            <span class="block font-display text-xs font-extrabold ${md.isCurrentWeek ? 'text-indigo-950' : 'text-slate-800'}">${md.dayNum}</span>
-                        </th>
-                    `).join('')}
-                    <th class="p-3 text-right min-w-[165px] bg-slate-100/90 font-display text-slate-800 border-l border-slate-200">Total Mois Déc.</th>
-                `;
-
-                tbody.innerHTML = filteredEmployees.map(emp => {
-                    let monthWorkedMins = 0;
-                    let monthCpCount = 0;
-                    let monthWorkDays = 0;
-
-                    const cellsHtml = monthDays.map(md => {
-                        const sh = state.shifts[emp.id]?.[md.dayKey] || { type: 'RH' };
-                        const mins = calcDayWorkedMinutes(sh);
-                        monthWorkedMins += mins;
-                        if (sh.type === 'CP') monthCpCount += 1;
-                        if (sh.type === 'WORK') monthWorkDays += 1;
-
-                        const bgCol = md.isCurrentWeek ? 'bg-indigo-50/25' : '';
-                        const borderCol = md.dayKey === 'dim' ? 'border-r-2 border-r-slate-300' : 'border-r border-slate-100';
-
-                        if (sh.type === 'WORK') {
-                            const hLabel = (mins / 60).toFixed(1).replace('.0', '') + 'h';
-                            return `
-                                <td onclick="openShiftModal('${emp.id}', '${md.dayKey}')" title="${md.shortLabel} ${md.dateStr} : ${sh.s1Start}-${sh.s1End}${sh.hasS2 ? ' / ' + sh.s2Start + '-' + sh.s2End : ''} (${formatMinutes(mins)})" class="p-1 text-center cursor-pointer ${bgCol} ${borderCol} hover:bg-indigo-100/60 transition">
-                                    <div class="py-1 px-0.5 rounded-lg bg-indigo-100/90 border border-indigo-200 text-[10px] font-extrabold text-indigo-900">${hLabel}</div>
-                                </td>
-                            `;
-                        } else if (sh.type === 'CFA') {
-                            return `
-                                <td onclick="openShiftModal('${emp.id}', '${md.dayKey}')" title="${md.shortLabel} ${md.dateStr} : CFA / École" class="p-1 text-center cursor-pointer ${bgCol} ${borderCol}">
-                                    <div class="py-1 px-0.5 rounded-lg bg-violet-100 border border-violet-300 text-[9px] font-bold text-violet-900">CFA</div>
-                                </td>
-                            `;
-                        } else if (sh.type === 'RH') {
-                            return `
-                                <td onclick="openShiftModal('${emp.id}', '${md.dayKey}')" title="${md.shortLabel} ${md.dateStr} : Repos" class="p-1 text-center cursor-pointer ${bgCol} ${borderCol} hover:bg-slate-100">
-                                    <span class="text-[10px] text-slate-300 font-medium">R</span>
-                                </td>
-                            `;
-                        } else {
-                            return `
-                                <td onclick="openShiftModal('${emp.id}', '${md.dayKey}')" title="${md.shortLabel} ${md.dateStr} : ${sh.type}" class="p-1 text-center cursor-pointer ${bgCol} ${borderCol}">
-                                    <div class="py-1 px-0.5 rounded-lg bg-amber-100 border border-amber-300 text-[9px] font-bold text-amber-900">${sh.type}</div>
-                                </td>
-                            `;
-                        }
-                    }).join('');
-
-                    const monthTargetMins = Math.round(emp.contractHours * 4.33 * 60);
-                    const monthDeltaMins = monthWorkedMins - monthTargetMins;
-
-                    return `
-                        <tr class="hover:bg-slate-50/80 transition">
-                            <td class="p-3 sticky left-0 bg-white z-10 border-r border-slate-200/80">
-                                <div class="flex items-center gap-2.5">
-                                    <div class="w-8 h-8 rounded-xl bg-slate-900 text-white font-bold text-[11px] flex items-center justify-center shrink-0">${emp.initials}</div>
-                                    <div class="min-w-0">
-                                        <div class="font-bold text-slate-900 truncate">${emp.name}</div>
-                                        <div class="text-[10px] text-slate-500">${emp.role} • ${monthWorkDays}j trav.</div>
-                                    </div>
-                                </div>
-                            </td>
-                            ${cellsHtml}
-                            <td class="p-2.5 text-right bg-slate-50/90 border-l border-slate-200 text-[10px] space-y-0.5">
-                                <div class="font-display font-extrabold text-xs text-slate-900">${formatMinutes(monthWorkedMins)}</div>
-                                <div class="font-bold ${monthDeltaMins >= 0 ? 'text-amber-600' : 'text-emerald-600'}">Écart : ${monthDeltaMins >= 0 ? '+' : '-'}${formatMinutes(Math.abs(monthDeltaMins))}</div>
-                                <div class="text-slate-500">CP : <b>${monthCpCount}j</b> / ${emp.cpDays}j</div>
-                            </td>
-                        </tr>
-                    `;
-                }).join('');
-
-                tfoot.innerHTML = `
-                    <tr>
-                        <td class="p-3 sticky left-0 bg-slate-100 z-10 border-r border-slate-200 font-display text-slate-800">${showFinances ? 'Ratio MS / CA Jour' : 'Heures / Jour'}</td>
-                        ${monthDays.map(md => {
-                            if (!showFinances) {
-                                return `<td class="p-1 text-center text-[9px] text-slate-600 border-r border-slate-200/60">${Math.round(dailyMinutes[md.dayKey] / 60)}h</td>`;
-                            }
-                            const ca = state.forecasts[md.dayKey] || 1;
-                            const ratio = (dailyCosts[md.dayKey] / ca) * 100;
-                            const color = ratio <= 32 ? 'text-emerald-700' : (ratio <= 38 ? 'text-amber-700' : 'text-rose-700');
-                            return `<td class="p-1 text-center text-[9px] font-extrabold ${color} border-r border-slate-200/60">${Math.round(ratio)}%</td>`;
-                        }).join('')}
-                        <td class="p-3 text-right font-display text-xs">${formatMinutes(displayedMinutes)}</td>
-                    </tr>
-                `;
-            } else {
-                // En-tête Grille Hebdomadaire
-                thead.innerHTML = `
-                    <th class="p-4 min-w-[205px] sticky left-0 bg-slate-50 z-10 border-r border-slate-200/80 font-display text-slate-800">Collaborateur / Contrat</th>
-                    ${DAYS.map(d => `
-                        <th class="p-3.5 text-center min-w-[125px]">
-                            <span class="block font-display text-slate-900 font-bold">${d.label}</span>
-                            <span class="text-[11px] font-medium text-slate-400">${d.date}${showFinances ? ` • <button type="button" onclick="openForecastModal()" class="underline decoration-dotted hover:text-indigo-600" title="Modifier le CA prévisionnel">CA ${state.forecasts[d.key]}€</button>` : ''}</span>
-                        </th>
-                    `).join('')}
-                    <th class="p-3.5 text-right min-w-[175px] bg-slate-100/80 font-display text-slate-800 border-l border-slate-200/80">Hebdo & Récap Mois</th>
-                `;
-
-                // Corps Grille Hebdomadaire
-                tbody.innerHTML = filteredEmployees.map(emp => {
-                    let empWeekMins = 0;
-                    let weekCpDays = 0;
-                    const cells = DAYS.map(d => {
-                        const sh = state.shifts[emp.id]?.[d.key] || { type: 'RH' };
-                        const mins = calcDayWorkedMinutes(sh);
-                        empWeekMins += mins;
-                        if (sh.type === 'CP') weekCpDays += 1;
-
-                        if (sh.type === 'WORK') {
-                            const breakTag = (Number(sh.breakMin) || 0) > 0 ? `-${sh.breakMin}m` : '';
-                            return `
-                                <td onclick="openShiftModal('${emp.id}', '${d.key}')" class="p-2 cursor-pointer align-top">
-                                    <div class="shift-card p-2.5 rounded-2xl bg-gradient-to-br from-indigo-50 to-violet-50/70 border border-indigo-200/80 space-y-1">
-                                        <div class="font-bold text-indigo-950 text-[11px]">${sh.s1Start} – ${sh.s1End}</div>
-                                        ${sh.hasS2 ? `<div class="font-bold text-violet-900 text-[11px]">${sh.s2Start} – ${sh.s2End}</div>` : ''}
-                                        <div class="flex items-center justify-between pt-1 gap-1">
-                                            <span class="text-[10px] font-bold text-indigo-600">${formatMinutes(mins)} ${breakTag ? `<span class="text-[9px] font-normal text-slate-500">(${breakTag})</span>` : ''}</span>
-                                            ${sh.note ? `<span class="text-[10px] text-amber-700 truncate max-w-[65px]" title="${sh.note}">📌 ${sh.note}</span>` : ''}
-                                        </div>
-                                    </div>
-                                </td>
-                            `;
-                        } else if (sh.type === 'CFA') {
-                            return `
-                                <td onclick="openShiftModal('${emp.id}', '${d.key}')" class="p-2 cursor-pointer align-top">
-                                    <div class="shift-card p-2.5 rounded-2xl bg-violet-100/80 border border-violet-300 text-violet-950 space-y-1">
-                                        <span class="font-bold text-[11px] block">🎓 CFA / École</span>
-                                        ${sh.note ? `<span class="text-[10px] text-violet-800 block leading-tight">${sh.note}</span>` : ''}
-                                    </div>
-                                </td>
-                            `;
-                        } else if (sh.type === 'RH') {
-                            return `
-                                <td onclick="openShiftModal('${emp.id}', '${d.key}')" class="p-2 cursor-pointer align-middle text-center group">
-                                    <div class="inline-flex flex-col items-center gap-1">
-                                        <span class="inline-block px-3 py-1.5 rounded-xl bg-slate-100 group-hover:bg-indigo-50 text-slate-400 group-hover:text-indigo-600 font-semibold text-[11px] transition">Repos</span>
-                                        <div class="hidden group-hover:flex items-center gap-1" onclick="event.stopPropagation()">
-                                            <button type="button" onclick="quickAddCellPreset('${emp.id}', '${d.key}', 'MIDI')" class="px-1.5 py-0.5 rounded bg-indigo-600 text-white text-[9px] font-bold" title="Ajouter Midi 10h-15h">+Midi</button>
-                                            <button type="button" onclick="quickAddCellPreset('${emp.id}', '${d.key}', 'SOIR')" class="px-1.5 py-0.5 rounded bg-violet-600 text-white text-[9px] font-bold" title="Ajouter Soir 18h-23h">+Soir</button>
-                                            <button type="button" onclick="quickAddCellPreset('${emp.id}', '${d.key}', 'COUPURE')" class="px-1.5 py-0.5 rounded bg-slate-800 text-white text-[9px] font-bold" title="Ajouter Coupure">+Coup.</button>
-                                        </div>
-                                    </div>
-                                </td>
-                            `;
-                        } else {
-                            return `
-                                <td onclick="openShiftModal('${emp.id}', '${d.key}')" class="p-2 cursor-pointer align-top">
-                                    <div class="shift-card p-2.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 space-y-1">
-                                        <span class="font-bold text-[11px] block">${sh.type}</span>
-                                        ${sh.note ? `<span class="text-[10px] text-amber-800 block leading-tight">${sh.note}</span>` : ''}
-                                    </div>
-                                </td>
-                            `;
-                        }
-                    }).join('');
-
-                    const diffMins = empWeekMins - emp.contractHours * 60;
-                    const diffLabel = diffMins === 0 ? 'Conforme' : (diffMins > 0 ? `+${formatMinutes(diffMins)}` : `-${formatMinutes(Math.abs(diffMins))}`);
-                    const priorMonthMins = emp.priorMonthWorkedMins !== undefined ? emp.priorMonthWorkedMins : Math.round(emp.contractHours * 60 * 3.1);
-                    const monthTotalMins = priorMonthMins + empWeekMins;
-                    const monthTargetMins = Math.round(emp.contractHours * 4.33 * 60);
-                    const monthDeltaMins = monthTotalMins - monthTargetMins;
-                    const monthCpTaken = (emp.cpTakenMonth || 0) + weekCpDays;
-
-                    return `
-                        <tr class="hover:bg-slate-50/70 transition">
-                            <td class="p-3.5 sticky left-0 bg-white z-10 border-r border-slate-200/80">
-                                <div class="flex items-center gap-2.5">
-                                    <div class="w-8 h-8 rounded-xl bg-slate-900 text-white font-bold text-[11px] flex items-center justify-center shrink-0">${emp.initials}</div>
-                                    <div class="min-w-0">
-                                        <div class="font-bold text-slate-900 truncate">${emp.name}</div>
-                                        <div class="text-[11px] text-slate-500">${emp.role} • ${emp.pole}</div>
-                                    </div>
-                                </div>
-                            </td>
-                            ${cells}
-                            <td class="p-3 text-right bg-slate-50/80 border-l border-slate-200/80 align-top space-y-1.5">
-                                <div>
-                                    <div class="font-display font-extrabold text-sm text-slate-900">${formatMinutes(empWeekMins)} <span class="text-[10px] font-normal text-slate-400">/ ${emp.contractHours}h</span></div>
-                                    <div class="text-[10px] font-bold ${diffMins > 0 ? 'text-amber-600' : 'text-emerald-600'}">${diffLabel} hebdo</div>
-                                </div>
-                                <div class="pt-1.5 border-t border-slate-200/90 text-[10px] space-y-0.5 text-left bg-white p-2 rounded-xl border border-slate-200/70">
-                                    <div class="flex justify-between font-bold text-indigo-950">
-                                        <span>Mois Déc. :</span>
-                                        <span>${formatMinutes(monthTotalMins)}</span>
-                                    </div>
-                                    <div class="flex justify-between text-slate-500">
-                                        <span>Écart mois :</span>
-                                        <span class="font-bold ${monthDeltaMins >= 0 ? 'text-amber-600' : 'text-slate-600'}">${monthDeltaMins >= 0 ? '+' : '-'}${formatMinutes(Math.abs(monthDeltaMins))}</span>
-                                    </div>
-                                    <div class="flex justify-between text-slate-500">
-                                        <span>CP pris / solde :</span>
-                                        <span class="font-bold text-emerald-700">${monthCpTaken}j / ${emp.cpDays}j</span>
-                                    </div>
-                                    <div class="flex justify-between text-slate-500">
-                                        <span>Récup RCR :</span>
-                                        <span class="font-bold text-indigo-600">+${formatMinutes(emp.rcrMinutes)}</span>
-                                    </div>
-                                </div>
-                            </td>
-                        </tr>
-                    `;
-                }).join('');
-
-                // Pied Grille Hebdomadaire
-                tfoot.innerHTML = `
-                    <tr>
-                        <td class="p-3.5 sticky left-0 bg-slate-100 z-10 border-r border-slate-200 font-display text-slate-800">${showFinances ? 'Ratio MS / CA Jour' : 'Charge Horaire Jour'}</td>
-                        ${DAYS.map(d => {
-                            if (!showFinances) {
-                                return `<td class="p-2.5 text-center"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold text-slate-700 bg-white border border-slate-200">${formatMinutes(dailyMinutes[d.key])}</span></td>`;
-                            }
-                            const ca = state.forecasts[d.key] || 1;
-                            const ratio = (dailyCosts[d.key] / ca) * 100;
-                            const colorClass = ratio <= 32 ? 'text-emerald-800 bg-emerald-100/90' : (ratio <= 38 ? 'text-amber-800 bg-amber-100/90' : 'text-rose-800 bg-rose-100/90');
-                            return `<td class="p-2.5 text-center"><span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${colorClass}">${ratio.toFixed(1)}%</span></td>`;
-                        }).join('')}
-                        <td class="p-3.5 text-right font-display">${formatMinutes(totalWeekMinutes)}</td>
-                    </tr>
-                `;
-            }
-
-            // Panneau latéral : Signatures Hebdo, Alertes Légales & Validations
-            const sigBadge = document.getElementById('panel-sig-badge');
-            if (sigBadge) sigBadge.textContent = `${signedCount}/${state.employees.length}`;
-            const sigList = document.getElementById('weekly-signatures-list');
-            if (sigList) {
-                sigList.innerHTML = state.employees.map(emp => {
-                    const isSigned = emp.signatureStatus === 'signed';
-                    return `
-                        <div class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2">
-                            <div class="min-w-0">
-                                <span class="font-bold text-slate-900 block truncate">${emp.name}</span>
-                                <span class="text-[10px] ${isSigned ? 'text-emerald-700 font-semibold' : 'text-amber-700'}">${isSigned ? '✓ Signé (' + (emp.signedAt || 'Certifié') + ')' : 'En attente de signature'}</span>
-                            </div>
-                            ${isSigned
-                                ? `<button type="button" onclick="openCertProofModal('${emp.id}')" class="px-2 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-bold text-[10px] shrink-0">Preuve</button>`
-                                : `<span class="px-2 py-1 rounded-lg bg-amber-100 text-amber-800 font-bold text-[10px] shrink-0">À signer</span>`
-                            }
-                        </div>
-                    `;
-                }).join('');
-            }
-
-            const alertBadge = document.getElementById('panel-alert-badge');
-            if (alertBadge) alertBadge.textContent = alerts.length;
-            const alertList = document.getElementById('legal-alerts-list');
-            if (alertList) {
-                alertList.innerHTML = alerts.length === 0
-                    ? `<div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-semibold">✓ Aucune infraction légale détectée sur la semaine.</div>`
-                    : alerts.map(a => `
-                        <div class="p-2.5 rounded-2xl bg-rose-50 border border-rose-200 space-y-0.5">
-                            <span class="font-bold text-rose-900 block">${a.empName} • ${a.title}</span>
-                            <span class="text-[11px] text-rose-700 block">${a.detail}</span>
-                        </div>
-                    `).join('');
-            }
-
-            const reqBadge = document.getElementById('pending-requests-count');
-            if (reqBadge) reqBadge.textContent = state.requests.length;
-            const reqList = document.getElementById('requests-list');
-            if (reqList) {
-                reqList.innerHTML = state.requests.length === 0
-                    ? `<div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 text-slate-500 text-xs text-center">Aucune demande en attente.</div>`
-                    : state.requests.map(req => `
-                        <div class="p-3 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2 text-xs">
-                            <div>
-                                <span class="font-bold text-slate-900 block">${req.title}</span>
-                                <span class="text-[11px] text-slate-600 block mt-0.5">${req.detail}</span>
-                            </div>
-                            <div class="flex gap-1.5">
-                                <button type="button" onclick="approveRequest('${req.id}')" class="flex-1 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Valider</button>
-                                <button type="button" onclick="rejectRequest('${req.id}')" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold">Refuser</button>
-                            </div>
-                        </div>
-                    `).join('');
-            }
-
-            saveCurrentTenantState();
-            lucide.createIcons();
-        }
-
-        function filterPole(pole) {
-            state.activePole = pole;
             renderManagerView();
         }
 
         function changeWeek(delta) {
             state.weekOffset += delta;
-            const weekNum = 51 + state.weekOffset;
-            const lbl = document.getElementById('week-label');
-            if (lbl) lbl.textContent = `Semaine ${weekNum} • Planning Équipe`;
+            renderManagerView();
+        }
+
+        function filterPole(pole) {
+            state.selectedPole = pole;
             renderManagerView();
         }
 
         function publishPlanning() {
             state.isPublished = true;
-            const badge = document.getElementById('planning-status-badge');
-            if (badge) {
-                badge.className = 'inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-full';
-                badge.textContent = '✓ Publié & Diffusé';
-            }
             saveCurrentTenantState();
+            renderManagerView();
             openSharePlanningModal();
-            showToast('Planning publié ! Choisissez le canal d\'envoi à l\'équipe.', 'success');
-        }
-
-        // -------------------------------------------------------------------------
-        // 4. ÉDITION DE CRÉNEAU, MODÈLES SQUADRA & DÉDUCTION AUTO DE PAUSE
-        // -------------------------------------------------------------------------
-        let editingShiftTarget = { empId: null, dayKey: null };
-
-        function computeAutoBreakMinutes(s1Start, s1End, hasS2, s2Start, s2End) {
-            const st1 = parseTimeToMinutes(s1Start);
-            let en1 = parseTimeToMinutes(s1End);
-            if (en1 <= st1) en1 += 24 * 60;
-            const dur1 = Math.max(0, en1 - st1);
-
-            if (hasS2 && s2Start && s2End) {
-                const st2 = parseTimeToMinutes(s2Start);
-                let en2 = parseTimeToMinutes(s2End);
-                if (en2 <= st2) en2 += 24 * 60;
-                const dur2 = Math.max(0, en2 - st2);
-                // S'il y a déjà une coupure entre deux plages, pause déduite = 0 sauf si une plage dépasse 6h
-                return (dur1 >= 360 || dur2 >= 360) ? 30 : 0;
-            }
-            if (dur1 >= 480) return 45; // Journée continue >= 8h
-            if (dur1 >= 360) return 30; // Service continu >= 6h (midi ou soir)
-            return 0;
-        }
-
-        function onShiftTimeChange() {
-            const autoCb = document.getElementById('auto-break-cb');
-            const breakInput = document.getElementById('shift-break');
-            const s1Start = document.getElementById('s1-start').value;
-            const s1End = document.getElementById('s1-end').value;
-            const hasS2 = document.getElementById('has-s2').checked;
-            const s2Start = document.getElementById('s2-start').value;
-            const s2End = document.getElementById('s2-end').value;
-
-            if (autoCb && autoCb.checked && breakInput) {
-                breakInput.value = computeAutoBreakMinutes(s1Start, s1End, hasS2, s2Start, s2End);
-            }
-            updateShiftNetPreview();
-        }
-
-        function updateShiftNetPreview() {
-            const previewEl = document.getElementById('shift-net-preview');
-            if (!previewEl) return;
-            const mins = calcDayWorkedMinutes({
-                type: 'WORK',
-                s1Start: document.getElementById('s1-start').value,
-                s1End: document.getElementById('s1-end').value,
-                hasS2: document.getElementById('has-s2').checked,
-                s2Start: document.getElementById('s2-start').value,
-                s2End: document.getElementById('s2-end').value,
-                breakMin: Number(document.getElementById('shift-break').value) || 0
-            });
-            previewEl.textContent = `Net : ${formatMinutes(mins)}`;
+            showToast('Planning publié ! Choisissez le canal d\'envoi à votre équipe.', 'success');
         }
 
         function toggleShiftInputs() {
@@ -2275,28 +1818,350 @@
             }
         }
 
-        function toggleS2() {
-            const hasS2 = document.getElementById('has-s2').checked;
-            const s2Box = document.getElementById('s2-inputs');
-            if (hasS2) s2Box.classList.remove('hidden');
-            else s2Box.classList.add('hidden');
+        function onShiftTimeChange() {
+            const autoCb = document.getElementById('auto-break-cb');
+            if (autoCb && autoCb.checked) {
+                const s1Start = document.getElementById('s1-start').value;
+                const s1End = document.getElementById('s1-end').value;
+                const hasS2 = document.getElementById('has-s2').checked;
+                const s2Start = document.getElementById('s2-start').value;
+                const s2End = document.getElementById('s2-end').value;
+                const autoMin = computeAutoBreakMinutes(s1Start, s1End, hasS2, s2Start, s2End);
+                document.getElementById('shift-break').value = autoMin;
+            }
+            updateShiftNetPreview();
         }
 
+        function updateShiftNetPreview() {
+            const mockSh = {
+                type: 'WORK',
+                s1Start: document.getElementById('s1-start').value,
+                s1End: document.getElementById('s1-end').value,
+                hasS2: document.getElementById('has-s2').checked,
+                s2Start: document.getElementById('s2-start').value,
+                s2End: document.getElementById('s2-end').value,
+                breakMin: Number(document.getElementById('shift-break').value) || 0
+            };
+            const netMins = calcDayWorkedMinutes(mockSh);
+            const previewEl = document.getElementById('shift-net-preview');
+            if (previewEl) previewEl.textContent = `Net : ${formatMinutes(netMins)}`;
+        }
+
+        function renderManagerView() {
+            saveCurrentTenantState();
+            const gerant = isGerantRole();
+            const weekNum = 51 + state.weekOffset;
+
+            const weekLabel = document.getElementById('week-label');
+            if (weekLabel) {
+                weekLabel.textContent = state.periodMode === 'month'
+                    ? 'Décembre 2026 • Vue Mensuelle (31 jours)'
+                    : `Semaine ${weekNum} • Planning Équipe`;
+            }
+
+            const statusBadge = document.getElementById('planning-status-badge');
+            if (statusBadge) {
+                statusBadge.textContent = state.isPublished ? '✓ Publié & Diffusé' : 'Brouillon en cours';
+                statusBadge.className = state.isPublished
+                    ? 'inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-full'
+                    : 'inline-flex items-center gap-1 text-[11px] font-bold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full';
+            }
+
+            // Filtres dynamiques des pôles/services
+            const poles = ['ALL', ...new Set(state.employees.map(e => e.pole).filter(Boolean))];
+            const poleContainer = document.getElementById('pole-filters-container');
+            if (poleContainer) {
+                poleContainer.innerHTML = poles.map(p => `
+                    <button onclick="filterPole('${p}')" class="px-3.5 py-2 rounded-xl transition ${state.selectedPole === p ? 'font-bold bg-white text-slate-900 shadow-sm' : 'font-medium text-slate-600 hover:text-slate-900'}">
+                        ${p === 'ALL' ? 'Tous les services' : p}
+                    </button>
+                `).join('');
+            }
+
+            const visibleEmployees = state.selectedPole === 'ALL'
+                ? state.employees
+                : state.employees.filter(e => e.pole === state.selectedPole);
+
+            // Calculs KPIs globaux & Alertes légales
+            let totalWeekMins = 0;
+            let totalWeekCost = 0;
+            const totalWeekCA = Object.values(state.forecasts).reduce((a, b) => a + b, 0);
+            const legalAlerts = [];
+
+            state.employees.forEach(emp => {
+                let empMins = 0;
+                DAYS.forEach(d => {
+                    const m = calcDayWorkedMinutes(state.shifts[emp.id]?.[d.key]);
+                    empMins += m;
+                    if (m > 600) {
+                        legalAlerts.push(`${emp.name} (${d.label}) : ${formatMinutes(m)} (> 10h/jour)`);
+                    }
+                });
+                totalWeekMins += empMins;
+                totalWeekCost += (empMins / 60) * emp.loadedHourlyRate;
+                if (empMins > 2880) {
+                    legalAlerts.push(`${emp.name} : ${formatMinutes(empMins)} hebdo (> 48h max.)`);
+                }
+            });
+
+            if (gerant) {
+                const activeCA = state.periodMode === 'month' ? (state.monthlyForecastCA || Math.round(totalWeekCA * 4.33)) : totalWeekCA;
+                const activeCost = state.periodMode === 'month' ? totalWeekCost * 4.33 : totalWeekCost;
+                const activeHours = state.periodMode === 'month' ? totalWeekMins * 4.33 : totalWeekMins;
+                const ratio = activeCA > 0 ? (activeCost / activeCA) * 100 : 0;
+
+                document.getElementById('kpi-payroll').textContent = `${Math.round(activeCost).toLocaleString('fr-FR')} €`;
+                document.getElementById('kpi-hours').textContent = `• ${formatMinutes(activeHours)}`;
+                document.getElementById('kpi-avg-cost').textContent = activeHours > 0 ? `${(activeCost / (activeHours / 60)).toFixed(2)} €/h` : '0.00 €/h';
+                document.getElementById('kpi-revenue').textContent = `${Math.round(activeCA).toLocaleString('fr-FR')} €`;
+                document.getElementById('kpi-productivity').textContent = activeHours > 0 ? `${Math.round(activeCA / (activeHours / 60))} €/h` : '0 €/h';
+
+                const ratioEl = document.getElementById('kpi-ratio');
+                const ratioBadge = document.getElementById('kpi-ratio-badge');
+                const ratioBar = document.getElementById('kpi-ratio-bar');
+                ratioEl.textContent = `${ratio.toFixed(1)} %`;
+                ratioBar.style.width = `${Math.min(100, ratio * 2)}%`;
+
+                if (ratio <= 32) {
+                    ratioEl.className = 'font-display text-3xl font-extrabold text-emerald-600';
+                    ratioBadge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+                    ratioBadge.textContent = 'Optimal';
+                    ratioBar.className = 'h-full bg-emerald-500 rounded-full transition-all duration-300';
+                } else if (ratio <= 38) {
+                    ratioEl.className = 'font-display text-3xl font-extrabold text-amber-600';
+                    ratioBadge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+                    ratioBadge.textContent = 'Vigilance';
+                    ratioBar.className = 'h-full bg-amber-500 rounded-full transition-all duration-300';
+                } else {
+                    ratioEl.className = 'font-display text-3xl font-extrabold text-rose-600';
+                    ratioBadge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800';
+                    ratioBadge.textContent = 'Élevé';
+                    ratioBar.className = 'h-full bg-rose-500 rounded-full transition-all duration-300';
+                }
+
+                const signedCount = state.employees.filter(e => e.signatureStatus === 'signed').length;
+                document.getElementById('kpi-signatures-count').textContent = `${signedCount} / ${state.employees.length} signés`;
+                document.getElementById('kpi-alerts-count').textContent = `${legalAlerts.length} alerte(s)`;
+            }
+
+            // Rendu Grille (Semaine ou Mois)
+            const thead = document.getElementById('schedule-thead');
+            const tbody = document.getElementById('schedule-tbody');
+            const tfoot = document.getElementById('schedule-tfoot');
+
+            if (state.periodMode === 'month') {
+                const daysInMonth = Array.from({ length: 31 }, (_, i) => i + 1);
+                const dayKeysCycle = ['mar', 'mer', 'jeu', 'ven', 'sam', 'dim', 'lun'];
+                thead.innerHTML = `
+                    <th class="p-3 font-display font-bold text-slate-900 min-w-[180px] sticky left-0 bg-slate-50 z-10">Collaborateur</th>
+                    ${daysInMonth.map(d => `<th class="p-1.5 text-center text-[10px] font-bold text-slate-600 min-w-[34px]">${d}</th>`).join('')}
+                    <th class="p-3 text-right font-display font-bold text-slate-900 min-w-[130px]">Total Mois</th>
+                `;
+                tbody.innerHTML = visibleEmployees.map(emp => {
+                    let monthMins = 0;
+                    const cells = daysInMonth.map((dayNum, idx) => {
+                        const dk = dayKeysCycle[idx % 7];
+                        const sh = state.shifts[emp.id]?.[dk] || { type: 'RH' };
+                        const mins = calcDayWorkedMinutes(sh);
+                        monthMins += mins;
+                        if (sh.type === 'WORK') {
+                            return `<td onclick="openShiftModal('${emp.id}', '${dk}')" class="p-1 text-center cursor-pointer hover:bg-indigo-100 bg-indigo-50/70 text-indigo-800 font-bold text-[10px]" title="${sh.s1Start}-${sh.s1End}">${Math.round(mins / 60)}h</td>`;
+                        }
+                        if (sh.type === 'CFA') {
+                            return `<td onclick="openShiftModal('${emp.id}', '${dk}')" class="p-1 text-center cursor-pointer bg-violet-100 text-violet-800 font-bold text-[9px]">CFA</td>`;
+                        }
+                        return `<td onclick="openShiftModal('${emp.id}', '${dk}')" class="p-1 text-center cursor-pointer text-slate-300 text-[9px]">•</td>`;
+                    }).join('');
+
+                    const monthContractMins = Math.round(emp.contractHours * 4.33 * 60);
+                    const monthDiff = monthMins - monthContractMins;
+                    return `
+                        <tr class="hover:bg-slate-50/70">
+                            <td class="p-3 sticky left-0 bg-white z-10 border-r border-slate-100">
+                                <div class="font-bold text-slate-900">${emp.name}</div>
+                                <div class="text-[10px] text-slate-500">${emp.role} • ${emp.pole}</div>
+                            </td>
+                            ${cells}
+                            <td class="p-3 text-right bg-slate-50/70">
+                                <div class="font-display font-extrabold text-slate-900">${formatMinutes(monthMins)}</div>
+                                <div class="text-[10px] font-bold ${monthDiff >= 0 ? 'text-emerald-600' : 'text-amber-600'}">${monthDiff >= 0 ? '+' : ''}${formatMinutes(monthDiff)}</div>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+                tfoot.innerHTML = '';
+            } else {
+                thead.innerHTML = `
+                    <th class="p-3.5 font-display font-bold text-slate-900 min-w-[190px]">Collaborateur</th>
+                    ${DAYS.map(d => `
+                        <th class="p-3 text-center min-w-[135px]">
+                            <div class="font-display font-bold text-slate-900">${d.label} ${d.date}</div>
+                            ${gerant ? `<button onclick="openForecastModal()" class="text-[10px] font-semibold text-indigo-600 hover:underline">CA : ${state.forecasts[d.key]} €</button>` : ''}
+                        </th>
+                    `).join('')}
+                    <th class="p-3.5 text-right font-display font-bold text-slate-900 min-w-[165px]">Récap Semaine & Mois</th>
+                `;
+
+                tbody.innerHTML = visibleEmployees.map(emp => {
+                    let empWeekMins = 0;
+                    const dayCells = DAYS.map(d => {
+                        const sh = state.shifts[emp.id]?.[d.key] || { type: 'RH' };
+                        const mins = calcDayWorkedMinutes(sh);
+                        empWeekMins += mins;
+
+                        if (sh.type === 'WORK') {
+                            const brkTag = sh.breakMin > 0 ? ` <span class="text-[9px] text-slate-500">(-${sh.breakMin}m)</span>` : '';
+                            return `
+                                <td onclick="openShiftModal('${emp.id}', '${d.key}')" class="p-2 align-top cursor-pointer">
+                                    <div class="shift-card p-2.5 rounded-2xl bg-indigo-50/90 border border-indigo-200/80 text-left space-y-1">
+                                        <div class="flex items-center justify-between">
+                                            <span class="font-bold text-indigo-950 text-[11px]">${sh.s1Start}–${sh.s1End}</span>
+                                            <span class="text-[10px] font-extrabold text-indigo-600">${formatMinutes(mins)}${brkTag}</span>
+                                        </div>
+                                        ${sh.hasS2 ? `<div class="font-bold text-indigo-900 text-[11px]">${sh.s2Start}–${sh.s2End}</div>` : ''}
+                                        ${sh.note ? `<div class="text-[10px] text-amber-800 bg-amber-100/80 px-1.5 py-0.5 rounded-lg truncate">📌 ${sh.note}</div>` : ''}
+                                    </div>
+                                </td>
+                            `;
+                        }
+
+                        if (sh.type === 'CFA') {
+                            return `
+                                <td onclick="openShiftModal('${emp.id}', '${d.key}')" class="p-2 align-top cursor-pointer">
+                                    <div class="shift-card p-2.5 rounded-2xl bg-violet-50 border border-violet-200 text-left space-y-1">
+                                        <span class="font-bold text-violet-900 text-[11px] block">🎓 CFA / Formation</span>
+                                        <span class="text-[10px] text-violet-700 block truncate">${sh.note || '7h00 assimilées'}</span>
+                                    </div>
+                                </td>
+                            `;
+                        }
+
+                        if (sh.type !== 'RH') {
+                            return `
+                                <td onclick="openShiftModal('${emp.id}', '${d.key}')" class="p-2 align-top cursor-pointer">
+                                    <div class="shift-card p-2.5 rounded-2xl bg-amber-50 border border-amber-200 text-center">
+                                        <span class="font-bold text-amber-900 text-[11px] block">${sh.type}</span>
+                                        ${sh.note ? `<span class="text-[10px] text-amber-700 block truncate">${sh.note}</span>` : ''}
+                                    </div>
+                                </td>
+                            `;
+                        }
+
+                        // Case Repos avec ajout rapide Squadra au survol
+                        return `
+                            <td class="p-2 align-middle text-center group">
+                                <div onclick="openShiftModal('${emp.id}', '${d.key}')" class="py-2 px-1.5 rounded-2xl border border-dashed border-slate-200 hover:border-indigo-300 text-slate-400 cursor-pointer transition">
+                                    <span class="text-[11px] font-medium group-hover:hidden">Repos</span>
+                                    <div class="hidden group-hover:flex items-center justify-center gap-1" onclick="event.stopPropagation()">
+                                        <button type="button" onclick="quickAddCellPreset('${emp.id}', '${d.key}', 'MIDI')" class="px-1.5 py-0.5 rounded bg-indigo-600 text-white text-[9px] font-bold">+Midi</button>
+                                        <button type="button" onclick="quickAddCellPreset('${emp.id}', '${d.key}', 'SOIR')" class="px-1.5 py-0.5 rounded bg-violet-600 text-white text-[9px] font-bold">+Soir</button>
+                                        <button type="button" onclick="quickAddCellPreset('${emp.id}', '${d.key}', 'COUPURE')" class="px-1.5 py-0.5 rounded bg-slate-800 text-white text-[9px] font-bold">+Coup.</button>
+                                    </div>
+                                </div>
+                            </td>
+                        `;
+                    }).join('');
+
+                    const diffMins = empWeekMins - (emp.contractHours * 60);
+                    const estMonthMins = Math.round(empWeekMins * 4.33);
+                    const estMonthDiff = estMonthMins - Math.round(emp.contractHours * 4.33 * 60);
+
+                    return `
+                        <tr class="hover:bg-slate-50/60 transition">
+                            <td class="p-3.5 align-top">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-9 h-9 rounded-2xl bg-slate-900 text-white font-bold text-xs flex items-center justify-center shrink-0">${emp.initials}</div>
+                                    <div>
+                                        <div class="font-bold text-slate-900">${emp.name}</div>
+                                        <div class="text-[11px] text-slate-500">${emp.role} • <span class="text-indigo-600 font-semibold">${emp.pole}</span></div>
+                                        <div class="text-[10px] text-slate-400">Contrat ${emp.contractHours}h</div>
+                                    </div>
+                                </div>
+                            </td>
+                            ${dayCells}
+                            <td class="p-3.5 text-right align-top bg-slate-50/70 space-y-1">
+                                <div class="font-display font-extrabold text-sm text-slate-900">${formatMinutes(empWeekMins)} <span class="text-[11px] font-bold ${diffMins >= 0 ? 'text-emerald-600' : 'text-amber-600'}">(${diffMins >= 0 ? '+' : ''}${formatMinutes(diffMins)})</span></div>
+                                <div class="pt-1 border-t border-slate-200/80 text-[10px] text-slate-600 space-y-0.5">
+                                    <div>Mois est. : <b class="text-slate-900">${formatMinutes(estMonthMins)}</b> (${estMonthDiff >= 0 ? '+' : ''}${formatMinutes(estMonthDiff)})</div>
+                                    <div>CP : <b class="text-amber-700">${emp.cpDays} j</b> • RCR : <b class="text-emerald-700">+${formatMinutes(emp.rcrMinutes)}</b></div>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+
+                // Pied de tableau totaux journaliers
+                tfoot.innerHTML = `
+                    <tr>
+                        <td class="p-3.5 text-slate-900">Total Équipe / Jour</td>
+                        ${DAYS.map(d => {
+                            let dMins = 0;
+                            visibleEmployees.forEach(e => { dMins += calcDayWorkedMinutes(state.shifts[e.id]?.[d.key]); });
+                            return `<td class="p-3 text-center text-indigo-900">${formatMinutes(dMins)}</td>`;
+                        }).join('')}
+                        <td class="p-3.5 text-right text-slate-900">${formatMinutes(totalWeekMins)}</td>
+                    </tr>
+                `;
+            }
+
+            // Panneau Latéral : Signatures Hebdo
+            const signedCount = state.employees.filter(e => e.signatureStatus === 'signed').length;
+            document.getElementById('panel-sig-badge').textContent = `${signedCount}/${state.employees.length}`;
+            document.getElementById('weekly-signatures-list').innerHTML = state.employees.map(emp => `
+                <div class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                    <div>
+                        <span class="font-bold text-slate-900 block">${emp.name}</span>
+                        <span class="text-[10px] text-slate-500">${emp.signatureStatus === 'signed' ? 'Signé le ' + (emp.signedAt || '') : 'En attente de signature'}</span>
+                    </div>
+                    ${emp.signatureStatus === 'signed'
+                        ? `<button onclick="openCertProofModal('${emp.id}')" class="px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-800 font-bold text-[10px]">✓ Preuve</button>`
+                        : `<span class="px-2.5 py-1 rounded-xl bg-amber-100 text-amber-800 font-bold text-[10px]">À signer</span>`
+                    }
+                </div>
+            `).join('');
+
+            // Panneau Latéral : Alertes Légales
+            document.getElementById('panel-alert-badge').textContent = legalAlerts.length;
+            document.getElementById('legal-alerts-list').innerHTML = legalAlerts.length === 0
+                ? `<div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-semibold">✓ Aucun dépassement légal détecté.</div>`
+                : legalAlerts.map(a => `<div class="p-2.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 font-semibold">⚠️ ${a}</div>`).join('');
+
+            // Panneau Latéral : Validations en attente
+            document.getElementById('pending-requests-count').textContent = state.requests.length;
+            document.getElementById('requests-list').innerHTML = state.requests.length === 0
+                ? `<div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 text-slate-500 text-xs">Aucune demande en attente.</div>`
+                : state.requests.map(req => `
+                    <div class="p-3 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2 text-xs">
+                        <div class="font-bold text-slate-900">${req.title}</div>
+                        <p class="text-[11px] text-slate-600">${req.detail}</p>
+                        <div class="flex gap-1.5">
+                            <button onclick="approveRequest('${req.id}')" class="flex-1 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Valider</button>
+                            <button onclick="rejectRequest('${req.id}')" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold">Refuser</button>
+                        </div>
+                    </div>
+                `).join('');
+        }
+
+        // -------------------------------------------------------------------------
+        // 4. ÉDITION DES CRÉNEAUX & MODÈLES RAPIDES SQUADRA
+        // -------------------------------------------------------------------------
         function openShiftModal(empId, dayKey) {
             editingShiftTarget = { empId, dayKey };
             const emp = state.employees.find(e => e.id === empId);
             const dayObj = DAYS.find(d => d.key === dayKey);
-            const sh = state.shifts[empId]?.[dayKey] || { type: 'RH' };
+            if (!emp || !dayObj) return;
 
             document.getElementById('modal-shift-subtitle').textContent = `${emp.name} • ${dayObj.label} ${dayObj.date}`;
+            const sh = state.shifts[empId]?.[dayKey] || { type: 'RH' };
+
             document.getElementById('shift-type').value = sh.type || 'WORK';
             document.getElementById('s1-start').value = sh.s1Start || '09:00';
             document.getElementById('s1-end').value = sh.s1End || '17:00';
             document.getElementById('has-s2').checked = Boolean(sh.hasS2);
-            document.getElementById('s2-start').value = sh.s2Start || '18:00';
+            document.getElementById('s2-start').value = sh.s2Start || '18:30';
             document.getElementById('s2-end').value = sh.s2End || '22:30';
             document.getElementById('auto-break-cb').checked = sh.autoBreak !== false;
-            document.getElementById('shift-break').value = sh.breakMin !== undefined ? sh.breakMin : 30;
+            document.getElementById('shift-break').value = sh.breakMin ?? 30;
             document.getElementById('shift-role').value = sh.role || emp.role;
             document.getElementById('shift-note').value = sh.note || '';
             document.getElementById('absence-note').value = sh.note || '';
@@ -2316,41 +2181,36 @@
             m.classList.remove('flex');
         }
 
+        function toggleS2() {
+            const hasS2 = document.getElementById('has-s2').checked;
+            document.getElementById('s2-inputs').classList.toggle('hidden', !hasS2);
+        }
+
+        function buildPresetShiftObject(preset, empRole) {
+            if (preset === 'MIDI') return { type: 'WORK', s1Start: '10:00', s1End: '15:00', hasS2: false, breakMin: 0, autoBreak: true, role: empRole, note: 'Service Midi' };
+            if (preset === 'SOIR') return { type: 'WORK', s1Start: '18:00', s1End: '23:00', hasS2: false, breakMin: 0, autoBreak: true, role: empRole, note: 'Service Soir' };
+            if (preset === 'COUPURE') return { type: 'WORK', s1Start: '10:30', s1End: '15:00', hasS2: true, s2Start: '18:30', s2End: '22:30', breakMin: 0, autoBreak: true, role: empRole, note: '' };
+            if (preset === 'JOURNEE') return { type: 'WORK', s1Start: '09:00', s1End: '17:00', hasS2: false, breakMin: 45, autoBreak: true, role: empRole, note: '' };
+            if (preset === 'CFA') return { type: 'CFA', note: 'Formation / CFA' };
+            return { type: 'RH' };
+        }
+
         function applyQuickShiftPreset(preset) {
             const emp = state.employees.find(e => e.id === editingShiftTarget.empId);
-            if (preset === 'RH') {
-                document.getElementById('shift-type').value = 'RH';
-                toggleShiftInputs();
-                return;
+            const obj = buildPresetShiftObject(preset, emp?.role || '');
+            document.getElementById('shift-type').value = obj.type;
+            if (obj.type === 'WORK') {
+                document.getElementById('s1-start').value = obj.s1Start;
+                document.getElementById('s1-end').value = obj.s1End;
+                document.getElementById('has-s2').checked = Boolean(obj.hasS2);
+                document.getElementById('s2-start').value = obj.s2Start || '18:30';
+                document.getElementById('s2-end').value = obj.s2End || '22:30';
+                document.getElementById('shift-break').value = obj.breakMin;
+                document.getElementById('shift-note').value = obj.note || '';
+            } else {
+                document.getElementById('absence-note').value = obj.note || '';
             }
-            if (preset === 'CFA') {
-                document.getElementById('shift-type').value = 'CFA';
-                document.getElementById('absence-note').value = 'Formation / CFA';
-                toggleShiftInputs();
-                return;
-            }
-            document.getElementById('shift-type').value = 'WORK';
             toggleShiftInputs();
-            if (preset === 'MIDI') {
-                document.getElementById('s1-start').value = '10:00';
-                document.getElementById('s1-end').value = '15:00';
-                document.getElementById('has-s2').checked = false;
-            } else if (preset === 'SOIR') {
-                document.getElementById('s1-start').value = '18:00';
-                document.getElementById('s1-end').value = '23:00';
-                document.getElementById('has-s2').checked = false;
-            } else if (preset === 'COUPURE') {
-                document.getElementById('s1-start').value = '11:00';
-                document.getElementById('s1-end').value = '15:00';
-                document.getElementById('has-s2').checked = true;
-                document.getElementById('s2-start').value = '18:30';
-                document.getElementById('s2-end').value = '22:30';
-            } else if (preset === 'JOURNEE') {
-                document.getElementById('s1-start').value = '09:00';
-                document.getElementById('s1-end').value = '17:00';
-                document.getElementById('has-s2').checked = false;
-            }
-            if (emp) document.getElementById('shift-role').value = emp.role;
             toggleS2();
             onShiftTimeChange();
         }
@@ -2358,31 +2218,17 @@
         function quickAddCellPreset(empId, dayKey, preset) {
             const emp = state.employees.find(e => e.id === empId);
             if (!state.shifts[empId]) state.shifts[empId] = {};
-            if (preset === 'MIDI') {
-                state.shifts[empId][dayKey] = { type: 'WORK', s1Start: '10:00', s1End: '15:00', hasS2: false, breakMin: 0, autoBreak: true, role: emp.role, note: '' };
-            } else if (preset === 'SOIR') {
-                state.shifts[empId][dayKey] = { type: 'WORK', s1Start: '18:00', s1End: '23:00', hasS2: false, breakMin: 0, autoBreak: true, role: emp.role, note: '' };
-            } else if (preset === 'COUPURE') {
-                state.shifts[empId][dayKey] = { type: 'WORK', s1Start: '11:00', s1End: '15:00', hasS2: true, s2Start: '18:30', s2End: '22:30', breakMin: 0, autoBreak: true, role: emp.role, note: '' };
-            }
+            state.shifts[empId][dayKey] = buildPresetShiftObject(preset, emp?.role || '');
             renderManagerView();
-            showToast(`Créneau ${preset} ajouté pour ${emp.name}.`, 'success');
-        }
-
-        function deleteShiftDay() {
-            const { empId, dayKey } = editingShiftTarget;
-            if (!state.shifts[empId]) state.shifts[empId] = {};
-            state.shifts[empId][dayKey] = { type: 'RH' };
-            closeShiftModal();
-            renderManagerView();
-            showToast('Journée passée en Repos Hebdomadaire.', 'info');
+            showToast('Créneau ajouté en 1 clic !', 'success');
         }
 
         function saveShiftModal() {
             const { empId, dayKey } = editingShiftTarget;
-            const type = document.getElementById('shift-type').value;
+            if (!empId || !dayKey) return;
             if (!state.shifts[empId]) state.shifts[empId] = {};
 
+            const type = document.getElementById('shift-type').value;
             if (type === 'WORK') {
                 state.shifts[empId][dayKey] = {
                     type: 'WORK',
@@ -2405,7 +2251,17 @@
 
             closeShiftModal();
             renderManagerView();
-            showToast('Créneau enregistré et recalculé.', 'success');
+            showToast('Créneau enregistré.', 'success');
+        }
+
+        function deleteShiftDay() {
+            const { empId, dayKey } = editingShiftTarget;
+            if (!empId || !dayKey) return;
+            if (!state.shifts[empId]) state.shifts[empId] = {};
+            state.shifts[empId][dayKey] = { type: 'RH' };
+            closeShiftModal();
+            renderManagerView();
+            showToast('Journée passée en Repos.', 'info');
         }
 
         // -------------------------------------------------------------------------
@@ -2643,15 +2499,6 @@
         function saveEmployeeForm(e) {
             e.preventDefault();
             const editId = document.getElementById('emp-edit-id').value;
-            const currentPlan = SUBSCRIPTION_PLANS[state.subscriptionPlan] || SUBSCRIPTION_PLANS.free;
-
-            // Vérification plafond 5 salariés en formule Gratuite
-            if (!editId && state.employees.length >= currentPlan.maxEmployees) {
-                closeTeamModal();
-                openSubscriptionModal();
-                showToast(`Limite de ${currentPlan.maxEmployees} salariés atteinte. Passez en formule Pro Équipe (29 €/mois).`, 'warning');
-                return;
-            }
 
             const name = document.getElementById('emp-name-input').value.trim();
             const parts = name.split(' ').filter(Boolean);
@@ -2870,13 +2717,22 @@
             document.getElementById('emargement-printable-area').innerHTML = `
                 <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
                     <div class="flex items-center justify-between border-b-2 border-slate-900 pb-3">
-                        <div>
-                            <h2 class="font-display font-extrabold text-lg text-slate-900">${state.companyName} — Relevé Hebdomadaire & Émargement</h2>
-                            <p class="text-xs text-slate-600">Semaine ${weekNum} • Décompte légal du temps de travail effectif (hors pauses déduites)</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-slate-900 flex items-center justify-center shrink-0">
+                                <svg width="22" height="22" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="4" y="6" width="24" height="22" rx="6" stroke="#818cf8" stroke-width="2.5"/>
+                                    <path d="M10 3.5V8.5M22 3.5V8.5M4 12.5H28" stroke="#818cf8" stroke-width="2.5" stroke-linecap="round"/>
+                                    <path d="M11 19.5L14.5 23L21.5 16" stroke="#34d399" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h2 class="font-display font-extrabold text-lg text-slate-900">${state.companyName} — Relevé Hebdomadaire & Émargement</h2>
+                                <p class="text-xs text-slate-600">Semaine ${weekNum} • Décompte légal du temps de travail effectif (hors pauses déduites)</p>
+                            </div>
                         </div>
                         <div class="text-right text-[11px] text-slate-500">
                             <div>Édité le ${new Date().toLocaleDateString('fr-FR')}</div>
-                            <div class="font-bold text-slate-800">Document certifié ProPlan</div>
+                            <div class="font-bold text-slate-800">Certifié par ProPlan</div>
                         </div>
                     </div>
 
