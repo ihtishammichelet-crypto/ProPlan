@@ -674,7 +674,7 @@
             <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
                 <div>
                     <h3 class="font-display font-bold text-base text-slate-900">Gestion des Collaborateurs & Contrats</h3>
-                    <p class="text-xs text-slate-500">Ajoutez vos salariés, définissez leurs taux chargés, codes PIN pointeuse et soldes initiaux.</p>
+                    <p class="text-xs text-slate-500">Renseignez les coordonnées (Email, Téléphone), taux chargés et codes PIN de vos salariés.</p>
                 </div>
                 <button onclick="closeTeamModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-200">✕</button>
             </div>
@@ -689,6 +689,16 @@
                     <div>
                         <label class="font-bold text-slate-700 block mb-1">Nom & Prénom *</label>
                         <input type="text" id="emp-name-input" required placeholder="Ex: Camille Moreau" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="font-bold text-slate-700 block mb-1">Email (Envoi planning)</label>
+                            <input type="email" id="emp-email-input" placeholder="camille@email.fr" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2">
+                        </div>
+                        <div>
+                            <label class="font-bold text-slate-700 block mb-1">Téléphone (WhatsApp/SMS)</label>
+                            <input type="tel" id="emp-phone-input" placeholder="06 12 34 56 78" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2">
+                        </div>
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
@@ -741,6 +751,41 @@
                     </div>
                     <div id="team-members-list" class="space-y-2"></div>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODALE : DIFFUSION & ENVOI DU PLANNING À L'ÉQUIPE (EMAIL / WHATSAPP)  -->
+    <!-- ===================================================================== -->
+    <div id="share-planning-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+                <div>
+                    <h3 class="font-display font-bold text-base text-slate-900">Diffuser le Planning à l'Équipe</h3>
+                    <p id="share-modal-subtitle" class="text-xs text-slate-500">Envoyez à chaque salarié ses horaires personnalisés par Email, WhatsApp ou SMS.</p>
+                </div>
+                <button onclick="closeSharePlanningModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-200">✕</button>
+            </div>
+            <div class="p-5 overflow-y-auto space-y-4 text-xs">
+                <!-- Actions groupées -->
+                <div class="p-4 rounded-2xl bg-indigo-50/80 border border-indigo-200 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <span class="font-display font-bold text-sm text-indigo-950 block">Envoi rapide & Lien d'accès salarié</span>
+                        <span class="text-[11px] text-indigo-700">Partagez le lien de l'application ou envoyez un mail groupé à toute l'équipe.</span>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="copyAppLinkForTeam()" class="px-3 py-2 rounded-xl bg-white hover:bg-indigo-100 border border-indigo-300 text-indigo-800 font-bold transition">
+                            🔗 Copier le lien du site
+                        </button>
+                        <button onclick="sendBulkEmailPlanning()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-sm transition">
+                            ✉️ Email groupé à tous
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Liste individuelle par collaborateur -->
+                <div id="share-employees-list" class="space-y-2.5"></div>
             </div>
         </div>
     </div>
@@ -1023,7 +1068,7 @@
                 forecasts: { lun: 1500, mar: 1500, mer: 1800, jeu: 2000, ven: 2500, sam: 2800, dim: 1200 },
                 employees: [
                     {
-                        id: 'emp1', matricule: 'EMP-001', name: managerName, initials, role: 'Manager / Responsable', pole: 'Salle',
+                        id: 'emp1', matricule: 'EMP-001', name: managerName, email: '', phone: '', initials, role: 'Manager / Responsable', pole: 'Salle',
                         contractHours: 39, loadedHourlyRate: 24.00, pin: '1111', rcrMinutes: 0, cpDays: 25,
                         signatureStatus: 'pending', signatureData: null, signedAt: null, signatureHash: null, contestReason: ''
                     }
@@ -1363,7 +1408,7 @@
             forecasts: { lun: 1450, mar: 1650, mer: 1800, jeu: 2100, ven: 2700, sam: 3100, dim: 1400 },
             employees: [
                 {
-                    id: 'emp1', matricule: 'HCR-001', name: 'Lucas Martin', initials: 'LM', role: 'Chef de Rang', pole: 'Salle', contractHours: 39, loadedHourlyRate: 21.80, pin: '1234', rcrMinutes: 390, cpDays: 18.5,
+                    id: 'emp1', matricule: 'HCR-001', name: 'Lucas Martin', email: 'lucas.martin@exemple.fr', phone: '06 11 22 33 44', initials: 'LM', role: 'Chef de Rang', pole: 'Salle', contractHours: 39, loadedHourlyRate: 21.80, pin: '1234', rcrMinutes: 390, cpDays: 18.5,
                     signatureStatus: 'signed',
                     signatureData: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="220" height="70" viewBox="0 0 220 70"><path d="M22,52 C35,15 48,15 45,50 C43,60 65,35 78,42 C90,48 105,22 125,38 C140,50 165,30 198,36" fill="none" stroke="%230f172a" stroke-width="2.6" stroke-linecap="round"/></svg>',
                     signedAt: '14/12/2026 à 21:42:18 UTC',
@@ -1371,16 +1416,16 @@
                     contestReason: ''
                 },
                 {
-                    id: 'emp2', matricule: 'HCR-002', name: 'Thomas Bernard', initials: 'TB', role: 'Barman', pole: 'Bar/Plonge', contractHours: 35, loadedHourlyRate: 20.50, pin: '5678', rcrMinutes: 210, cpDays: 14.0,
+                    id: 'emp2', matricule: 'HCR-002', name: 'Thomas Bernard', email: 'thomas.bernard@exemple.fr', phone: '06 22 33 44 55', initials: 'TB', role: 'Barman', pole: 'Bar/Plonge', contractHours: 35, loadedHourlyRate: 20.50, pin: '5678', rcrMinutes: 210, cpDays: 14.0,
                     signatureStatus: 'pending', signatureData: null, signedAt: null, signatureHash: null, contestReason: ''
                 },
                 {
-                    id: 'emp3', matricule: 'HCR-003', name: 'Sarah Lemoine', initials: 'SL', role: 'Serveuse', pole: 'Salle', contractHours: 35, loadedHourlyRate: 18.90, pin: '0000', rcrMinutes: 120, cpDays: 12.0,
+                    id: 'emp3', matricule: 'HCR-003', name: 'Sarah Lemoine', email: 'sarah.lemoine@exemple.fr', phone: '06 33 44 55 66', initials: 'SL', role: 'Serveuse', pole: 'Salle', contractHours: 35, loadedHourlyRate: 18.90, pin: '0000', rcrMinutes: 120, cpDays: 12.0,
                     signatureStatus: 'contested', signatureData: null, signedAt: '15/12/2026 à 08:15:04 UTC', signatureHash: null,
                     contestReason: 'Oubli de dépointer dimanche à 16h30 (j\'ai fini à 17h00 après rangement terrasse).'
                 },
                 {
-                    id: 'emp4', matricule: 'HCR-004', name: 'Inès Khelifi', initials: 'IK', role: 'Commis Cuisine', pole: 'Cuisine', contractHours: 39, loadedHourlyRate: 22.40, pin: '4321', rcrMinutes: 240, cpDays: 15.5,
+                    id: 'emp4', matricule: 'HCR-004', name: 'Inès Khelifi', email: 'ines.khelifi@exemple.fr', phone: '06 44 55 66 77', initials: 'IK', role: 'Commis Cuisine', pole: 'Cuisine', contractHours: 39, loadedHourlyRate: 22.40, pin: '4321', rcrMinutes: 240, cpDays: 15.5,
                     signatureStatus: 'pending', signatureData: null, signedAt: null, signatureHash: null, contestReason: ''
                 }
             ],
@@ -1826,7 +1871,10 @@
                         <div class="w-9 h-9 rounded-xl bg-slate-900 text-white font-bold text-xs flex items-center justify-center shrink-0">${emp.initials}</div>
                         <div class="min-w-0">
                             <div class="font-bold text-slate-900 truncate">${emp.name} <span class="text-[10px] font-mono text-slate-400">(${emp.matricule})</span></div>
-                            <div class="text-[11px] text-slate-600">${emp.role} • ${emp.pole} • <b>${emp.contractHours}h</b> • ${emp.loadedHourlyRate.toFixed(2)}€/h • PIN <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200 font-bold text-indigo-600">${emp.pin}</code></div>
+                            <div class="text-[11px] text-slate-600">${emp.role} • ${emp.pole} • <b>${emp.contractHours}h</b> • PIN <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200 font-bold text-indigo-600">${emp.pin}</code></div>
+                            <div class="text-[10px] text-slate-500 mt-0.5 truncate">
+                                ${emp.email ? `✉️ ${emp.email}` : '<span class="text-amber-600">Pas d\'email</span>'} • ${emp.phone ? `📱 ${emp.phone}` : '<span class="text-amber-600">Pas de tél.</span>'}
+                            </div>
                         </div>
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
@@ -1842,6 +1890,8 @@
             document.getElementById('emp-form-title').textContent = '+ Ajouter un salarié';
             document.getElementById('emp-form-reset-btn').classList.add('hidden');
             document.getElementById('emp-name-input').value = '';
+            document.getElementById('emp-email-input').value = '';
+            document.getElementById('emp-phone-input').value = '';
             document.getElementById('emp-role-input').value = '';
             document.getElementById('emp-pole-input').value = 'Salle';
             document.getElementById('emp-contract-input').value = '35';
@@ -1858,6 +1908,8 @@
             document.getElementById('emp-form-title').textContent = `Modifier ${emp.name}`;
             document.getElementById('emp-form-reset-btn').classList.remove('hidden');
             document.getElementById('emp-name-input').value = emp.name;
+            document.getElementById('emp-email-input').value = emp.email || '';
+            document.getElementById('emp-phone-input').value = emp.phone || '';
             document.getElementById('emp-role-input').value = emp.role;
             document.getElementById('emp-pole-input').value = emp.pole;
             document.getElementById('emp-contract-input').value = emp.contractHours;
@@ -1871,6 +1923,8 @@
             e.preventDefault();
             const editId = document.getElementById('emp-edit-id').value;
             const name = document.getElementById('emp-name-input').value.trim();
+            const email = document.getElementById('emp-email-input').value.trim();
+            const phone = document.getElementById('emp-phone-input').value.trim();
             const role = document.getElementById('emp-role-input').value.trim();
             const pole = document.getElementById('emp-pole-input').value;
             const contractHours = Number(document.getElementById('emp-contract-input').value) || 35;
@@ -1883,14 +1937,14 @@
             if (editId) {
                 const emp = state.employees.find(item => item.id === editId);
                 if (emp) {
-                    Object.assign(emp, { name, initials, role, pole, contractHours, loadedHourlyRate, pin, rcrMinutes, cpDays });
+                    Object.assign(emp, { name, email, phone, initials, role, pole, contractHours, loadedHourlyRate, pin, rcrMinutes, cpDays });
                 }
                 showToast(`Profil de ${name} mis à jour !`, 'success');
             } else {
                 const newId = 'emp_' + Date.now();
                 const matricule = 'EMP-' + String(state.employees.length + 1).padStart(3, '0');
                 state.employees.push({
-                    id: newId, matricule, name, initials, role, pole, contractHours, loadedHourlyRate, pin, rcrMinutes, cpDays,
+                    id: newId, matricule, name, email, phone, initials, role, pole, contractHours, loadedHourlyRate, pin, rcrMinutes, cpDays,
                     signatureStatus: 'pending', signatureData: null, signedAt: null, signatureHash: null, contestReason: ''
                 });
                 state.shifts[newId] = {
@@ -1938,8 +1992,156 @@
             state.isPublished = true;
             const badge = document.getElementById('planning-status-badge');
             badge.className = 'inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full mt-0.5';
-            badge.textContent = '✓ Publié & notifié aux salariés';
-            showToast('Planning ProPlan publié ! Les salariés ont reçu leurs créneaux.', 'success');
+            badge.textContent = '✓ Publié & prêt à diffuser';
+            saveCurrentTenantState();
+            openSharePlanningModal();
+        }
+
+        // -------------------------------------------------------------------------
+        // 5C. DIFFUSION DU PLANNING (EMAIL, WHATSAPP, SMS, COPIE)
+        // -------------------------------------------------------------------------
+        function buildEmployeeScheduleMessage(emp) {
+            const weekNum = 51 + state.weekOffset;
+            const company = currentSession?.companyName || state.companyName || 'Notre Établissement';
+            let totalMins = 0;
+            const lines = DAYS.map(d => {
+                const sh = state.shifts[emp.id]?.[d.key] || { type: 'RH' };
+                if (sh.type === 'WORK') {
+                    totalMins += calcDayWorkedMinutes(sh);
+                    return `• ${d.label} ${d.date} : ${sh.s1Start}-${sh.s1End}${sh.hasS2 ? ' / ' + sh.s2Start + '-' + sh.s2End : ''}${sh.note ? ' (' + sh.note + ')' : ''}`;
+                }
+                const label = sh.type === 'CFA' ? `CFA / École${sh.note ? ' (' + sh.note + ')' : ''}` : (sh.type === 'RH' ? 'Repos' : sh.type);
+                return `• ${d.label} ${d.date} : ${label}`;
+            });
+
+            return `Bonjour ${emp.name},\n\nVoici ton planning ${company} pour la Semaine ${weekNum} (Total : ${formatMinutes(totalMins)}) :\n\n${lines.join('\n')}\n\nTon code PIN borne pointeuse : ${emp.pin}\nAccès ProPlan : ${window.location.href}`;
+        }
+
+        function formatPhoneForWhatsApp(phone) {
+            if (!phone) return '';
+            let digits = phone.replace(/\D/g, '');
+            if (digits.startsWith('0') && digits.length === 10) {
+                digits = '33' + digits.slice(1);
+            }
+            return digits;
+        }
+
+        function openSharePlanningModal() {
+            const weekNum = 51 + state.weekOffset;
+            document.getElementById('share-modal-subtitle').textContent = `Semaine ${weekNum} • Cliquez sur Email, WhatsApp ou SMS pour envoyer ses horaires à chaque salarié.`;
+            const listEl = document.getElementById('share-employees-list');
+
+            listEl.innerHTML = state.employees.map(emp => {
+                const hasEmail = emp.email && emp.email.includes('@');
+                const waPhone = formatPhoneForWhatsApp(emp.phone);
+                return `
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-9 h-9 rounded-xl bg-slate-900 text-white font-bold text-xs flex items-center justify-center shrink-0">${emp.initials}</div>
+                            <div>
+                                <div class="font-bold text-slate-900">${emp.name} <span class="text-[11px] font-normal text-slate-500">(${emp.role})</span></div>
+                                <div class="text-[11px] text-slate-500">
+                                    ${hasEmail ? `✉️ ${emp.email}` : '<span class="text-rose-500">Aucun email</span>'} •
+                                    ${emp.phone ? `📱 ${emp.phone}` : '<span class="text-rose-500">Aucun téléphone</span>'}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button onclick="sendEmployeeEmail('${emp.id}')" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition">
+                                ✉️ Email
+                            </button>
+                            <button onclick="sendEmployeeWhatsApp('${emp.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition">
+                                💬 WhatsApp
+                            </button>
+                            <button onclick="sendEmployeeSMS('${emp.id}')" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold transition">
+                                📱 SMS
+                            </button>
+                            <button onclick="copyEmployeeMessage('${emp.id}')" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold transition" title="Copier le texte du planning">
+                                📋
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const m = document.getElementById('share-planning-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeSharePlanningModal() {
+            const m = document.getElementById('share-planning-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function sendEmployeeEmail(empId) {
+            const emp = state.employees.find(e => e.id === empId);
+            if (!emp) return;
+            if (!emp.email) {
+                showToast(`Ajoutez d'abord l'email de ${emp.name} dans "Gérer l'Équipe".`, 'warning');
+                return;
+            }
+            const weekNum = 51 + state.weekOffset;
+            const subject = encodeURIComponent(`Votre planning ProPlan - Semaine ${weekNum}`);
+            const body = encodeURIComponent(buildEmployeeScheduleMessage(emp));
+            window.open(`mailto:${emp.email}?subject=${subject}&body=${body}`, '_blank');
+        }
+
+        function sendEmployeeWhatsApp(empId) {
+            const emp = state.employees.find(e => e.id === empId);
+            if (!emp) return;
+            const waPhone = formatPhoneForWhatsApp(emp.phone);
+            const text = encodeURIComponent(buildEmployeeScheduleMessage(emp));
+            const url = waPhone ? `https://wa.me/${waPhone}?text=${text}` : `https://wa.me/?text=${text}`;
+            window.open(url, '_blank');
+        }
+
+        function sendEmployeeSMS(empId) {
+            const emp = state.employees.find(e => e.id === empId);
+            if (!emp) return;
+            if (!emp.phone) {
+                showToast(`Ajoutez d'abord le téléphone de ${emp.name} dans "Gérer l'Équipe".`, 'warning');
+                return;
+            }
+            const cleanPhone = emp.phone.replace(/\s+/g, '');
+            const body = encodeURIComponent(buildEmployeeScheduleMessage(emp));
+            window.location.href = `sms:${cleanPhone}?body=${body}`;
+        }
+
+        function copyEmployeeMessage(empId) {
+            const emp = state.employees.find(e => e.id === empId);
+            if (!emp) return;
+            copyTextFallback(buildEmployeeScheduleMessage(emp));
+            showToast(`Planning de ${emp.name} copié ! Collez-le où vous voulez.`, 'success');
+        }
+
+        function copyAppLinkForTeam() {
+            copyTextFallback(window.location.href);
+            showToast('Lien ProPlan copié ! Envoyez-le à votre équipe.', 'success');
+        }
+
+        function sendBulkEmailPlanning() {
+            const emails = state.employees.map(e => e.email).filter(e => e && e.includes('@'));
+            if (emails.length === 0) {
+                showToast('Aucun email renseigné dans "Gérer l\'Équipe".', 'warning');
+                return;
+            }
+            const weekNum = 51 + state.weekOffset;
+            const subject = encodeURIComponent(`Planning Équipe ProPlan - Semaine ${weekNum}`);
+            const body = encodeURIComponent(`Bonjour à tous,\n\nLe planning de la Semaine ${weekNum} est disponible sur ProPlan :\n${window.location.href}\n\nBonne semaine !`);
+            window.open(`mailto:?bcc=${emails.join(',')}&subject=${subject}&body=${body}`, '_blank');
+        }
+
+        function copyTextFallback(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
         }
 
         function approveRequest(reqId) {
