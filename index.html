@@ -2415,26 +2415,32 @@
         }
 
         async function syncTenantToCloud(tenantId, companyName, ownerEmail, tenantState) {
-            if (!supabaseClient || !tenantId || tenantId === 'demo_central') return;
+            if (!supabaseClient || !tenantId || tenantId === 'demo_central') return false;
             const headerSyncText = document.getElementById('header-sync-text');
             const headerSyncDot = document.getElementById('header-sync-dot');
             try {
-                const { error } = await supabaseClient
+                const payload = {
+                    tenant_id: tenantId,
+                    company_name: companyName || tenantState?.companyName || 'ProPlan',
+                    owner_email: ownerEmail || '',
+                    app_state: tenantState,
+                    updated_at: new Date().toISOString()
+                };
+                const { data, error } = await supabaseClient
                     .from('proplan_tenants')
-                    .upsert({
-                        tenant_id: tenantId,
-                        company_name: companyName || tenantState?.companyName || 'ProPlan',
-                        owner_email: ownerEmail || '',
-                        app_state: tenantState,
-                        updated_at: new Date().toISOString()
-                    }, { onConflict: 'tenant_id' });
+                    .upsert(payload, { onConflict: 'tenant_id' })
+                    .select('tenant_id');
                 if (error) throw error;
                 if (headerSyncText) headerSyncText.textContent = 'Cloud Actif';
                 if (headerSyncDot) headerSyncDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+                console.log('✅ Synchronisé dans Supabase proplan_tenants :', data);
+                return true;
             } catch (err) {
-                console.warn('Synchronisation Cloud différée:', err);
+                console.error('❌ Erreur Supabase syncTenantToCloud :', err);
                 if (headerSyncText) headerSyncText.textContent = 'Hors-ligne (Local)';
                 if (headerSyncDot) headerSyncDot.className = 'w-2 h-2 rounded-full bg-amber-400';
+                showToast('Erreur Cloud : ' + (err?.message || err?.details || 'vérifiez la table proplan_tenants et les règles RLS'), 'warning');
+                return false;
             }
         }
 
@@ -2598,16 +2604,16 @@
 
             if (supabaseClient) {
                 try {
-                    const { data, error } = await supabaseClient.auth.signUp({
+                    const { error } = await supabaseClient.auth.signUp({
                         email,
                         password,
                         options: { data: { company_name: companyName, manager_name: managerName, sector, role: 'gerant' } }
                     });
-                    if (error) throw error;
+                    if (error && !String(error.message || '').toLowerCase().includes('already registered')) {
+                        throw error;
+                    }
                 } catch (err) {
-                    errEl.textContent = err.message || 'Erreur lors de la création du compte Cloud.';
-                    errEl.classList.remove('hidden');
-                    return;
+                    console.warn('Inscription Supabase Auth:', err);
                 }
             }
 
@@ -2629,9 +2635,8 @@
                 state: freshState
             };
             saveTenantsRegistry(reg);
-            // Enregistrer immédiatement la nouvelle entreprise dans le Cloud Supabase
-            await syncTenantToCloud(tenantId, companyName, email, freshState);
 
+            // Afficher d'abord l'application puis synchroniser avec le Cloud Supabase
             applyAuthenticatedSession({
                 tenantId,
                 companyName,
@@ -2639,7 +2644,8 @@
                 role: 'gerant',
                 employeId: null
             });
-            showToast(`Bienvenue ${managerName} ! Espace "${companyName}" créé dans le Cloud.`, 'success');
+            await syncTenantToCloud(tenantId, companyName, email, freshState);
+            showToast(`Bienvenue ${managerName} ! Espace "${companyName}" créé.`, 'success');
         }
 
         async function handleLogin(e) {
