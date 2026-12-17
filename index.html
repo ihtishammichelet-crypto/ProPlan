@@ -136,34 +136,51 @@
             </div>
 
             <!-- Sélecteur Connexion vs Inscription Nouvelle Entreprise -->
-            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-slate-950/90 border border-white/10 text-xs font-bold">
-                <button type="button" id="auth-tab-login" onclick="switchAuthTab('login')" class="py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm transition">
-                    Se connecter
+            <div id="auth-home-actions" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <button type="button" onclick="openRoleSelectorModal()" class="py-4 px-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold text-sm shadow-lg shadow-indigo-600/30 flex flex-col items-center justify-center gap-1.5 transition active:scale-[0.98]">
+                    <i data-lucide="log-in" class="w-5 h-5"></i>
+                    <span>Je me connecte</span>
+                    <span class="text-[10px] font-medium text-indigo-100">Gérant, Manager ou Salarié</span>
                 </button>
-                <button type="button" id="auth-tab-register" onclick="switchAuthTab('register')" class="py-2 rounded-xl text-slate-400 hover:text-white transition">
-                    + Créer mon entreprise
+                <button type="button" onclick="switchAuthTab('register')" class="py-4 px-4 rounded-2xl bg-white/[0.06] hover:bg-emerald-500/20 border border-white/15 hover:border-emerald-400/40 text-white font-bold text-sm flex flex-col items-center justify-center gap-1.5 transition active:scale-[0.98]">
+                    <i data-lucide="building-2" class="w-5 h-5 text-emerald-400"></i>
+                    <span>+ Créer mon entreprise</span>
+                    <span class="text-[10px] font-medium text-slate-300">Nouvel espace Cloud gratuit</span>
                 </button>
             </div>
 
-            <!-- Formulaire Connexion Email / Mot de passe -->
-            <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+            <!-- Formulaire Connexion Email / Code d'accès (affiché après choix du rôle) -->
+            <form id="login-form" onsubmit="handleLogin(event)" class="hidden space-y-4">
+                <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-white/[0.05] border border-white/10">
+                    <div class="flex items-center gap-2">
+                        <span id="login-selected-role-badge" class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-500/25 text-indigo-200 border border-indigo-400/30">SALARIÉ</span>
+                        <span class="text-xs text-slate-300 font-medium">Connexion à votre espace</span>
+                    </div>
+                    <button type="button" onclick="openRoleSelectorModal()" class="text-[11px] font-semibold text-indigo-300 hover:text-white underline">Changer</button>
+                </div>
+                <input type="hidden" id="login-role-type" value="employe">
                 <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Adresse Email Professionnelle</label>
-                    <input type="email" id="login-email" required placeholder="manager@proplan.fr" class="w-full rounded-xl bg-slate-950/80 border border-white/10 text-white placeholder-slate-500 px-4 py-3 text-sm focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition">
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Adresse Email</label>
+                    <input type="email" id="login-email" required placeholder="votre.email@entreprise.fr" class="w-full rounded-xl bg-slate-950/80 border border-white/10 text-white placeholder-slate-500 px-4 py-3 text-sm focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition">
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Mot de passe</label>
-                    <input type="password" id="login-password" required placeholder="••••••••" class="w-full rounded-xl bg-slate-950/80 border border-white/10 text-white placeholder-slate-500 px-4 py-3 text-sm focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition">
+                    <label id="login-password-label" class="block text-xs font-semibold text-slate-300 mb-1.5">Code d'accès (PIN 4 chiffres)</label>
+                    <input type="password" id="login-password" required placeholder="••••" class="w-full rounded-xl bg-slate-950/80 border border-white/10 text-white placeholder-slate-500 px-4 py-3 text-sm focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition">
                 </div>
                 <p id="login-error" class="text-xs text-rose-400 font-medium hidden"></p>
                 <button type="submit" id="login-submit-btn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold text-sm transition-all shadow-lg shadow-indigo-600/30 hover:shadow-indigo-500/45 flex items-center justify-center gap-2 active:scale-[0.99]">
                     <i data-lucide="lock" class="w-4 h-4"></i>
                     <span>Accéder à mon espace</span>
                 </button>
+                <button type="button" onclick="backToAuthHome()" class="w-full text-center text-xs font-medium text-slate-400 hover:text-white transition">← Retour à l'accueil</button>
             </form>
 
             <!-- Formulaire Inscription Nouvelle Entreprise (SaaS Self-Service) -->
             <form id="register-form" onsubmit="handleRegisterCompany(event)" class="hidden space-y-3.5">
+                <div class="flex items-center justify-between mb-1">
+                    <span class="text-xs font-bold text-emerald-300 uppercase tracking-wider">Créer mon entreprise</span>
+                    <button type="button" onclick="backToAuthHome()" class="text-[11px] font-semibold text-slate-400 hover:text-white underline">← Retour</button>
+                </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-300 mb-1">Nom de l'établissement / Entreprise</label>
                     <input type="text" id="reg-company-name" required placeholder="Ex: Bistro du Port, Salon Élégance..." class="w-full rounded-xl bg-slate-950/80 border border-white/10 text-white placeholder-slate-500 px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-500 transition">
@@ -241,6 +258,53 @@
                         </div>
                     <button onclick="closeEmargementModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-200 text-lg leading-none">×</button>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODALE : CHOIX DU PROFIL DE CONNEXION (GÉRANT / MANAGER / SALARIÉ)    -->
+    <!-- ===================================================================== -->
+    <div id="role-selector-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+        <div class="bg-slate-900 border border-white/15 rounded-[28px] max-w-md w-full p-6 sm:p-7 shadow-2xl space-y-5 text-white">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div>
+                    <h3 class="font-display font-bold text-lg text-white">Je me connecte en tant que…</h3>
+                    <p class="text-xs text-slate-400 mt-0.5">Choisissez votre rôle pour accéder à votre espace Cloud.</p>
+                </div>
+                <button type="button" onclick="closeRoleSelectorModal()" class="p-2 rounded-xl text-slate-400 hover:bg-white/10 text-xl leading-none">×</button>
+            </div>
+            <div class="space-y-3">
+                <button type="button" onclick="selectLoginRole('gerant')" class="w-full p-4 rounded-2xl bg-white/[0.04] hover:bg-indigo-500/20 border border-white/10 hover:border-indigo-400/50 text-left flex items-center gap-3.5 transition group">
+                    <div class="w-11 h-11 rounded-2xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+                        <i data-lucide="crown" class="w-5 h-5"></i>
+                    </div>
+                    <div class="flex-1">
+                        <span class="font-display font-bold text-sm text-white block">Gérant</span>
+                        <span class="text-[11px] text-slate-400">Accès complet : planning, équipe, finances et réglages</span>
+                    </div>
+                    <span class="text-slate-500 group-hover:text-indigo-300 font-bold">→</span>
+                </button>
+                <button type="button" onclick="selectLoginRole('manager')" class="w-full p-4 rounded-2xl bg-white/[0.04] hover:bg-violet-500/20 border border-white/10 hover:border-violet-400/50 text-left flex items-center gap-3.5 transition group">
+                    <div class="w-11 h-11 rounded-2xl bg-violet-500/20 text-violet-300 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+                        <i data-lucide="calendar-range" class="w-5 h-5"></i>
+                    </div>
+                    <div class="flex-1">
+                        <span class="font-display font-bold text-sm text-white block">Manager</span>
+                        <span class="text-[11px] text-slate-400">Gestion du planning, validation des écarts et demandes</span>
+                    </div>
+                    <span class="text-slate-500 group-hover:text-violet-300 font-bold">→</span>
+                </button>
+                <button type="button" onclick="selectLoginRole('employe')" class="w-full p-4 rounded-2xl bg-white/[0.04] hover:bg-emerald-500/20 border border-white/10 hover:border-emerald-400/50 text-left flex items-center gap-3.5 transition group">
+                    <div class="w-11 h-11 rounded-2xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+                        <i data-lucide="user" class="w-5 h-5"></i>
+                    </div>
+                    <div class="flex-1">
+                        <span class="font-display font-bold text-sm text-white block">Salarié</span>
+                        <span class="text-[11px] text-slate-400">Consulter mon planning, signer mes heures, poser congé</span>
+                    </div>
+                    <span class="text-slate-500 group-hover:text-emerald-300 font-bold">→</span>
+                </button>
             </div>
         </div>
     </div>
@@ -2299,6 +2363,25 @@
                 reg[currentSession.tenantId].state = state;
                 saveTenantsRegistry(reg);
             }
+            // Synchronisation automatique vers le Cloud Supabase (multi-appareils)
+            syncTenantToCloud(currentSession.tenantId, currentSession.companyName || state.companyName, currentSession.email || '', state);
+        }
+
+        async function syncTenantToCloud(tenantId, companyName, ownerEmail, tenantState) {
+            if (!supabaseClient || !tenantId || tenantId === 'demo_central') return;
+            try {
+                await supabaseClient
+                    .from('proplan_tenants')
+                    .upsert({
+                        tenant_id: tenantId,
+                        company_name: companyName || tenantState?.companyName || 'ProPlan',
+                        owner_email: ownerEmail || '',
+                        app_state: tenantState,
+                        updated_at: new Date().toISOString()
+                    }, { onConflict: 'tenant_id' });
+            } catch (err) {
+                console.warn('Synchronisation Cloud différée:', err);
+            }
         }
 
         // -------------------------------------------------------------------------
@@ -2368,22 +2451,69 @@
         }
 
         function switchAuthTab(tab) {
+            const homeActions = document.getElementById('auth-home-actions');
             const loginForm = document.getElementById('login-form');
             const regForm = document.getElementById('register-form');
-            const tabLogin = document.getElementById('auth-tab-login');
-            const tabReg = document.getElementById('auth-tab-register');
 
+            if (homeActions) homeActions.classList.add('hidden');
             if (tab === 'login') {
                 loginForm.classList.remove('hidden');
                 regForm.classList.add('hidden');
-                tabLogin.className = 'py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm transition';
-                tabReg.className = 'py-2 rounded-xl text-slate-400 hover:text-white transition';
             } else {
                 loginForm.classList.add('hidden');
                 regForm.classList.remove('hidden');
-                tabReg.className = 'py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-sm transition';
-                tabLogin.className = 'py-2 rounded-xl text-slate-400 hover:text-white transition';
             }
+        }
+
+        function backToAuthHome() {
+            const homeActions = document.getElementById('auth-home-actions');
+            const loginForm = document.getElementById('login-form');
+            const regForm = document.getElementById('register-form');
+            if (homeActions) homeActions.classList.remove('hidden');
+            if (loginForm) loginForm.classList.add('hidden');
+            if (regForm) regForm.classList.add('hidden');
+        }
+
+        function openRoleSelectorModal() {
+            const m = document.getElementById('role-selector-modal');
+            if (!m) return;
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeRoleSelectorModal() {
+            const m = document.getElementById('role-selector-modal');
+            if (!m) return;
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function selectLoginRole(role) {
+            closeRoleSelectorModal();
+            const roleInput = document.getElementById('login-role-type');
+            const badge = document.getElementById('login-selected-role-badge');
+            const passLabel = document.getElementById('login-password-label');
+            const passInput = document.getElementById('login-password');
+            const errEl = document.getElementById('login-error');
+            if (errEl) errEl.classList.add('hidden');
+            if (roleInput) roleInput.value = role;
+
+            if (role === 'gerant') {
+                if (badge) { badge.textContent = 'GÉRANT'; badge.className = 'text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-500/25 text-indigo-200 border border-indigo-400/30'; }
+                if (passLabel) passLabel.textContent = 'Mot de passe Gérant';
+                if (passInput) passInput.placeholder = '••••••••';
+            } else if (role === 'manager') {
+                if (badge) { badge.textContent = 'MANAGER'; badge.className = 'text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-violet-500/25 text-violet-200 border border-violet-400/30'; }
+                if (passLabel) passLabel.textContent = 'Code d\'accès (PIN 4 chiffres)';
+                if (passInput) passInput.placeholder = '••••';
+            } else {
+                if (badge) { badge.textContent = 'SALARIÉ'; badge.className = 'text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/25 text-emerald-200 border border-emerald-400/30'; }
+                if (passLabel) passLabel.textContent = 'Code d\'accès (PIN 4 chiffres)';
+                if (passInput) passInput.placeholder = '••••';
+            }
+
+            switchAuthTab('login');
         }
 
         function isGerantRole() {
@@ -2445,6 +2575,8 @@
                 state: freshState
             };
             saveTenantsRegistry(reg);
+            // Enregistrer immédiatement la nouvelle entreprise dans le Cloud Supabase
+            await syncTenantToCloud(tenantId, companyName, email, freshState);
 
             applyAuthenticatedSession({
                 tenantId,
@@ -2453,20 +2585,65 @@
                 role: 'gerant',
                 employeId: null
             });
-            showToast(`Bienvenue ${managerName} ! Espace "${companyName}" créé.`, 'success');
+            showToast(`Bienvenue ${managerName} ! Espace "${companyName}" créé dans le Cloud.`, 'success');
         }
 
         async function handleLogin(e) {
             e.preventDefault();
             const email = document.getElementById('login-email').value.trim().toLowerCase();
-            const password = document.getElementById('login-password').value;
+            const password = document.getElementById('login-password').value.trim();
+            const selectedRole = document.getElementById('login-role-type')?.value || 'employe';
             const errEl = document.getElementById('login-error');
             errEl.classList.add('hidden');
 
-            // 0. Connexion directe Salarié par Email + Code PIN (fonctionne même avec Supabase actif)
+            // 1. Recherche prioritaire dans le Cloud Supabase (proplan_tenants) pour Salarié / Manager / Gérant
+            if (supabaseClient) {
+                try {
+                    const { data: tenants, error: fetchErr } = await supabaseClient
+                        .from('proplan_tenants')
+                        .select('tenant_id, company_name, owner_email, app_state');
+
+                    if (!fetchErr && Array.isArray(tenants)) {
+                        for (const row of tenants) {
+                            const appState = row.app_state || {};
+                            const emps = appState.employees || [];
+                            const foundEmp = emps.find(emp =>
+                                (emp.email || '').trim().toLowerCase() === email &&
+                                String(emp.pin || '').trim() === password
+                            );
+                            if (foundEmp) {
+                                // Charger les données exactes du Cloud dans le registre local
+                                const reg = getTenantsRegistry();
+                                reg[row.tenant_id] = {
+                                    companyName: row.company_name || appState.companyName || 'ProPlan',
+                                    email: row.owner_email || '',
+                                    state: appState
+                                };
+                                saveTenantsRegistry(reg);
+
+                                const resolvedRole = (selectedRole === 'manager' || foundEmp.accessRole === 'manager')
+                                    ? 'manager'
+                                    : 'employe';
+                                applyAuthenticatedSession({
+                                    tenantId: row.tenant_id,
+                                    companyName: row.company_name || appState.companyName || 'ProPlan',
+                                    email,
+                                    role: resolvedRole,
+                                    employeId: foundEmp.id
+                                });
+                                return;
+                            }
+                        }
+                    }
+                } catch (cloudErr) {
+                    console.warn('Recherche Cloud non aboutie:', cloudErr);
+                }
+            }
+
+            // 2. Fallback local : Salarié / Manager par Email + Code PIN
             const regForPin = getTenantsRegistry();
             for (const [tenantId, tenant] of Object.entries(regForPin)) {
-                const foundEmp = (tenant.state?.employees || []).find(emp => (emp.email || '').toLowerCase() === email && emp.pin === password);
+                const foundEmp = (tenant.state?.employees || []).find(emp => (emp.email || '').trim().toLowerCase() === email && String(emp.pin || '').trim() === password);
                 if (foundEmp) {
                     applyAuthenticatedSession({
                         tenantId,
@@ -2479,7 +2656,7 @@
                 }
             }
             const demoSaved = JSON.parse(localStorage.getItem('proplan_demo_state_v1') || 'null') || createDefaultDemoState();
-            const foundDemoEmp = (demoSaved.employees || []).find(emp => (emp.email || '').toLowerCase() === email && emp.pin === password);
+            const foundDemoEmp = (demoSaved.employees || []).find(emp => (emp.email || '').trim().toLowerCase() === email && String(emp.pin || '').trim() === password);
             if (foundDemoEmp) {
                 applyAuthenticatedSession({
                     tenantId: 'demo_central',
@@ -2491,22 +2668,37 @@
                 return;
             }
 
-            // 1. Authentification Supabase si connectée
-            if (supabaseClient) {
+            // 3. Authentification Supabase Auth (Gérant) si connectée
+            if (supabaseClient && selectedRole === 'gerant') {
                 try {
                     const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
                     if (error) throw error;
                     const meta = data.user?.user_metadata || {};
+                    const sbTenantId = 'tenant_' + email.replace(/[^a-z0-9]/g, '_');
+                    // Tenter de récupérer les données de l'entreprise dans le Cloud
+                    const { data: row } = await supabaseClient
+                        .from('proplan_tenants')
+                        .select('tenant_id, company_name, owner_email, app_state')
+                        .eq('owner_email', email)
+                        .maybeSingle();
+
+                    const finalTenantId = row?.tenant_id || sbTenantId;
+                    const finalCompany = row?.company_name || meta.company_name || 'Mon Établissement';
+                    if (row?.app_state) {
+                        const reg = getTenantsRegistry();
+                        reg[finalTenantId] = { companyName: finalCompany, email, state: row.app_state };
+                        saveTenantsRegistry(reg);
+                    }
                     applyAuthenticatedSession({
-                        tenantId: 'sb_' + data.user.id,
-                        companyName: meta.company_name || 'Mon Établissement',
+                        tenantId: finalTenantId,
+                        companyName: finalCompany,
                         email: data.user.email,
                         role: meta.role || 'gerant',
                         employeId: meta.employe_id || null
                     });
                     return;
                 } catch (err) {
-                    errEl.textContent = 'Identifiants Supabase invalides : ' + (err.message || 'vérifiez email et mot de passe.');
+                    errEl.textContent = 'Identifiants Gérant invalides : ' + (err.message || 'vérifiez email et mot de passe.');
                     errEl.classList.remove('hidden');
                     return;
                 }
