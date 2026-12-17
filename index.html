@@ -1783,6 +1783,59 @@
                 showToast('L\'adresse email est obligatoire pour permettre la connexion du salarié / manager.', 'warning');
                 return;
             }
+
+            if (editId) {
+                const idx = state.employees.findIndex(emp => emp.id === editId);
+                if (idx !== -1) {
+                    state.employees[idx] = { ...state.employees[idx], ...empData };
+                    showToast(`Collaborateur "${name}" mis à jour !`, 'success');
+                }
+            } else {
+                const newEmp = {
+                    id: 'emp_' + Date.now(),
+                    matricule: 'EMP-' + String(state.employees.length + 1).padStart(3, '0'),
+                    ...empData,
+                    signatureStatus: 'pending',
+                    signatureData: null,
+                    signedAt: null,
+                    signatureHash: null
+                };
+                state.employees.push(newEmp);
+                state.shifts[newEmp.id] = {};
+                DAYS.forEach(d => { state.shifts[newEmp.id][d.key] = { type: 'RH' }; });
+                showToast(`Collaborateur "${name}" ajouté !`, 'success');
+            }
+
+            saveCurrentTenantState();
+            initMobileSelector();
+            resetEmployeeForm();
+            renderTeamMembersList();
+            renderAllManager();
+        }
+
+        function deleteEmployee(empId) {
+            const emp = state.employees.find(e => e.id === empId);
+            if (!emp) return;
+            state.employees = state.employees.filter(e => e.id !== empId);
+            delete state.shifts[empId];
+            saveCurrentTenantState();
+            initMobileSelector();
+            renderTeamMembersList();
+            renderAllManager();
+            showToast(`Collaborateur "${emp.name}" supprimé.`, 'info');
+        }
+
+        function renderTeamMembersList() {
+            const list = document.getElementById('team-members-list');
+            const countLabel = document.getElementById('team-count-label');
+            if (!list) return;
+            if (countLabel) countLabel.textContent = String(state.employees.length);
+
+            if (state.employees.length === 0) {
+                list.innerHTML = `<div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center text-slate-500">Aucun salarié enregistré pour le moment. Utilisez le formulaire à gauche pour ajouter votre équipe.</div>`;
+                return;
+            }
+
             list.innerHTML = state.employees.map(emp => `
                 <div class="p-3 rounded-2xl bg-white border border-slate-200 flex items-center justify-between gap-3">
                     <div class="flex items-center gap-3 min-w-0">
