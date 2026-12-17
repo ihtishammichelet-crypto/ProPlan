@@ -748,8 +748,8 @@
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label class="font-bold text-slate-700 block mb-1">Email (Envoi planning)</label>
-                            <input type="email" id="emp-email-input" placeholder="camille@email.fr" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2">
+                            <label class="font-bold text-slate-700 block mb-1">Email (Connexion) *</label>
+                            <input type="email" id="emp-email-input" required placeholder="camille@email.fr" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2">
                         </div>
                         <div>
                             <label class="font-bold text-slate-700 block mb-1">Téléphone (WhatsApp/SMS)</label>
@@ -1767,7 +1767,7 @@
             const empData = {
                 name,
                 initials,
-                email: document.getElementById('emp-email-input').value.trim(),
+                email: document.getElementById('emp-email-input').value.trim().toLowerCase(),
                 phone: document.getElementById('emp-phone-input').value.trim(),
                 role: document.getElementById('emp-role-input').value.trim(),
                 pole: document.getElementById('emp-pole-input').value.trim() || 'Équipe Principale',
@@ -1779,55 +1779,8 @@
                 cpDays: parseFloat(document.getElementById('emp-cp-input').value) || 0
             };
 
-            if (editId) {
-                const idx = state.employees.findIndex(x => x.id === editId);
-                if (idx !== -1) {
-                    state.employees[idx] = { ...state.employees[idx], ...empData };
-                    showToast(`${name} mis à jour !`, 'success');
-                }
-            } else {
-                const newId = 'emp_' + Date.now();
-                state.employees.push({
-                    id: newId,
-                    matricule: 'EMP-' + String(state.employees.length + 1).padStart(3, '0'),
-                    ...empData,
-                    signatureStatus: 'pending',
-                    signatureData: null,
-                    signedAt: null,
-                    signatureHash: null
-                });
-                state.shifts[newId] = {};
-                DAYS.forEach(d => { state.shifts[newId][d.key] = { type: 'RH' }; });
-                showToast(`${name} ajouté à l'équipe !`, 'success');
-            }
-
-            saveCurrentTenantState();
-            resetEmployeeForm();
-            renderTeamMembersList();
-            initMobileSelector();
-            renderAllManager();
-        }
-
-        function deleteEmployee(empId) {
-            const emp = state.employees.find(e => e.id === empId);
-            if (!emp) return;
-            state.employees = state.employees.filter(e => e.id !== empId);
-            delete state.shifts[empId];
-            saveCurrentTenantState();
-            renderTeamMembersList();
-            initMobileSelector();
-            renderAllManager();
-            showToast(`${emp.name} retiré de l'équipe.`, 'info');
-        }
-
-        function renderTeamMembersList() {
-            const list = document.getElementById('team-members-list');
-            const countLbl = document.getElementById('team-count-label');
-            if (!list) return;
-            if (countLbl) countLbl.textContent = String(state.employees.length);
-
-            if (state.employees.length === 0) {
-                list.innerHTML = `<div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-slate-500 text-center">Aucun salarié enregistré.</div>`;
+            if (!empData.email) {
+                showToast('L\'adresse email est obligatoire pour permettre la connexion du salarié / manager.', 'warning');
                 return;
             }
             list.innerHTML = state.employees.map(emp => `
@@ -1835,8 +1788,12 @@
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="w-9 h-9 rounded-xl bg-slate-900 text-white font-bold text-xs flex items-center justify-center shrink-0">${emp.initials}</div>
                         <div class="min-w-0">
-                            <div class="font-bold text-slate-900 truncate">${emp.name} <span class="text-[10px] font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-600 ml-1">PIN ${emp.pin}</span></div>
-                            <div class="text-[11px] text-slate-500 truncate">${emp.role} • ${emp.pole} • ${emp.contractHours}h • ${emp.loadedHourlyRate} €/h</div>
+                            <div class="font-bold text-slate-900 truncate flex items-center gap-1.5 flex-wrap">
+                                <span>${emp.name}</span>
+                                <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded ${emp.accessRole === 'manager' ? 'bg-violet-100 text-violet-800' : 'bg-emerald-100 text-emerald-800'}">${emp.accessRole === 'manager' ? 'Manager' : 'Salarié'}</span>
+                                <span class="text-[10px] font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-600">PIN ${emp.pin}</span>
+                            </div>
+                            <div class="text-[11px] text-slate-500 truncate">${emp.email || 'Aucun email'} • ${emp.role} • ${emp.pole} • ${emp.contractHours}h</div>
                         </div>
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
@@ -2626,6 +2583,12 @@
             }
 
             const freshState = createDefaultDemoState(companyName, true);
+            freshState.owner = {
+                name: managerName,
+                email,
+                role: 'gerant',
+                sector
+            };
             reg[tenantId] = {
                 companyName,
                 managerName,
