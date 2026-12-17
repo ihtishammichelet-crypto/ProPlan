@@ -2128,6 +2128,23 @@
             const el = document.createElement('div');
             el.className = `toast-enter pointer-events-auto px-4 py-3 rounded-2xl border-l-4 shadow-2xl text-xs font-semibold flex items-center gap-2.5 ${colors[type] || colors.info}`;
             el.textContent = message;
+            if (container) {
+                container.appendChild(el);
+                setTimeout(() => {
+                    el.style.opacity = '0';
+                    el.style.transition = 'opacity 0.2s';
+                    setTimeout(() => el.remove(), 200);
+                }, 3200);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initSupabaseClient();
+            initMobileSelector();
+            updateKioskClock();
+            initKioskDirectUrlWidgets();
+            if (window.lucide) lucide.createIcons();
+
             // 1. Si l'URL contient ?mode=pointeuse (ou #pointeuse), ouvrir directement la borne tablette de l'espace demandé
             if (isKioskUrlRequested()) {
                 const requestedTenantId = getKioskTenantFromUrl();
