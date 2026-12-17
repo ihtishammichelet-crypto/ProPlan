@@ -1589,6 +1589,8 @@
             const days = getWeekDays(state.weekOffset || 0);
             const dayObj = days.find(d => d.key === dayKey);
             if (!emp || !dayObj) return;
+            ensureCurrentWeekBucket();
+            const current = (state.shifts[empId] && state.shifts[empId][dayKey]) ? state.shifts[empId][dayKey] : { type: 'RH' };
             editingShiftTarget = { empId, dayKey };
             document.getElementById('modal-shift-subtitle').textContent = `${emp.name} • ${dayObj.label} ${dayObj.date} (Sem. ${51 + (state.weekOffset || 0)})`;
             document.getElementById('shift-type-select').value = current.type || 'RH';
@@ -2159,9 +2161,7 @@
         // -------------------------------------------------------------------------
         // 10. APPLICATION MOBILE SALARIÉ
         // -------------------------------------------------------------------------
-        // 1. CONSTANTES, PLANS D'ABONNEMENT & ÉTAT MULTI-ENTREPRISES
-        // -------------------------------------------------------------------------
-        // Vos identifiants Supabase de production (connectés)
+        // (Les constantes SUPABASE_PROD_URL, STORAGE_* et DAYS sont définies une seule fois en haut du script pour éviter toute erreur JS sur mobile)
         const SUPABASE_PROD_URL = 'https://drvutyhyclkckyglgciv.supabase.co';
         const SUPABASE_PROD_ANON_KEY = 'sb_publishable_6397oxKyBA-aHSh8HFbOuA_Y_edUB4E';
 
@@ -2183,6 +2183,7 @@
         let supabaseClient = null;
         let currentSession = null;
         let editingShiftTarget = { empId: null, dayKey: null };
+        let activeMobileModalMode = 'swap';
 
         // -------------------------------------------------------------------------
         // LIEN DIRECT TABLETTE POINTEUSE (URL PRÊTE À INTÉGRER / PARTAGER)
@@ -2415,8 +2416,10 @@
 
         async function syncTenantToCloud(tenantId, companyName, ownerEmail, tenantState) {
             if (!supabaseClient || !tenantId || tenantId === 'demo_central') return;
+            const headerSyncText = document.getElementById('header-sync-text');
+            const headerSyncDot = document.getElementById('header-sync-dot');
             try {
-                await supabaseClient
+                const { error } = await supabaseClient
                     .from('proplan_tenants')
                     .upsert({
                         tenant_id: tenantId,
@@ -2425,8 +2428,13 @@
                         app_state: tenantState,
                         updated_at: new Date().toISOString()
                     }, { onConflict: 'tenant_id' });
+                if (error) throw error;
+                if (headerSyncText) headerSyncText.textContent = 'Cloud Actif';
+                if (headerSyncDot) headerSyncDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
             } catch (err) {
                 console.warn('Synchronisation Cloud différée:', err);
+                if (headerSyncText) headerSyncText.textContent = 'Hors-ligne (Local)';
+                if (headerSyncDot) headerSyncDot.className = 'w-2 h-2 rounded-full bg-amber-400';
             }
         }
 
