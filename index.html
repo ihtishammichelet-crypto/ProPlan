@@ -110,12 +110,15 @@
                                 <path d="M10 3.5V8.5M22 3.5V8.5M4 12.5H28" stroke="url(#proplan-grad-auth)" stroke-width="2.5" stroke-linecap="round"/>
                                 <path d="M11 19.5L14.5 23L21.5 16" stroke="#34d399" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
-                        </div>
-                    </div>
+                <button onclick="closeAccountSettingsModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 text-lg leading-none">×</button>
+            </div>
+                <button onclick="closeTeamModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-200 text-lg leading-none">×</button>
+            </div>
                     <div>
                         <span class="font-display font-extrabold text-2xl text-white tracking-tight block leading-none">Pro<span class="text-indigo-400">Plan</span></span>
                         <span class="text-[11px] font-medium text-slate-400 mt-1 block">Planning, Pointeuse &amp; Pilotage</span>
-                    </div>
+                <button onclick="closeSharePlanningModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-200 text-lg leading-none">×</button>
+            </div>
                 </div>
                 <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">Cloud SaaS</span>
             </div>
@@ -236,7 +239,7 @@
                             <span class="block text-xs font-bold text-white group-hover:text-amber-200">Borne Pointeuse</span>
                             <span class="block text-[10px] text-slate-400">Tablette Kiosque</span>
                         </div>
-                    </button>
+                    <button onclick="closeEmargementModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-200 text-lg leading-none">×</button>
                 </div>
             </div>
         </div>
@@ -264,8 +267,10 @@
                                 <path d="M10 3.5V8.5M22 3.5V8.5M4 12.5H28" stroke="url(#proplan-grad-hdr)" stroke-width="2.5" stroke-linecap="round"/>
                                 <path d="M11 19.5L14.5 23L21.5 16" stroke="#34d399" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
-                        </div>
-                    </div>
+                <button onclick="closeCertProofModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 text-lg leading-none">×</button>
+            </div>
+                <button onclick="closeShiftModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 text-lg leading-none">×</button>
+            </div>
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="font-display font-extrabold text-lg tracking-tight">Pro<span class="text-indigo-400">Plan</span></span>
@@ -274,13 +279,16 @@
                             <span id="header-plan-btn" class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
                                 100% Gratuit • Illimité
                             </span>
-                        </div>
+                <button onclick="closeForecastModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 text-lg leading-none">×</button>
+            </div>
                         <div class="flex items-center gap-2 text-[11px] text-slate-400">
                             <span id="header-user-email">admin@proplan.fr</span>
                             <span>•</span>
                             <span class="inline-flex items-center gap-1"><span id="header-sync-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span><span id="header-sync-text">Synchronisé</span></span>
-                        </div>
-                    </div>
+                <button onclick="closeSignatureModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 text-lg leading-none">×</button>
+            </div>
+                <button onclick="closeMobileActionModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 text-lg leading-none">×</button>
+            </div>
                 </div>
 
                 <!-- Onglets de bascule (Admin / Master uniquement) -->
@@ -775,7 +783,7 @@
                     <h3 class="font-display font-bold text-base text-slate-900">Gestion des Collaborateurs & Contrats</h3>
                     <p class="text-xs text-slate-500">Renseignez les coordonnées (Email, Téléphone), taux chargés et codes PIN de vos salariés.</p>
                 </div>
-                <button onclick="closeTeamModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-200"></button>
+                <button type="button" onclick="closeTeamModal()" title="Fermer" class="w-9 h-9 rounded-xl bg-slate-200/80 hover:bg-slate-300 text-slate-700 font-bold text-xl leading-none flex items-center justify-center transition">×</button>
             </div>
             <div class="p-6 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs">
                 <!-- Formulaire Ajout / Modification -->
@@ -2995,6 +3003,33 @@
             updateKioskClock();
             initKioskDirectUrlWidgets();
             if (window.lucide) lucide.createIcons();
+
+            // Fermer n'importe quelle modale en cliquant en dehors (sur l'arrière-plan sombre)
+            const modalClosers = {
+                'team-modal': closeTeamModal,
+                'account-settings-modal': closeAccountSettingsModal,
+                'share-planning-modal': closeSharePlanningModal,
+                'emargement-modal': closeEmargementModal,
+                'cert-proof-modal': closeCertProofModal,
+                'shift-modal': closeShiftModal,
+                'forecast-modal': closeForecastModal,
+                'signature-modal': closeSignatureModal,
+                'mobile-action-modal': closeMobileActionModal
+            };
+            Object.entries(modalClosers).forEach(([id, closeFn]) => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.addEventListener('click', (e) => {
+                        if (e.target === el) closeFn();
+                    });
+                }
+            });
+            // Fermer avec la touche Échap
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    Object.values(modalClosers).forEach(closeFn => closeFn());
+                }
+            });
 
             // Pré-remplir l'email si le salarié arrive via son lien personnalisé (?email=...)
             const urlParams = new URLSearchParams(window.location.search);
