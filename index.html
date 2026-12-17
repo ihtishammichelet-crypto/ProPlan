@@ -106,6 +106,20 @@
                                         <stop offset="100%" stop-color="#34d399"/>
                                     </linearGradient>
                                 </defs>
+                                <rect x="4" y="6" width="24" height="22" rx="6" stroke="url(#proplan-grad-auth)" stroke-width="2.5"/>
+                                <path d="M10 3.5V8.5M22 3.5V8.5M4 12.5H28" stroke="url(#proplan-grad-auth)" stroke-width="2.5" stroke-linecap="round"/>
+                                <path d="M11 19.5L14.5 23L21.5 16" stroke="#34d399" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-2xl text-white tracking-tight block leading-none">Pro<span class="text-indigo-400">Plan</span></span>
+                        <span class="text-[11px] font-medium text-slate-400 mt-1 block">Planning, Pointeuse &amp; Pilotage</span>
+                    </div>
+                </div>
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">Cloud SaaS</span>
+            </div>
+
             <!-- Indicateur de service actif (100 % Gratuit) -->
             <div id="auth-mode-banner" class="px-3.5 py-2.5 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-between text-xs">
                 <div class="flex items-center gap-2.5">
@@ -116,22 +130,6 @@
                     <span id="auth-mode-label" class="font-medium text-slate-200">100 % Gratuit & Illimité • Synchronisation Cloud</span>
                 </div>
                 <span class="text-emerald-400 font-semibold text-[11px]">Gratuit</span>
-            </div>
-
-            <!-- Encart 🔗 Lien Direct Tablette Pointeuse (Bien visible dès l'accueil) -->
-            <div class="p-3.5 rounded-2xl bg-amber-500/15 border border-amber-400/35 flex items-center justify-between gap-2.5 text-xs shadow-sm">
-                <div class="min-w-0 flex-1">
-                    <span class="font-bold text-amber-300 block text-xs">🔗 Lien Direct Tablette Pointeuse</span>
-                    <code id="auth-kiosk-direct-url" class="text-[10px] text-amber-100/80 font-mono truncate block mt-0.5">?mode=pointeuse</code>
-                </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                    <button type="button" onclick="copyKioskDirectLink()" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs transition shadow-sm">
-                        Copier
-                    </button>
-                    <a id="auth-kiosk-open-link" href="?mode=pointeuse" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs transition">
-                        Ouvrir
-                    </a>
-                </div>
             </div>
 
             <!-- Sélecteur Connexion vs Inscription Nouvelle Entreprise -->
@@ -475,24 +473,24 @@
                     </div>
                 </div>
             </div>
-        </main>
-
-        <!-- ================================================================= -->
-        <!-- VUE 2 : BORNE POINTEUSE TABLETTE (MODE KIOSQUE PIN)               -->
-        <!-- ================================================================= -->
-        <section id="view-kiosk" class="hidden flex-1 bg-slate-950 text-white p-4 sm:p-8 flex items-center justify-center">
-            <div class="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <!-- Colonne Gauche : Horloge & Flux -->
-                <div class="lg:col-span-5 space-y-6">
-                    <div class="p-6 rounded-3xl bg-white/[0.04] border border-white/10">
+                    <div class="p-6 rounded-3xl bg-white/[0.04] border border-white/10 space-y-3">
                         <div class="flex items-center justify-between gap-2">
                             <span class="text-xs font-bold uppercase tracking-widest text-indigo-400">Borne Pointeuse Kiosque</span>
-                            <button type="button" onclick="copyKioskDirectLink()" class="px-2.5 py-1 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/30 text-amber-300 font-bold text-[11px] transition">
-                                🔗 Copier lien tablette
-                            </button>
+                            <span id="kiosk-space-badge" class="px-2.5 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 font-bold text-[10px]">Espace</span>
                         </div>
                         <div id="kiosk-clock" class="font-display text-5xl font-extrabold text-white mt-2 tracking-tight">12:00:00</div>
                         <div id="kiosk-date" class="text-sm text-slate-400 mt-1 capitalize">Mardi 15 Décembre 2026</div>
+
+                        <!-- Encart Lien Direct Tablette Pointeuse propre à cet espace -->
+                        <div class="pt-3 mt-3 border-t border-white/10 flex items-center justify-between gap-2.5 text-xs">
+                            <div class="min-w-0 flex-1">
+                                <span class="font-bold text-amber-300 block text-[11px]">🔗 Lien direct de cette borne (propre à cet espace)</span>
+                                <code id="kiosk-direct-url-display" class="text-[10px] text-amber-100/80 font-mono truncate block mt-0.5">?mode=pointeuse</code>
+                            </div>
+                            <button type="button" onclick="copyKioskDirectLink()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-[11px] transition shrink-0 shadow-sm">
+                                Copier
+                            </button>
+                        </div>
                     </div>
                     <div class="p-5 rounded-3xl bg-white/[0.04] border border-white/10 space-y-3">
                         <h3 class="font-display font-bold text-sm text-slate-200">Derniers pointages enregistrés</h3>
@@ -965,6 +963,85 @@
                 </div>
                 <div>
                     <label class="font-bold text-slate-700 block mb-1">Statut de la journée</label>
+                    <select id="shift-type-select" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-semibold">
+                        <option value="WORK">Travaillé (Shift)</option>
+                        <option value="RH">Repos Hebdomadaire (RH)</option>
+                        <option value="CP">Congés Payés (CP)</option>
+                        <option value="RCR">Récupération (RCR)</option>
+                        <option value="CFA">Formation / CFA</option>
+                    </select>
+                </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+                <button type="button" onclick="closeShiftModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-semibold">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODALE : SIGNATURE TACTILE BORNE POINTEUSE                            -->
+    <!-- ===================================================================== -->
+    <div id="signature-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4 text-xs">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div>
+                    <h3 class="font-display font-bold text-base text-slate-900">Signature du relevé d'heures</h3>
+                    <p id="sig-emp-label" class="text-xs text-slate-500"></p>
+                </div>
+                <button onclick="closeSignatureModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100">✕</button>
+            </div>
+            <div class="bg-slate-50 border-2 border-dashed border-indigo-300 rounded-2xl overflow-hidden">
+                <canvas id="signature-canvas" width="380" height="140" class="w-full h-36 cursor-crosshair touch-none block"></canvas>
+            </div>
+            <div class="flex gap-2">
+                <button type="button" onclick="clearSignatureCanvas()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold">Effacer</button>
+                <button type="button" onclick="confirmSignature()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Valider &amp; Signer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODALE : ACTIONS MOBILE (ÉCHANGE / CONGÉS)                            -->
+    <!-- ===================================================================== -->
+    <div id="mobile-action-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 space-y-4 text-xs">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 id="mob-modal-title" class="font-display font-bold text-base text-slate-900">Demande</h3>
+                <button onclick="closeMobileActionModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100">✕</button>
+            </div>
+            <div id="mob-modal-body" class="space-y-3"></div>
+            <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+                <button type="button" onclick="closeMobileActionModal()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold">Annuler</button>
+                <button type="button" onclick="submitMobileAction()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold">Envoyer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Conteneur de notifications Toast -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <script>
+        function switchView(view) {
+            ['manager', 'kiosk', 'mobile'].forEach(v => {
+                const el = document.getElementById('view-' + v);
+                if (el) el.classList.toggle('hidden', v !== view);
+                const tab = document.getElementById('tab-' + v);
+                if (tab) {
+                    tab.className = v === view
+                        ? 'px-3.5 py-1.5 rounded-xl text-xs transition flex items-center gap-2 bg-indigo-600 text-white font-bold shadow-sm'
+                        : 'px-3.5 py-1.5 rounded-xl text-xs transition flex items-center gap-2 text-slate-300 hover:bg-white/10';
+                }
+            });
+            if (view === 'kiosk') renderKioskFeed();
+            if (view === 'mobile') renderMobileApp();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeShiftModal() {
+            const m = document.getElementById('shift-modal');
+            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+        }
+
         function closeCertProofModal() {
             const m = document.getElementById('cert-proof-modal');
             m.classList.add('hidden');
@@ -1179,11 +1256,22 @@
         // -------------------------------------------------------------------------
         // LIEN DIRECT TABLETTE POINTEUSE (URL PRÊTE À INTÉGRER / PARTAGER)
         // -------------------------------------------------------------------------
-        function getKioskDirectUrl() {
+        function getKioskDirectUrl(tenantIdOverride = null) {
             const url = new URL(window.location.href);
             url.searchParams.set('mode', 'pointeuse');
+            const activeTenantId = tenantIdOverride || currentSession?.tenantId || '';
+            if (activeTenantId) {
+                url.searchParams.set('espace', activeTenantId);
+            } else {
+                url.searchParams.delete('espace');
+            }
             url.hash = '';
             return url.toString();
+        }
+
+        function getKioskTenantFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            return (params.get('espace') || params.get('tenant') || '').trim();
         }
 
         function isKioskUrlRequested() {
@@ -1202,15 +1290,17 @@
             ta.select();
             document.execCommand('copy');
             ta.remove();
-            showToast('Lien direct Tablette Pointeuse copié ! Prêt à ouvrir sur la tablette.', 'success');
+            showToast('Lien direct de la borne (propre à cet espace) copié !', 'success');
         }
 
         function initKioskDirectUrlWidgets() {
             const directUrl = getKioskDirectUrl();
-            const codeEl = document.getElementById('auth-kiosk-direct-url');
-            const openEl = document.getElementById('auth-kiosk-open-link');
-            if (codeEl) codeEl.textContent = directUrl;
-            if (openEl) openEl.href = directUrl;
+            const kioskCodeEl = document.getElementById('kiosk-direct-url-display');
+            const spaceBadgeEl = document.getElementById('kiosk-space-badge');
+            if (kioskCodeEl) kioskCodeEl.textContent = directUrl;
+            if (spaceBadgeEl) {
+                spaceBadgeEl.textContent = currentSession?.companyName || state?.companyName || 'Espace ProPlan';
+            }
         }
 
         function createDefaultDemoState(companyName = 'Brasserie Le Central', isFreshCompany = false) {
@@ -1613,6 +1703,7 @@
 
             loadTenantState(session.tenantId, session.companyName, false);
             initMobileSelector();
+            initKioskDirectUrlWidgets();
 
             document.getElementById('auth-screen').classList.add('hidden');
             document.getElementById('app-shell').classList.remove('hidden');
@@ -2037,23 +2128,23 @@
             const el = document.createElement('div');
             el.className = `toast-enter pointer-events-auto px-4 py-3 rounded-2xl border-l-4 shadow-2xl text-xs font-semibold flex items-center gap-2.5 ${colors[type] || colors.info}`;
             el.textContent = message;
-            container.appendChild(el);
-            setTimeout(() => {
-                el.style.opacity = '0';
-                el.style.transition = 'opacity 0.2s';
-                setTimeout(() => el.remove(), 200);
-            }, 3200);
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            initSupabaseClient();
-            initMobileSelector();
-            initKioskDirectUrlWidgets();
-            updateKioskClock();
-            lucide.createIcons();
-
-            // 1. Si l'URL contient ?mode=pointeuse (ou #pointeuse), ouvrir directement la borne tablette
+            // 1. Si l'URL contient ?mode=pointeuse (ou #pointeuse), ouvrir directement la borne tablette de l'espace demandé
             if (isKioskUrlRequested()) {
+                const requestedTenantId = getKioskTenantFromUrl();
+                if (requestedTenantId && requestedTenantId !== 'demo_central') {
+                    const reg = getTenantsRegistry();
+                    const tenant = reg[requestedTenantId];
+                    if (tenant) {
+                        applyAuthenticatedSession({
+                            tenantId: requestedTenantId,
+                            companyName: tenant.companyName || 'Mon Établissement',
+                            email: 'borne@' + requestedTenantId + '.proplan',
+                            role: 'tablette',
+                            employeId: null
+                        });
+                        return;
+                    }
+                }
                 quickDemoLogin('tablette');
                 return;
             }
