@@ -2360,7 +2360,7 @@
         function saveCurrentTenantState() {
             if (!currentSession || currentSession.tenantId === 'demo_central') {
                 localStorage.setItem('proplan_demo_state_v1', JSON.stringify(state));
-                return;
+                return Promise.resolve(true);
             }
             const reg = getTenantsRegistry();
             if (reg[currentSession.tenantId]) {
@@ -2368,7 +2368,50 @@
                 saveTenantsRegistry(reg);
             }
             // Synchronisation automatique vers le Cloud Supabase (multi-appareils)
-            syncTenantToCloud(currentSession.tenantId, currentSession.companyName || state.companyName, currentSession.email || '', state);
+            return syncTenantToCloud(currentSession.tenantId, currentSession.companyName || state.companyName, currentSession.email || '', state);
+        }
+
+        async function refreshTenantFromCloud(silent = true) {
+            if (!supabaseClient || !currentSession || !currentSession.tenantId || currentSession.tenantId === 'demo_central') {
+                return false;
+            }
+            try {
+                const { data, error } = await supabaseClient
+                    .from('proplan_tenants')
+                    .select('company_name, owner_email, app_state')
+                    .eq('tenant_id', currentSession.tenantId)
+                    .maybeSingle();
+
+                if (error) throw error;
+                if (data && data.app_state) {
+                    const remoteState = data.app_state;
+                    const localJson = JSON.stringify(state);
+                    const remoteJson = JSON.stringify(remoteState);
+                    if (localJson !== remoteJson) {
+                        state = remoteState;
+                        const reg = getTenantsRegistry();
+                        reg[currentSession.tenantId] = {
+                            companyName: data.company_name || state.companyName || currentSession.companyName,
+                            email: data.owner_email || currentSession.email || '',
+                            state
+                        };
+                        saveTenantsRegistry(reg);
+
+                        if (currentSession.role === 'gerant' || currentSession.role === 'manager' || currentSession.role === 'super_admin' || currentSession.role === 'admin') {
+                            renderAllManager();
+                        } else if (currentSession.role === 'employe') {
+                            renderMobileApp();
+                        } else if (currentSession.role === 'tablette') {
+                            renderKioskFeed();
+                        }
+                        if (!silent) showToast('Données synchronisées depuis le Cloud !', 'success');
+                    }
+                    return true;
+                }
+            } catch (err) {
+                console.warn('Erreur refreshTenantFromCloud:', err);
+            }
+            return false;
         }
 
         async function syncTenantToCloud(tenantId, companyName, ownerEmail, tenantState) {
@@ -2426,15 +2469,17 @@
             }
             supabaseClient = null;
             if (bannerLabel) bannerLabel.textContent = 'Plateforme en ligne • Essai gratuit sans carte';
-            if (bannerDot) bannerDot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400';
-            if (headerSyncText) headerSyncText.textContent = 'Synchronisé';
-            if (headerSyncDot) headerSyncDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
         }
 
-        function openSupabaseConfigModal() {
-            document.getElementById('sb-url-input').value = localStorage.getItem(STORAGE_SB_URL) || '';
-            document.getElementById('sb-key-input').value = localStorage.getItem(STORAGE_SB_KEY) || '';
-            const m = document.getElementById('supabase-modal');
+        async function openEmargementModal() {
+            await refreshTenantFromCloud(true);
+            const sel = document.getElementById('emargement-emp-select');
+            if (sel) {
+                sel.innerHTML = `<option value="ALL">Toute l'équipe</option>` +
+                    state.employees.map(e => `<option value="${e.id}">${e.name}</option>`).join('');
+            }
+            renderEmargementPreview();
+            const m = document.getElementById('emargement-modal');
             m.classList.remove('hidden');
             m.classList.add('flex');
         }
@@ -3080,19 +3125,21 @@
             emp.signatureData = c.toDataURL('image/png');
             emp.signedAt = new Date().toLocaleString('fr-FR') + ' (Mobile)';
             emp.signatureHash = await computeWeeklySHA256(emp);
-            saveCurrentTenantState();
+            await saveCurrentTenantState();
             renderMobileApp();
-            showToast('Votre relevé d\'heures est signé et verrouillé !', 'success');
+            showToast('Votre relevé d\'heures est signé, verrouillé et transmis au gérant !', 'success');
         }
 
         function toggleMobileContestBox() {
-            document.getElementById('mob-contest-box').classList.toggle('hidden');
+            const box = document.getElementById('mob-contest-box');
+            if (box) box.classList.toggle('hidden');
         }
 
         function submitMobileContestation() {
-            const reason = document.getElementById('mob-contest-reason').value.trim();
+            const reasonEl = document.getElementById('mob-contest-reason');
+            const reason = reasonEl ? reasonEl.value.trim() : '';
             if (!reason) {
-                showToast('Décrivez l\'erreur constatée avant d\'envoyer.', 'warning');
+                showToast('Veuillez préciser l\'erreur ou l\'écart constaté.', 'warning');
                 return;
             }
             const sel = document.getElementById('mobile-emp-select');
@@ -3100,6 +3147,7 @@
                 ? currentSession.employeId
                 : (sel?.value || state.employees[0]?.id);
             const emp = state.employees.find(e => e.id === empId);
+            if (!emp) return;
             state.requests.unshift({
                 id: 'req_' + Date.now(),
                 empId: emp.id,
@@ -3110,6 +3158,7 @@
             });
             saveCurrentTenantState();
             document.getElementById('mob-contest-box').classList.add('hidden');
+            if (reasonEl) reasonEl.value = '';
             showToast('Signalement envoyé au Manager.', 'success');
         }
 
@@ -3252,13 +3301,12 @@
                 }
             });
 
-            // Pré-remplir l'email si le salarié arrive via son lien personnalisé (?email=...)
-            const urlParams = new URLSearchParams(window.location.search);
-            const prefillEmail = urlParams.get('email');
-            if (prefillEmail) {
-                const emailInput = document.getElementById('login-email');
-                if (emailInput) emailInput.value = prefillEmail;
-            }
+            // Synchronisation automatique en temps réel toutes les 15s (signatures, demandes, pointages)
+            setInterval(() => {
+                if (currentSession && currentSession.tenantId && currentSession.tenantId !== 'demo_central') {
+                    refreshTenantFromCloud(true);
+                }
+            }, 15000);
 
             // 1. Si l'URL contient ?mode=pointeuse (ou #pointeuse), ouvrir directement la borne tablette de l'espace demandé
             if (isKioskUrlRequested()) {
