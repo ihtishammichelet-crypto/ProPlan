@@ -2806,7 +2806,9 @@
             currentSession = session;
             localStorage.setItem(STORAGE_SESSION, JSON.stringify(session));
 
-            loadTenantState(session.tenantId, session.companyName, false);
+            // Seul l'espace de démonstration charge les données fictives ; tout vrai compte démarre vierge
+            const isFresh = session.tenantId !== 'demo_central';
+            loadTenantState(session.tenantId, session.companyName, isFresh);
             initMobileSelector();
             initKioskDirectUrlWidgets();
 
