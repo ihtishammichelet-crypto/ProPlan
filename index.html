@@ -473,6 +473,15 @@
                     </div>
                 </div>
             </div>
+        </main>
+
+        <!-- ================================================================= -->
+        <!-- VUE 2 : BORNE POINTEUSE KIOSQUE (TABLETTE DÉDIÉE)                 -->
+        <!-- ================================================================= -->
+        <section id="view-kiosk" class="hidden flex-1 bg-slate-950 text-white py-8 px-4 sm:px-6 flex items-center justify-center">
+            <div class="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Colonne Gauche : Horloge & Derniers Pointages -->
+                <div class="lg:col-span-5 space-y-4">
                     <div class="p-6 rounded-3xl bg-white/[0.04] border border-white/10 space-y-3">
                         <div class="flex items-center justify-between gap-2">
                             <span class="text-xs font-bold uppercase tracking-widest text-indigo-400">Borne Pointeuse Kiosque</span>
@@ -974,6 +983,27 @@
             </div>
             <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
                 <button type="button" onclick="closeShiftModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-semibold">Fermer</button>
+                <button type="button" onclick="saveShiftModal()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Enregistrer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODALE : CA PRÉVISIONNEL                                              -->
+    <!-- ===================================================================== -->
+    <div id="forecast-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4 text-xs">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div>
+                    <h3 class="font-display font-bold text-base text-slate-900">CA Prévisionnel</h3>
+                    <p class="text-[11px] text-slate-500">Ajustez vos objectifs de chiffre d'affaires journalier (€).</p>
+                </div>
+                <button onclick="closeForecastModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100">✕</button>
+            </div>
+            <div id="forecast-inputs-list" class="grid grid-cols-2 gap-3"></div>
+            <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+                <button type="button" onclick="closeForecastModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold">Annuler</button>
+                <button type="button" onclick="saveForecastModal()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Mettre à jour</button>
             </div>
         </div>
     </div>
@@ -1032,9 +1062,771 @@
                         : 'px-3.5 py-1.5 rounded-xl text-xs transition flex items-center gap-2 text-slate-300 hover:bg-white/10';
                 }
             });
-            if (view === 'kiosk') renderKioskFeed();
+            if (view === 'manager') renderAllManager();
+            if (view === 'kiosk') { initKioskDirectUrlWidgets(); renderKioskFeed(); }
             if (view === 'mobile') renderMobileApp();
             if (window.lucide) lucide.createIcons();
+        }
+
+        // -------------------------------------------------------------------------
+        // UTILITAIRES DE CALCUL D'HEURES & SHA-256
+        // -------------------------------------------------------------------------
+        function timeToMinutes(hhmm) {
+            if (!hhmm || typeof hhmm !== 'string') return 0;
+            const [h, m] = hhmm.split(':').map(Number);
+            return (h || 0) * 60 + (m || 0);
+        }
+
+        function calcDayWorkedMinutes(sh) {
+            if (!sh || sh.type !== 'WORK') return 0;
+            let total = Math.max(0, timeToMinutes(sh.s1End) - timeToMinutes(sh.s1Start));
+            if (sh.hasS2 && sh.s2Start && sh.s2End) {
+                total += Math.max(0, timeToMinutes(sh.s2End) - timeToMinutes(sh.s2Start));
+            }
+            const brk = parseInt(sh.breakMin || 0, 10);
+            return Math.max(0, total - (isNaN(brk) ? 0 : brk));
+        }
+
+        function formatMinutes(totalMin) {
+            const sign = totalMin < 0 ? '-' : '';
+            const abs = Math.abs(Math.round(totalMin));
+            const h = Math.floor(abs / 60);
+            const m = abs % 60;
+            return `${sign}${h}h${String(m).padStart(2, '0')}`;
+        }
+
+        async function computeWeeklySHA256(emp) {
+            const payload = `${emp.id}|${emp.name}|W${51 + (state.weekOffset || 0)}|` +
+                DAYS.map(d => {
+                    const sh = state.shifts[emp.id]?.[d.key] || { type: 'RH' };
+                    return `${d.key}:${sh.type}:${calcDayWorkedMinutes(sh)}`;
+                }).join(',');
+            try {
+                if (window.crypto && window.crypto.subtle) {
+                    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(payload));
+                    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+                }
+            } catch (e) {}
+            // Fallback simple si HTTP non sécurisé
+            let hash = 0;
+            for (let i = 0; i < payload.length; i++) {
+                hash = ((hash << 5) - hash) + payload.charCodeAt(i);
+                hash |= 0;
+            }
+            return ('sha256-' + Math.abs(hash).toString(16).padStart(16, '0')).repeat(4).slice(0, 64);
+        }
+
+        // -------------------------------------------------------------------------
+        // MOTEUR PRINCIPAL MANAGER & PLANNING
+        // -------------------------------------------------------------------------
+        function renderAllManager() {
+            renderPoleFilters();
+            renderScheduleTable();
+            renderKPIs();
+            renderWeeklySignaturesPanel();
+            renderLegalAlertsPanel();
+            renderRequestsPanel();
+            updatePeriodButtons();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function setPlanningPeriod(mode) {
+            state.periodMode = mode;
+            saveCurrentTenantState();
+            renderAllManager();
+        }
+
+        function updatePeriodButtons() {
+            const wBtn = document.getElementById('btn-period-week');
+            const mBtn = document.getElementById('btn-period-month');
+            const weekLbl = document.getElementById('week-label');
+            const statusBadge = document.getElementById('planning-status-badge');
+            if (wBtn && mBtn) {
+                wBtn.className = state.periodMode !== 'month'
+                    ? 'px-3 py-1.5 rounded-xl font-bold bg-white text-slate-900 shadow-sm transition'
+                    : 'px-3 py-1.5 rounded-xl font-medium text-slate-600 hover:text-slate-900 transition';
+                mBtn.className = state.periodMode === 'month'
+                    ? 'px-3 py-1.5 rounded-xl font-bold bg-white text-slate-900 shadow-sm transition'
+                    : 'px-3 py-1.5 rounded-xl font-medium text-slate-600 hover:text-slate-900 transition';
+            }
+            if (weekLbl) {
+                weekLbl.textContent = state.periodMode === 'month'
+                    ? 'Décembre 2026 • Synthèse Mensuelle'
+                    : `Semaine ${51 + (state.weekOffset || 0)} • Planning Équipe`;
+            }
+            if (statusBadge) {
+                statusBadge.textContent = state.isPublished ? '✓ Planning publié' : 'Brouillon en cours';
+                statusBadge.className = state.isPublished
+                    ? 'inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-full'
+                    : 'inline-flex items-center gap-1 text-[11px] font-bold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full';
+            }
+        }
+
+        function changeWeek(delta) {
+            state.weekOffset = (state.weekOffset || 0) + delta;
+            saveCurrentTenantState();
+            renderAllManager();
+        }
+
+        function renderPoleFilters() {
+            const container = document.getElementById('pole-filters-container');
+            if (!container) return;
+            const poles = ['ALL', ...new Set(state.employees.map(e => e.pole).filter(Boolean))];
+            container.innerHTML = poles.map(p => {
+                const active = (state.selectedPole || 'ALL') === p;
+                const label = p === 'ALL' ? 'Tous les services' : p;
+                return `<button onclick="filterPole('${p.replace(/'/g, "\\'")}')" class="pole-filter px-3.5 py-2 rounded-xl transition ${active ? 'font-bold bg-white text-slate-900 shadow-sm' : 'font-medium text-slate-600 hover:text-slate-900'}">${label}</button>`;
+            }).join('');
+        }
+
+        function filterPole(pole) {
+            state.selectedPole = pole;
+            renderAllManager();
+        }
+
+        function getFilteredEmployees() {
+            if (!state.selectedPole || state.selectedPole === 'ALL') return state.employees;
+            return state.employees.filter(e => e.pole === state.selectedPole);
+        }
+
+        function renderScheduleTable() {
+            const thead = document.getElementById('schedule-thead');
+            const tbody = document.getElementById('schedule-tbody');
+            const tfoot = document.getElementById('schedule-tfoot');
+            if (!thead || !tbody || !tfoot) return;
+
+            const emps = getFilteredEmployees();
+            thead.innerHTML = `
+                <th class="p-3.5 font-display font-bold text-slate-700 min-w-[180px] sticky left-0 bg-slate-50 z-10 border-r border-slate-200/80">Collaborateur</th>
+                ${DAYS.map(d => `
+                    <th class="p-3 text-center font-display font-bold text-slate-700 min-w-[115px] border-r border-slate-200/60">
+                        <div>${d.label}</div>
+                        <div class="text-[10px] font-medium text-slate-400">${d.date}</div>
+                    </th>
+                `).join('')}
+                <th class="p-3 text-center font-display font-bold text-slate-900 min-w-[90px]">Total</th>
+            `;
+
+            if (emps.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="9" class="p-8 text-center text-slate-500 font-medium">Aucun collaborateur dans ce service. Cliquez sur <b>Gérer l'Équipe</b> pour en ajouter.</td></tr>`;
+                tfoot.innerHTML = '';
+                return;
+            }
+
+            const dayTotals = {};
+            DAYS.forEach(d => dayTotals[d.key] = 0);
+            let grandTotalMin = 0;
+
+            tbody.innerHTML = emps.map(emp => {
+                let empTotalMin = 0;
+                const cells = DAYS.map(d => {
+                    const sh = state.shifts[emp.id]?.[d.key] || { type: 'RH' };
+                    const mins = calcDayWorkedMinutes(sh);
+                    empTotalMin += mins;
+                    dayTotals[d.key] += mins;
+
+                    if (sh.type === 'WORK') {
+                        return `
+                            <td onclick="openShiftModal('${emp.id}', '${d.key}')" class="p-2 border-r border-slate-100 cursor-pointer align-top">
+                                <div class="shift-card p-2 rounded-xl bg-indigo-50/80 hover:bg-indigo-100/90 border border-indigo-200/70 text-left space-y-0.5">
+                                    <div class="font-bold text-indigo-900 text-[11px]">${sh.s1Start}–${sh.s1End}</div>
+                                    ${sh.hasS2 ? `<div class="font-bold text-indigo-900 text-[11px]">${sh.s2Start}–${sh.s2End}</div>` : ''}
+                                    <div class="text-[10px] font-semibold text-indigo-600">${formatMinutes(mins)}</div>
+                                </div>
+                            </td>
+                        `;
+                    }
+                    const badgeColor = sh.type === 'CP' ? 'bg-amber-50 text-amber-800 border-amber-200'
+                        : sh.type === 'RCR' ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                        : sh.type === 'CFA' ? 'bg-violet-50 text-violet-800 border-violet-200'
+                        : 'bg-slate-50 text-slate-500 border-slate-200';
+                    return `
+                        <td onclick="openShiftModal('${emp.id}', '${d.key}')" class="p-2 border-r border-slate-100 cursor-pointer text-center">
+                            <div class="shift-card py-2.5 px-2 rounded-xl border ${badgeColor} font-bold text-[11px]">${sh.type}</div>
+                        </td>
+                    `;
+                }).join('');
+
+                grandTotalMin += empTotalMin;
+                const contractMin = (emp.contractHours || 35) * 60;
+                const over = empTotalMin > contractMin;
+                return `
+                    <tr class="hover:bg-slate-50/70 transition">
+                        <td class="p-3 sticky left-0 bg-white z-10 border-r border-slate-200/80">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-600 text-white font-bold text-[11px] flex items-center justify-center shrink-0">${emp.initials || '??'}</div>
+                                <div class="min-w-0">
+                                    <div class="font-bold text-slate-900 truncate">${emp.name}</div>
+                                    <div class="text-[10px] text-slate-500 truncate">${emp.role} • ${emp.pole}</div>
+                                </div>
+                            </div>
+                        </td>
+                        ${cells}
+                        <td class="p-3 text-center">
+                            <div class="font-display font-extrabold ${over ? 'text-rose-600' : 'text-slate-900'}">${formatMinutes(empTotalMin)}</div>
+                            <div class="text-[10px] text-slate-400">/ ${emp.contractHours}h</div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            tfoot.innerHTML = `
+                <tr>
+                    <td class="p-3 text-slate-700 sticky left-0 bg-slate-100/90 z-10 border-r border-slate-200">Total heures / jour</td>
+                    ${DAYS.map(d => `<td class="p-3 text-center text-slate-800 border-r border-slate-200/60">${formatMinutes(dayTotals[d.key])}</td>`).join('')}
+                    <td class="p-3 text-center text-indigo-700 font-display">${formatMinutes(grandTotalMin)}</td>
+                </tr>
+            `;
+        }
+
+        function renderKPIs() {
+            let totalMins = 0;
+            let totalPayroll = 0;
+            state.employees.forEach(emp => {
+                DAYS.forEach(d => {
+                    const mins = calcDayWorkedMinutes(state.shifts[emp.id]?.[d.key]);
+                    totalMins += mins;
+                    totalPayroll += (mins / 60) * (parseFloat(emp.loadedHourlyRate) || 0);
+                });
+            });
+
+            const totalCA = Object.values(state.forecasts || {}).reduce((acc, v) => acc + (parseFloat(v) || 0), 0);
+            const ratio = totalCA > 0 ? (totalPayroll / totalCA) * 100 : 0;
+            const totalHours = totalMins / 60;
+            const avgCost = totalHours > 0 ? totalPayroll / totalHours : 0;
+            const prod = totalHours > 0 ? totalCA / totalHours : 0;
+
+            const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+            setText('kpi-payroll', `${Math.round(totalPayroll).toLocaleString('fr-FR')} €`);
+            setText('kpi-hours', `• ${formatMinutes(totalMins)}`);
+            setText('kpi-avg-cost', `${avgCost.toFixed(2)} €/h`);
+            setText('kpi-revenue', `${Math.round(totalCA).toLocaleString('fr-FR')} €`);
+            setText('kpi-productivity', `${Math.round(prod)} €/h`);
+            setText('kpi-ratio', `${ratio.toFixed(1)} %`);
+
+            const bar = document.getElementById('kpi-ratio-bar');
+            const badge = document.getElementById('kpi-ratio-badge');
+            const ratioEl = document.getElementById('kpi-ratio');
+            if (bar) bar.style.width = `${Math.min(100, ratio * 2)}%`;
+            if (badge && ratioEl) {
+                if (ratio <= 32) {
+                    badge.textContent = 'Optimal';
+                    badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+                    ratioEl.className = 'font-display text-3xl font-extrabold text-emerald-600';
+                    if (bar) bar.className = 'h-full bg-emerald-500 rounded-full transition-all duration-300';
+                } else if (ratio <= 40) {
+                    badge.textContent = 'Vigilance';
+                    badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+                    ratioEl.className = 'font-display text-3xl font-extrabold text-amber-600';
+                    if (bar) bar.className = 'h-full bg-amber-500 rounded-full transition-all duration-300';
+                } else {
+                    badge.textContent = 'Élevé';
+                    badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800';
+                    ratioEl.className = 'font-display text-3xl font-extrabold text-rose-600';
+                    if (bar) bar.className = 'h-full bg-rose-500 rounded-full transition-all duration-300';
+                }
+            }
+
+            const signedCount = state.employees.filter(e => e.signatureStatus === 'signed').length;
+            setText('kpi-signatures-count', `${signedCount} / ${state.employees.length} signés`);
+        }
+
+        function renderWeeklySignaturesPanel() {
+            const list = document.getElementById('weekly-signatures-list');
+            const badge = document.getElementById('panel-sig-badge');
+            if (!list) return;
+            const signedCount = state.employees.filter(e => e.signatureStatus === 'signed').length;
+            if (badge) badge.textContent = `${signedCount}/${state.employees.length}`;
+
+            list.innerHTML = state.employees.map(emp => {
+                const ok = emp.signatureStatus === 'signed';
+                return `
+                    <div class="p-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between">
+                        <div>
+                            <div class="font-bold text-slate-900">${emp.name}</div>
+                            <div class="text-[10px] text-slate-500">${ok ? (emp.signedAt || 'Signé') : 'En attente de signature'}</div>
+                        </div>
+                        ${ok
+                            ? `<button onclick="openCertProofModal('${emp.id}')" class="px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-800 font-bold text-[10px] hover:bg-emerald-200 transition">✓ Certificat</button>`
+                            : `<span class="px-2.5 py-1 rounded-xl bg-amber-100 text-amber-800 font-bold text-[10px]">À signer</span>`
+                        }
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openCertProofModal(empId) {
+            const emp = state.employees.find(e => e.id === empId);
+            if (!emp) return;
+            document.getElementById('cert-modal-subtitle').textContent = `${emp.name} • Semaine ${51 + (state.weekOffset || 0)}`;
+            document.getElementById('cert-modal-body').innerHTML = `
+                <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+                    <img src="${emp.signatureData || ''}" alt="Signature" class="h-16 mx-auto object-contain bg-white rounded-xl p-1 border border-emerald-200">
+                    <div class="mt-2 font-bold text-emerald-800">${emp.signedAt || 'Date certifiée'}</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-slate-100 border border-slate-200">
+                    <span class="font-bold text-slate-500 block mb-1">Empreinte SHA-256 :</span>
+                    <code class="text-[10px] font-mono break-all text-slate-800">${emp.signatureHash || 'N/A'}</code>
+                </div>
+            `;
+            const m = document.getElementById('cert-proof-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function renderLegalAlertsPanel() {
+            const list = document.getElementById('legal-alerts-list');
+            const badge = document.getElementById('panel-alert-badge');
+            const kpiAlerts = document.getElementById('kpi-alerts-count');
+            if (!list) return;
+
+            const alerts = [];
+            state.employees.forEach(emp => {
+                let weekMins = 0;
+                DAYS.forEach(d => {
+                    const mins = calcDayWorkedMinutes(state.shifts[emp.id]?.[d.key]);
+                    weekMins += mins;
+                    if (mins > 600) alerts.push(`<b>${emp.name}</b> : journée de ${formatMinutes(mins)} (${d.label}) > 10h`);
+                });
+                if (weekMins > 2880) alerts.push(`<b>${emp.name}</b> : ${formatMinutes(weekMins)} / semaine > 48h`);
+            });
+
+            if (badge) badge.textContent = String(alerts.length);
+            if (kpiAlerts) {
+                kpiAlerts.textContent = alerts.length === 0 ? '0 alerte' : `${alerts.length} alerte${alerts.length > 1 ? 's' : ''}`;
+                kpiAlerts.className = alerts.length === 0 ? 'text-xs font-bold text-emerald-600 mt-0.5' : 'text-xs font-bold text-rose-600 mt-0.5';
+            }
+
+            if (alerts.length === 0) {
+                list.innerHTML = `<div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-semibold text-center">✓ Planning conforme au Code du Travail</div>`;
+                return;
+            }
+            list.innerHTML = alerts.map(a => `<div class="p-2.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800">${a}</div>`).join('');
+        }
+
+        function renderRequestsPanel() {
+            const list = document.getElementById('requests-list');
+            const countBadge = document.getElementById('pending-requests-count');
+            if (!list) return;
+            const reqs = state.requests || [];
+            if (countBadge) countBadge.textContent = String(reqs.length);
+
+            if (reqs.length === 0) {
+                list.innerHTML = `<div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 text-slate-500 text-center">Aucune demande en attente.</div>`;
+                return;
+            }
+            list.innerHTML = reqs.map(r => `
+                <div class="p-3 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2 text-xs">
+                    <div class="font-bold text-slate-900">${r.title}</div>
+                    <div class="text-[11px] text-slate-600">${r.detail}</div>
+                    <div class="flex gap-2">
+                        <button onclick="resolveRequest('${r.id}', true)" class="flex-1 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Valider</button>
+                        <button onclick="resolveRequest('${r.id}', false)" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold hover:bg-slate-50">Refuser</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function resolveRequest(reqId, approved) {
+            const idx = (state.requests || []).findIndex(r => r.id === reqId);
+            if (idx === -1) return;
+            const req = state.requests[idx];
+            if (approved) {
+                const emp = state.employees.find(e => e.id === req.empId);
+                if (emp && req.type === 'ECART' && req.minutesDelta) {
+                    emp.rcrMinutes = (emp.rcrMinutes || 0) + req.minutesDelta;
+                } else if (emp && req.type === 'CONGE' && req.dayKey) {
+                    state.shifts[emp.id] = state.shifts[emp.id] || {};
+                    state.shifts[emp.id][req.dayKey] = { type: req.leaveCode || 'CP' };
+                    if (req.leaveCode === 'CP') emp.cpDays = Math.max(0, (emp.cpDays || 0) - 1);
+                }
+                showToast(`Demande validée : ${req.title}`, 'success');
+            } else {
+                showToast(`Demande refusée : ${req.title}`, 'info');
+            }
+            state.requests.splice(idx, 1);
+            saveCurrentTenantState();
+            renderAllManager();
+        }
+
+        function publishPlanning() {
+            state.isPublished = true;
+            saveCurrentTenantState();
+            updatePeriodButtons();
+            openSharePlanningModal();
+            showToast('Planning publié ! Vous pouvez maintenant le diffuser à l\'équipe.', 'success');
+        }
+
+        function exportPayrollCSV() {
+            const rows = [['Matricule', 'Nom', 'Service', 'Contrat (h)', 'Heures Planifiées', 'Taux Chargé (€)', 'Coût Estimé (€)', 'Signature']];
+            state.employees.forEach(emp => {
+                let mins = 0;
+                DAYS.forEach(d => mins += calcDayWorkedMinutes(state.shifts[emp.id]?.[d.key]));
+                const hours = mins / 60;
+                const cost = hours * (parseFloat(emp.loadedHourlyRate) || 0);
+                rows.push([
+                    emp.matricule || '', emp.name, emp.pole, emp.contractHours,
+                    hours.toFixed(2), emp.loadedHourlyRate, cost.toFixed(2), emp.signatureStatus
+                ]);
+            });
+            const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\n');
+            const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `proplan_paie_s${51 + (state.weekOffset || 0)}.csv`;
+            a.click();
+            showToast('Export CSV Paie téléchargé !', 'success');
+        }
+
+        // -------------------------------------------------------------------------
+        // MODALE ÉDITION DE SHIFT
+        // -------------------------------------------------------------------------
+        function openShiftModal(empId, dayKey) {
+            const emp = state.employees.find(e => e.id === empId);
+            const dayObj = DAYS.find(d => d.key === dayKey);
+            if (!emp || !dayObj) return;
+            editingShiftTarget = { empId, dayKey };
+            document.getElementById('modal-shift-subtitle').textContent = `${emp.name} • ${dayObj.label} ${dayObj.date}`;
+            const current = state.shifts[empId]?.[dayKey] || { type: 'RH' };
+            document.getElementById('shift-type-select').value = current.type || 'RH';
+            const m = document.getElementById('shift-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function applyQuickShiftPreset(preset) {
+            const { empId, dayKey } = editingShiftTarget;
+            if (!empId || !dayKey) return;
+            state.shifts[empId] = state.shifts[empId] || {};
+            const presets = {
+                MIDI: { type: 'WORK', s1Start: '10:00', s1End: '15:00', hasS2: false, breakMin: 0 },
+                SOIR: { type: 'WORK', s1Start: '18:00', s1End: '23:00', hasS2: false, breakMin: 0 },
+                COUPURE: { type: 'WORK', s1Start: '10:30', s1End: '15:00', hasS2: true, s2Start: '18:30', s2End: '22:30', breakMin: 0 },
+                JOURNEE: { type: 'WORK', s1Start: '09:00', s1End: '17:00', hasS2: false, breakMin: 45 },
+                CFA: { type: 'CFA', note: 'Formation / CFA' },
+                RH: { type: 'RH' }
+            };
+            state.shifts[empId][dayKey] = presets[preset] || { type: 'RH' };
+            saveCurrentTenantState();
+            closeShiftModal();
+            renderAllManager();
+            showToast('Créneau mis à jour !', 'success');
+        }
+
+        function saveShiftModal() {
+            const { empId, dayKey } = editingShiftTarget;
+            if (!empId || !dayKey) return;
+            const type = document.getElementById('shift-type-select').value;
+            state.shifts[empId] = state.shifts[empId] || {};
+            if (type === 'WORK') {
+                const prev = state.shifts[empId][dayKey];
+                state.shifts[empId][dayKey] = (prev && prev.type === 'WORK')
+                    ? prev
+                    : { type: 'WORK', s1Start: '09:00', s1End: '17:00', hasS2: false, breakMin: 45 };
+            } else {
+                state.shifts[empId][dayKey] = { type };
+            }
+            saveCurrentTenantState();
+            closeShiftModal();
+            renderAllManager();
+            showToast('Créneau enregistré !', 'success');
+        }
+
+        // -------------------------------------------------------------------------
+        // MODALE CA PRÉVISIONNEL
+        // -------------------------------------------------------------------------
+        function openForecastModal() {
+            const list = document.getElementById('forecast-inputs-list');
+            if (!list) return;
+            list.innerHTML = DAYS.map(d => `
+                <div>
+                    <label class="font-bold text-slate-700 block mb-1">${d.label} ${d.date} (€)</label>
+                    <input type="number" id="fc-${d.key}" value="${state.forecasts?.[d.key] || 0}" min="0" step="50" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-semibold">
+                </div>
+            `).join('');
+            const m = document.getElementById('forecast-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeForecastModal() {
+            const m = document.getElementById('forecast-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function saveForecastModal() {
+            state.forecasts = state.forecasts || {};
+            DAYS.forEach(d => {
+                const el = document.getElementById('fc-' + d.key);
+                if (el) state.forecasts[d.key] = Math.max(0, parseFloat(el.value) || 0);
+            });
+            saveCurrentTenantState();
+            closeForecastModal();
+            renderKPIs();
+            showToast('CA prévisionnel mis à jour !', 'success');
+        }
+
+        // -------------------------------------------------------------------------
+        // MODALE GESTION DE L'ÉQUIPE (CRUD COMPLET : AJOUT / MODIF / SUPPRIMER)
+        // -------------------------------------------------------------------------
+        function openTeamModal() {
+            resetEmployeeForm();
+            renderTeamMembersList();
+            const m = document.getElementById('team-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeTeamModal() {
+            const m = document.getElementById('team-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function resetEmployeeForm() {
+            document.getElementById('emp-edit-id').value = '';
+            document.getElementById('emp-name-input').value = '';
+            document.getElementById('emp-email-input').value = '';
+            document.getElementById('emp-phone-input').value = '';
+            document.getElementById('emp-role-input').value = '';
+            document.getElementById('emp-pole-input').value = 'Équipe Principale';
+            document.getElementById('emp-contract-input').value = '35';
+            document.getElementById('emp-access-role-input').value = 'employe';
+            document.getElementById('emp-pin-input').value = String(Math.floor(1000 + Math.random() * 9000));
+            document.getElementById('emp-rate-input').value = '19.50';
+            document.getElementById('emp-rcr-input').value = '0';
+            document.getElementById('emp-cp-input').value = '0';
+            document.getElementById('emp-form-title').textContent = '+ Ajouter un salarié';
+            document.getElementById('emp-form-reset-btn').classList.add('hidden');
+        }
+
+        function editEmployee(empId) {
+            const emp = state.employees.find(e => e.id === empId);
+            if (!emp) return;
+            document.getElementById('emp-edit-id').value = emp.id;
+            document.getElementById('emp-name-input').value = emp.name || '';
+            document.getElementById('emp-email-input').value = emp.email || '';
+            document.getElementById('emp-phone-input').value = emp.phone || '';
+            document.getElementById('emp-role-input').value = emp.role || '';
+            document.getElementById('emp-pole-input').value = emp.pole || '';
+            document.getElementById('emp-contract-input').value = emp.contractHours || 35;
+            document.getElementById('emp-access-role-input').value = emp.accessRole || 'employe';
+            document.getElementById('emp-pin-input').value = emp.pin || '1234';
+            document.getElementById('emp-rate-input').value = emp.loadedHourlyRate || 19.5;
+            document.getElementById('emp-rcr-input').value = ((emp.rcrMinutes || 0) / 60).toFixed(1);
+            document.getElementById('emp-cp-input').value = emp.cpDays || 0;
+            document.getElementById('emp-form-title').textContent = `Modifier : ${emp.name}`;
+            document.getElementById('emp-form-reset-btn').classList.remove('hidden');
+        }
+
+        function saveEmployeeForm(e) {
+            e.preventDefault();
+            const editId = document.getElementById('emp-edit-id').value.trim();
+            const name = document.getElementById('emp-name-input').value.trim();
+            if (!name) return;
+
+            const initials = name.split(/\s+/).map(p => p[0]).join('').toUpperCase().slice(0, 2) || '??';
+            const empData = {
+                name,
+                initials,
+                email: document.getElementById('emp-email-input').value.trim(),
+                phone: document.getElementById('emp-phone-input').value.trim(),
+                role: document.getElementById('emp-role-input').value.trim(),
+                pole: document.getElementById('emp-pole-input').value.trim() || 'Équipe Principale',
+                contractHours: parseFloat(document.getElementById('emp-contract-input').value) || 35,
+                accessRole: document.getElementById('emp-access-role-input').value || 'employe',
+                pin: document.getElementById('emp-pin-input').value.trim(),
+                loadedHourlyRate: parseFloat(document.getElementById('emp-rate-input').value) || 19.5,
+                rcrMinutes: Math.round((parseFloat(document.getElementById('emp-rcr-input').value) || 0) * 60),
+                cpDays: parseFloat(document.getElementById('emp-cp-input').value) || 0
+            };
+
+            if (editId) {
+                const idx = state.employees.findIndex(x => x.id === editId);
+                if (idx !== -1) {
+                    state.employees[idx] = { ...state.employees[idx], ...empData };
+                    showToast(`${name} mis à jour !`, 'success');
+                }
+            } else {
+                const newId = 'emp_' + Date.now();
+                state.employees.push({
+                    id: newId,
+                    matricule: 'EMP-' + String(state.employees.length + 1).padStart(3, '0'),
+                    ...empData,
+                    signatureStatus: 'pending',
+                    signatureData: null,
+                    signedAt: null,
+                    signatureHash: null
+                });
+                state.shifts[newId] = {};
+                DAYS.forEach(d => { state.shifts[newId][d.key] = { type: 'RH' }; });
+                showToast(`${name} ajouté à l'équipe !`, 'success');
+            }
+
+            saveCurrentTenantState();
+            resetEmployeeForm();
+            renderTeamMembersList();
+            initMobileSelector();
+            renderAllManager();
+        }
+
+        function deleteEmployee(empId) {
+            const emp = state.employees.find(e => e.id === empId);
+            if (!emp) return;
+            state.employees = state.employees.filter(e => e.id !== empId);
+            delete state.shifts[empId];
+            saveCurrentTenantState();
+            renderTeamMembersList();
+            initMobileSelector();
+            renderAllManager();
+            showToast(`${emp.name} retiré de l'équipe.`, 'info');
+        }
+
+        function renderTeamMembersList() {
+            const list = document.getElementById('team-members-list');
+            const countLbl = document.getElementById('team-count-label');
+            if (!list) return;
+            if (countLbl) countLbl.textContent = String(state.employees.length);
+
+            if (state.employees.length === 0) {
+                list.innerHTML = `<div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-slate-500 text-center">Aucun salarié enregistré.</div>`;
+                return;
+            }
+            list.innerHTML = state.employees.map(emp => `
+                <div class="p-3 rounded-2xl bg-white border border-slate-200 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-9 h-9 rounded-xl bg-slate-900 text-white font-bold text-xs flex items-center justify-center shrink-0">${emp.initials}</div>
+                        <div class="min-w-0">
+                            <div class="font-bold text-slate-900 truncate">${emp.name} <span class="text-[10px] font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-600 ml-1">PIN ${emp.pin}</span></div>
+                            <div class="text-[11px] text-slate-500 truncate">${emp.role} • ${emp.pole} • ${emp.contractHours}h • ${emp.loadedHourlyRate} €/h</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="editEmployee('${emp.id}')" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-[11px]">Modifier</button>
+                        <button type="button" onclick="deleteEmployee('${emp.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px]">Supprimer</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // -------------------------------------------------------------------------
+        // MODALE DIFFUSION / PARTAGE PLANNING
+        // -------------------------------------------------------------------------
+        function openSharePlanningModal() {
+            const list = document.getElementById('share-employees-list');
+            if (!list) return;
+            list.innerHTML = state.employees.map(emp => {
+                let mins = 0;
+                const summary = DAYS.map(d => {
+                    const sh = state.shifts[emp.id]?.[d.key] || { type: 'RH' };
+                    mins += calcDayWorkedMinutes(sh);
+                    return sh.type === 'WORK'
+                        ? `${d.label}: ${sh.s1Start}-${sh.s1End}${sh.hasS2 ? '/' + sh.s2Start + '-' + sh.s2End : ''}`
+                        : `${d.label}: ${sh.type}`;
+                }).join('\n');
+                const mailBody = encodeURIComponent(`Bonjour ${emp.name},\nVoici votre planning Semaine ${51 + (state.weekOffset || 0)} (${formatMinutes(mins)}):\n\n${summary}`);
+                const mailHref = `mailto:${encodeURIComponent(emp.email || '')}?subject=${encodeURIComponent('Planning Semaine ' + (51 + (state.weekOffset || 0)))}&body=${mailBody}`;
+                return `
+                    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <div class="font-bold text-slate-900">${emp.name} <span class="text-indigo-600">(${formatMinutes(mins)})</span></div>
+                            <div class="text-[11px] text-slate-500">${emp.email || 'Aucun email'} • ${emp.phone || 'Aucun téléphone'}</div>
+                        </div>
+                        <a href="${mailHref}" class="px-3 py-1.5 rounded-xl bg-white hover:bg-indigo-50 border border-slate-300 text-slate-800 font-bold">✉️ Envoyer par Email</a>
+                    </div>
+                `;
+            }).join('');
+            const m = document.getElementById('share-planning-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeSharePlanningModal() {
+            const m = document.getElementById('share-planning-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function copyAppLinkForTeam() {
+            const ta = document.createElement('textarea');
+            ta.value = window.location.origin + window.location.pathname;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+            showToast('Lien du site copié !', 'success');
+        }
+
+        function sendBulkEmailPlanning() {
+            const emails = state.employees.map(e => e.email).filter(Boolean).join(',');
+            const url = `mailto:${encodeURIComponent(emails)}?subject=${encodeURIComponent('Votre planning ProPlan est disponible')}&body=${encodeURIComponent('Bonjour à tous,\nLe planning de la semaine est publié sur ProPlan.')}`;
+            window.location.href = url;
+        }
+
+        // -------------------------------------------------------------------------
+        // MODALE FEUILLE D'ÉMARGEMENT PDF
+        // -------------------------------------------------------------------------
+        function openEmargementModal() {
+            const sel = document.getElementById('emargement-emp-select');
+            if (sel) {
+                sel.innerHTML = `<option value="ALL">Toute l'équipe</option>` +
+                    state.employees.map(e => `<option value="${e.id}">${e.name}</option>`).join('');
+            }
+            renderEmargementPreview();
+            const m = document.getElementById('emargement-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeEmargementModal() {
+            const m = document.getElementById('emargement-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function renderEmargementPreview() {
+            const area = document.getElementById('emargement-printable-area');
+            const selVal = document.getElementById('emargement-emp-select')?.value || 'ALL';
+            if (!area) return;
+            const emps = selVal === 'ALL' ? state.employees : state.employees.filter(e => e.id === selVal);
+            area.innerHTML = `
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 space-y-4">
+                    <div class="flex items-center justify-between border-b pb-3">
+                        <div>
+                            <h2 class="font-display font-bold text-lg text-slate-900">${state.companyName || 'ProPlan'} — Feuille d'Émargement</h2>
+                            <p class="text-xs text-slate-500">Semaine ${51 + (state.weekOffset || 0)}</p>
+                        </div>
+                    </div>
+                    <table class="w-full text-xs border-collapse border border-slate-300">
+                        <thead class="bg-slate-100">
+                            <tr>
+                                <th class="border border-slate-300 p-2 text-left">Salarié</th>
+                                ${DAYS.map(d => `<th class="border border-slate-300 p-2 text-center">${d.label} ${d.date}</th>`).join('')}
+                                <th class="border border-slate-300 p-2 text-center">Total</th>
+                                <th class="border border-slate-300 p-2 text-center">Signature</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${emps.map(emp => {
+                                let t = 0;
+                                return `<tr>
+                                    <td class="border border-slate-300 p-2 font-bold">${emp.name}</td>
+                                    ${DAYS.map(d => {
+                                        const sh = state.shifts[emp.id]?.[d.key] || { type: 'RH' };
+                                        const m = calcDayWorkedMinutes(sh);
+                                        t += m;
+                                        return `<td class="border border-slate-300 p-2 text-center">${sh.type === 'WORK' ? formatMinutes(m) : sh.type}</td>`;
+                                    }).join('')}
+                                    <td class="border border-slate-300 p-2 text-center font-bold">${formatMinutes(t)}</td>
+                                    <td class="border border-slate-300 p-2 text-center">${emp.signatureStatus === 'signed' ? `<img src="${emp.signatureData}" class="h-8 mx-auto">` : '________________'}</td>
+                                </tr>`;
+                            }).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
         }
 
         function closeShiftModal() {
