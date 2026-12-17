@@ -110,15 +110,12 @@
                                 <path d="M10 3.5V8.5M22 3.5V8.5M4 12.5H28" stroke="url(#proplan-grad-auth)" stroke-width="2.5" stroke-linecap="round"/>
                                 <path d="M11 19.5L14.5 23L21.5 16" stroke="#34d399" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
-                <button onclick="closeAccountSettingsModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 text-lg leading-none">×</button>
-            </div>
-                <button onclick="closeTeamModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-200 text-lg leading-none">×</button>
-            </div>
+                        </div>
+                    </div>
                     <div>
                         <span class="font-display font-extrabold text-2xl text-white tracking-tight block leading-none">Pro<span class="text-indigo-400">Plan</span></span>
                         <span class="text-[11px] font-medium text-slate-400 mt-1 block">Planning, Pointeuse &amp; Pilotage</span>
-                <button onclick="closeSharePlanningModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-200 text-lg leading-none">×</button>
-            </div>
+                    </div>
                 </div>
                 <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">Cloud SaaS</span>
             </div>
@@ -256,7 +253,7 @@
                             <span class="block text-xs font-bold text-white group-hover:text-amber-200">Borne Pointeuse</span>
                             <span class="block text-[10px] text-slate-400">Tablette Kiosque</span>
                         </div>
-                    <button onclick="closeEmargementModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-200 text-lg leading-none">×</button>
+                    </button>
                 </div>
             </div>
         </div>
@@ -331,10 +328,8 @@
                                 <path d="M10 3.5V8.5M22 3.5V8.5M4 12.5H28" stroke="url(#proplan-grad-hdr)" stroke-width="2.5" stroke-linecap="round"/>
                                 <path d="M11 19.5L14.5 23L21.5 16" stroke="#34d399" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
-                <button onclick="closeCertProofModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 text-lg leading-none">×</button>
-            </div>
-                <button onclick="closeShiftModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 text-lg leading-none">×</button>
-            </div>
+                        </div>
+                    </div>
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="font-display font-extrabold text-lg tracking-tight">Pro<span class="text-indigo-400">Plan</span></span>
@@ -343,354 +338,11 @@
                             <span id="header-plan-btn" class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
                                 100% Gratuit • Illimité
                             </span>
-                <button onclick="closeForecastModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 text-lg leading-none">×</button>
-            </div>
+                        </div>
                         <div class="flex items-center gap-2 text-[11px] text-slate-400">
                             <span id="header-user-email">admin@proplan.fr</span>
                             <span>•</span>
                             <span class="inline-flex items-center gap-1"><span id="header-sync-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span><span id="header-sync-text">Synchronisé</span></span>
-                <button onclick="closeSignatureModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 text-lg leading-none">×</button>
-            </div>
-                <button onclick="closeMobileActionModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 text-lg leading-none">×</button>
-            </div>
-                </div>
-
-                <!-- Onglets de bascule (Admin / Master uniquement) -->
-                <nav id="admin-nav-tabs" class="hidden items-center gap-1.5 bg-white/5 p-1 rounded-2xl border border-white/10">
-                    <button id="tab-manager" onclick="switchView('manager')" class="px-3.5 py-1.5 rounded-xl text-xs transition flex items-center gap-2">
-                        <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i>
-                        <span>Manager & Planning</span>
-                    </button>
-                    <button id="tab-kiosk" onclick="switchView('kiosk')" class="px-3.5 py-1.5 rounded-xl text-xs transition flex items-center gap-2">
-                        <i data-lucide="tablet" class="w-3.5 h-3.5"></i>
-                        <span>Borne Pointeuse</span>
-                    </button>
-                    <button id="tab-mobile" onclick="switchView('mobile')" class="px-3.5 py-1.5 rounded-xl text-xs transition flex items-center gap-2">
-                        <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
-                        <span>App Salarié</span>
-                    </button>
-                </nav>
-
-                <div class="flex items-center gap-2">
-                    <button onclick="openAccountSettingsModal()" title="Réglages du compte client" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 border border-white/15 text-xs font-bold flex items-center gap-1.5 transition">
-                        <i data-lucide="settings" class="w-3.5 h-3.5 text-indigo-300"></i>
-                        <span class="hidden md:inline">Réglages compte</span>
-                    </button>
-                    <button onclick="copyKioskDirectLink()" title="Copier le lien direct de la tablette pointeuse" class="px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/30 text-xs font-bold flex items-center gap-1.5 transition">
-                        <i data-lucide="tablet" class="w-3.5 h-3.5"></i>
-                        <span class="hidden lg:inline">Lien Pointeuse</span>
-                    </button>
-                    <button onclick="logout()" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs font-bold flex items-center gap-1.5 transition">
-                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
-                        <span class="hidden sm:inline">Déconnexion</span>
-                    </button>
-                </div>
-            </div>
-        </header>
-
-        <!-- ================================================================= -->
-        <!-- VUE 1 : ESPACE MANAGER / GÉRANT                                   -->
-        <!-- ================================================================= -->
-        <main id="view-manager" class="flex-1 max-w-[1600px] w-full mx-auto p-4 sm:p-6 space-y-6">
-            <!-- Cartes KPI Executive (Réservées exclusivement au Gérant) -->
-            <div id="gerant-kpi-section" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="premium-card rounded-3xl p-5 border border-slate-200/80">
-                    <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-2">
-                        <span>Masse Salariale Chargée</span>
-                        <span class="p-2 rounded-xl bg-indigo-50 text-indigo-600"><i data-lucide="euro" class="w-4 h-4"></i></span>
-                    </div>
-                    <div class="flex items-baseline gap-2">
-                        <span id="kpi-payroll" class="font-display text-3xl font-extrabold text-slate-900">0 €</span>
-                        <span id="kpi-hours" class="text-xs font-semibold text-slate-500">• 0h00</span>
-                    </div>
-                    <div class="mt-2 text-[11px] text-slate-500">Coût moyen chargé : <b id="kpi-avg-cost" class="text-slate-700">0.00 €/h</b></div>
-                </div>
-
-                <div class="premium-card rounded-3xl p-5 border border-slate-200/80">
-                    <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-2">
-                        <span>Ratio Masse Salariale / CA</span>
-                        <span id="kpi-ratio-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Optimal</span>
-                    </div>
-                    <div class="flex items-baseline justify-between">
-                        <span id="kpi-ratio" class="font-display text-3xl font-extrabold text-emerald-600">0.0 %</span>
-                        <button onclick="openForecastModal()" class="text-[11px] font-bold text-indigo-600 hover:underline">Modifier CA </button>
-                    </div>
-                    <div class="w-full h-2 bg-slate-100 rounded-full mt-3 overflow-hidden">
-                        <div id="kpi-ratio-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 60%"></div>
-                    </div>
-                </div>
-
-                <div class="premium-card rounded-3xl p-5 border border-slate-200/80">
-                    <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-2">
-                        <span>CA Prévisionnel & Productivité</span>
-                        <span class="p-2 rounded-xl bg-violet-50 text-violet-600"><i data-lucide="trending-up" class="w-4 h-4"></i></span>
-                    </div>
-                    <div class="font-display text-3xl font-extrabold text-slate-900" id="kpi-revenue">0 €</div>
-                    <div class="mt-2 text-[11px] text-slate-500">Productivité horaire : <b id="kpi-productivity" class="text-slate-700">0 €/h</b></div>
-                </div>
-
-                <div class="premium-card rounded-3xl p-5 border border-slate-200/80">
-                    <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-2">
-                        <span>Conformité & Signatures</span>
-                        <span class="p-2 rounded-xl bg-emerald-50 text-emerald-600"><i data-lucide="shield-check" class="w-4 h-4"></i></span>
-                    </div>
-                    <div class="flex items-center justify-between mt-1">
-                        <div>
-                            <div id="kpi-signatures-count" class="font-display text-xl font-extrabold text-slate-900">0 / 4 signés</div>
-                            <div id="kpi-alerts-count" class="text-xs font-bold text-rose-600 mt-0.5">0 alerte</div>
-                        </div>
-                        <button onclick="openEmargementModal()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">Émargement</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Barre d'outils Planning -->
-            <div class="premium-card rounded-3xl p-4 border border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
-                <div class="flex flex-wrap items-center gap-2.5">
-                    <!-- Sélecteur Vue Semaine / Mois -->
-                    <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-2xl text-xs">
-                        <button id="btn-period-week" onclick="setPlanningPeriod('week')" class="px-3 py-1.5 rounded-xl font-bold bg-white text-slate-900 shadow-sm transition">Semaine</button>
-                        <button id="btn-period-month" onclick="setPlanningPeriod('month')" class="px-3 py-1.5 rounded-xl font-medium text-slate-600 hover:text-slate-900 transition">Mois (Déc.)</button>
-                    </div>
-
-                    <div id="week-nav-controls" class="flex items-center gap-1 bg-slate-100 p-1 rounded-2xl">
-                        <button onclick="changeWeek(-1)" class="p-2 rounded-xl hover:bg-white text-slate-600 transition"></button>
-                        <span id="week-label" class="px-3 text-xs font-display font-bold text-slate-900">Semaine 51 • Planning Équipe</span>
-                        <button onclick="changeWeek(1)" class="p-2 rounded-xl hover:bg-white text-slate-600 transition"></button>
-                    </div>
-                    <span id="planning-status-badge" class="inline-flex items-center gap-1 text-[11px] font-bold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full">Brouillon en cours</span>
-                </div>
-
-                <!-- Filtres Services / Équipes (Dynamiques selon l'entreprise) -->
-                <div id="pole-filters-container" class="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-2xl text-xs">
-                    <button onclick="filterPole('ALL')" data-pole="ALL" class="pole-filter px-3.5 py-2 rounded-xl font-bold bg-white text-slate-900 shadow-sm transition">Tous les services</button>
-                </div>
-
-                <!-- Actions Export & Publication -->
-                <div class="flex flex-wrap items-center gap-2 text-xs">
-                    <button id="btn-edit-ca" onclick="openForecastModal()" class="px-3.5 py-2.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 font-bold flex items-center gap-1.5 transition">
-                        <i data-lucide="trending-up" class="w-4 h-4 text-emerald-600"></i>
-                        <span>CA Prévisionnel</span>
-                    </button>
-                    <button id="btn-manage-team" onclick="openTeamModal()" class="px-3.5 py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold flex items-center gap-1.5 transition shadow-sm">
-                        <i data-lucide="users" class="w-4 h-4 text-indigo-400"></i>
-                        <span>Gérer l'Équipe</span>
-                    </button>
-                    <button id="btn-export-csv" onclick="exportPayrollCSV()" class="px-3.5 py-2.5 rounded-2xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-bold flex items-center gap-1.5 transition">
-                        <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-600"></i>
-                        <span>Export CSV Paie</span>
-                    </button>
-                    <button onclick="openEmargementModal()" class="px-3.5 py-2.5 rounded-2xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-bold flex items-center gap-1.5 transition">
-                        <i data-lucide="printer" class="w-4 h-4 text-indigo-600"></i>
-                        <span>Émargement PDF</span>
-                    </button>
-                    <button onclick="publishPlanning()" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold shadow-md shadow-indigo-600/20 flex items-center gap-1.5 transition">
-                        <i data-lucide="send" class="w-3.5 h-3.5"></i>
-                        <span>Publier Planning</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Grille Principale + Panneau Latéral Droit -->
-            <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-                <!-- Grille Planning -->
-                <div class="xl:col-span-9 premium-card rounded-3xl border border-slate-200/80 overflow-hidden">
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse text-xs">
-                            <thead>
-                                <tr id="schedule-thead" class="bg-slate-50 border-b border-slate-200/80"></tr>
-                            </thead>
-                            <tbody id="schedule-tbody" class="divide-y divide-slate-200/70 bg-white"></tbody>
-                            <tfoot id="schedule-tfoot" class="bg-slate-100/90 border-t-2 border-slate-300 font-bold"></tfoot>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- Panneau Latéral : Signatures, Alertes & Validations -->
-                <div class="xl:col-span-3 space-y-5">
-                    <!-- Signatures Hebdo -->
-                    <div class="premium-card rounded-3xl p-5 border border-slate-200/80 space-y-3">
-                        <div class="flex items-center justify-between">
-                            <h3 class="font-display font-bold text-sm text-slate-900 flex items-center gap-2">
-                                <i data-lucide="pen-tool" class="w-4 h-4 text-indigo-600"></i>
-                                <span>Signatures Hebdo (SHA-256)</span>
-                            </h3>
-                            <span id="panel-sig-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800">0/4</span>
-                        </div>
-                        <div id="weekly-signatures-list" class="space-y-2 text-xs"></div>
-                    </div>
-
-                    <!-- Alertes Légales Code du Travail -->
-                    <div class="premium-card rounded-3xl p-5 border border-slate-200/80 space-y-3">
-                        <div class="flex items-center justify-between">
-                            <h3 class="font-display font-bold text-sm text-slate-900 flex items-center gap-2">
-                                <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-600"></i>
-                                <span>Alertes Temps de Travail</span>
-                            </h3>
-                            <span id="panel-alert-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800">0</span>
-                        </div>
-                        <div id="legal-alerts-list" class="space-y-2 text-xs"></div>
-                    </div>
-
-                    <!-- Validations Écarts & Échanges -->
-                    <div class="premium-card rounded-3xl p-5 border border-slate-200/80 space-y-3">
-                        <div class="flex items-center justify-between">
-                            <h3 class="font-display font-bold text-sm text-slate-900 flex items-center gap-2">
-                                <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-600"></i>
-                                <span>Validations en attente</span>
-                            </h3>
-                            <span id="pending-requests-count" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">0</span>
-                        </div>
-                        <div id="requests-list" class="space-y-2.5"></div>
-                    </div>
-                </div>
-            </div>
-        </main>
-
-        <!-- ================================================================= -->
-        <!-- VUE 2 : BORNE POINTEUSE KIOSQUE (TABLETTE DÉDIÉE)                 -->
-        <!-- ================================================================= -->
-        <section id="view-kiosk" class="hidden flex-1 bg-slate-950 text-white py-8 px-4 sm:px-6 flex items-center justify-center">
-            <div class="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <!-- Colonne Gauche : Horloge & Derniers Pointages -->
-                <div class="lg:col-span-5 space-y-4">
-                    <div class="p-6 rounded-3xl bg-white/[0.04] border border-white/10 space-y-3">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="text-xs font-bold uppercase tracking-widest text-indigo-400">Borne Pointeuse Kiosque</span>
-                            <span id="kiosk-space-badge" class="px-2.5 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 font-bold text-[10px]">Espace</span>
-                        </div>
-                        <div id="kiosk-clock" class="font-display text-5xl font-extrabold text-white mt-2 tracking-tight">12:00:00</div>
-                        <div id="kiosk-date" class="text-sm text-slate-400 mt-1 capitalize">Mardi 15 Décembre 2026</div>
-
-                        <!-- Encart Lien Direct Tablette Pointeuse propre à cet espace -->
-                        <div class="pt-3 mt-3 border-t border-white/10 flex items-center justify-between gap-2.5 text-xs">
-                            <div class="min-w-0 flex-1">
-                                <span class="font-bold text-amber-300 block text-[11px]"> Lien direct de cette borne (propre à cet espace)</span>
-                                <code id="kiosk-direct-url-display" class="text-[10px] text-amber-100/80 font-mono truncate block mt-0.5">?mode=pointeuse</code>
-                            </div>
-                            <button type="button" onclick="copyKioskDirectLink()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-[11px] transition shrink-0 shadow-sm">
-                                Copier
-                            </button>
-                        </div>
-                    </div>
-                    <div class="p-5 rounded-3xl bg-white/[0.04] border border-white/10 space-y-3">
-                        <h3 class="font-display font-bold text-sm text-slate-200">Derniers pointages enregistrés</h3>
-                        <div id="kiosk-feed-list" class="space-y-2"></div>
-                    </div>
-                </div>
-
-                <!-- Colonne Droite : Pavé PIN / Actions Salarié -->
-                <div class="lg:col-span-7 bg-slate-900/90 border border-white/15 rounded-[32px] p-6 sm:p-8 shadow-2xl">
-                    <!-- Écran saisie PIN -->
-                    <div id="kiosk-pin-screen" class="space-y-6 text-center">
-                        <div>
-                            <h2 class="font-display text-xl font-bold text-white">Saisissez votre code PIN personnel</h2>
-                            <p class="text-xs text-slate-400 mt-1">Démo : <button onclick="quickPin('1234')" class="text-indigo-400 underline">1234 (Lucas)</button> • <button onclick="quickPin('5678')" class="text-indigo-400 underline">5678 (Thomas)</button> • <button onclick="quickPin('4321')" class="text-indigo-400 underline">4321 (Inès)</button></p>
-                        </div>
-
-                        <div class="flex justify-center gap-4 my-4">
-                            <span class="pin-dot w-4 h-4 rounded-full border-2 border-slate-600 transition-all"></span>
-                            <span class="pin-dot w-4 h-4 rounded-full border-2 border-slate-600 transition-all"></span>
-                            <span class="pin-dot w-4 h-4 rounded-full border-2 border-slate-600 transition-all"></span>
-                            <span class="pin-dot w-4 h-4 rounded-full border-2 border-slate-600 transition-all"></span>
-                        </div>
-                        <p id="kiosk-pin-error" class="text-xs text-rose-400 font-bold h-4"></p>
-
-                        <div class="grid grid-cols-3 gap-3 max-w-xs mx-auto">
-                            <button onclick="kioskPress('1')" class="h-16 rounded-2xl bg-white/5 hover:bg-indigo-600/30 border border-white/10 font-display text-2xl font-bold transition">1</button>
-                            <button onclick="kioskPress('2')" class="h-16 rounded-2xl bg-white/5 hover:bg-indigo-600/30 border border-white/10 font-display text-2xl font-bold transition">2</button>
-                            <button onclick="kioskPress('3')" class="h-16 rounded-2xl bg-white/5 hover:bg-indigo-600/30 border border-white/10 font-display text-2xl font-bold transition">3</button>
-                            <button onclick="kioskPress('4')" class="h-16 rounded-2xl bg-white/5 hover:bg-indigo-600/30 border border-white/10 font-display text-2xl font-bold transition">4</button>
-                            <button onclick="kioskPress('5')" class="h-16 rounded-2xl bg-white/5 hover:bg-indigo-600/30 border border-white/10 font-display text-2xl font-bold transition">5</button>
-                            <button onclick="kioskPress('6')" class="h-16 rounded-2xl bg-white/5 hover:bg-indigo-600/30 border border-white/10 font-display text-2xl font-bold transition">6</button>
-                            <button onclick="kioskPress('7')" class="h-16 rounded-2xl bg-white/5 hover:bg-indigo-600/30 border border-white/10 font-display text-2xl font-bold transition">7</button>
-                            <button onclick="kioskPress('8')" class="h-16 rounded-2xl bg-white/5 hover:bg-indigo-600/30 border border-white/10 font-display text-2xl font-bold transition">8</button>
-                            <button onclick="kioskPress('9')" class="h-16 rounded-2xl bg-white/5 hover:bg-indigo-600/30 border border-white/10 font-display text-2xl font-bold transition">9</button>
-                            <button onclick="kioskClear()" class="h-16 rounded-2xl bg-rose-500/15 hover:bg-rose-500/30 border border-rose-500/30 text-rose-300 text-xs font-bold transition">Effacer</button>
-                            <button onclick="kioskPress('0')" class="h-16 rounded-2xl bg-white/5 hover:bg-indigo-600/30 border border-white/10 font-display text-2xl font-bold transition">0</button>
-                            <button onclick="kioskValidatePin()" class="h-16 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">OK</button>
-                        </div>
-                    </div>
-
-                    <!-- Écran Actions Salarié identifié -->
-                    <div id="kiosk-employee-screen" class="hidden space-y-6">
-                        <div class="flex items-center justify-between border-b border-white/10 pb-4">
-                            <div class="flex items-center gap-3">
-                                <div id="kiosk-emp-avatar" class="w-12 h-12 rounded-2xl bg-indigo-600 flex items-center justify-center font-bold text-base">LM</div>
-                                <div>
-                                    <h3 id="kiosk-emp-name" class="font-display font-bold text-lg text-white">Lucas Martin</h3>
-                                    <p id="kiosk-emp-role" class="text-xs text-slate-400">Chef de Rang • Salle</p>
-                                </div>
-                            </div>
-                            <button onclick="kioskLogout()" class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-semibold">Annuler</button>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-3">
-                            <button onclick="recordPunch('Arrivée / Prise de poste', 'emerald')" class="p-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-left space-y-1 transition">
-                                <span class="font-display font-bold text-base block">Arrivée</span>
-                                <span class="text-xs text-emerald-100">Début de service</span>
-                            </button>
-                            <button onclick="recordPunch('Début de pause / coupure', 'amber')" class="p-4 rounded-2xl bg-amber-600 hover:bg-amber-500 text-left space-y-1 transition">
-                                <span class="font-display font-bold text-base block">Début Pause</span>
-                                <span class="text-xs text-amber-100">Coupure ou repas</span>
-                            </button>
-                            <button onclick="recordPunch('Fin de pause / Reprise', 'sky')" class="p-4 rounded-2xl bg-sky-600 hover:bg-sky-500 text-left space-y-1 transition">
-                                <span class="font-display font-bold text-base block">Fin Pause</span>
-                                <span class="text-xs text-sky-100">Reprise de poste</span>
-                            </button>
-                            <button onclick="recordPunch('Départ / Fin de journée', 'rose')" class="p-4 rounded-2xl bg-rose-600 hover:bg-rose-500 text-left space-y-1 transition">
-                                <span class="font-display font-bold text-base block">Départ</span>
-                                <span class="text-xs text-rose-100">Fin de service</span>
-                            </button>
-                        </div>
-
-                        <button onclick="openKioskSignatureModal()" class="w-full py-3.5 rounded-2xl bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-400/40 text-indigo-200 font-bold text-xs flex items-center justify-center gap-2 transition">
-                            <i data-lucide="pen-tool" class="w-4 h-4"></i>
-                            <span>Signer mon relevé d'heures de la semaine</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================================================================= -->
-        <!-- VUE 3 : APPLICATION MOBILE SALARIÉ (CHÂSSIS SMARTPHONE)           -->
-        <!-- ================================================================= -->
-        <section id="view-mobile" class="hidden flex-1 py-6 px-4 flex flex-col items-center justify-center gap-4">
-            <!-- Sélecteur de profil (visible pour Admin / Master) -->
-            <div id="mobile-emp-selector-box" class="bg-white px-4 py-2.5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3 text-xs">
-                <span class="font-bold text-slate-700">Aperçu profil salarié :</span>
-                <select id="mobile-emp-select" onchange="renderMobileApp()" class="rounded-xl border border-slate-300 px-3 py-1.5 font-semibold text-slate-800"></select>
-            </div>
-
-            <!-- Châssis Smartphone -->
-            <div class="phone-frame w-full max-w-[390px] bg-slate-50 rounded-[44px] overflow-hidden flex flex-col h-[720px] relative">
-                <!-- En-tête Mobile -->
-                <div class="bg-slate-900 text-white pt-6 pb-5 px-5 space-y-4">
-                    <div class="flex items-center justify-between">
-                        <div class="flex items-center gap-3">
-                            <div id="mob-emp-avatar" class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-500 to-violet-500 flex items-center justify-center font-bold text-xs">IK</div>
-                            <div>
-                                <h3 id="mob-emp-name" class="font-display font-bold text-sm">Inès Khelifi</h3>
-                                <p id="mob-emp-badge" class="text-[11px] text-slate-400">Cuisine • Contrat 39h</p>
-                            </div>
-                        </div>
-                        <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-white/10 text-indigo-300">Sem. 51</span>
-                    </div>
-
-                    <!-- Compteurs Salarié -->
-                    <div class="grid grid-cols-3 gap-2 text-center">
-                        <div class="bg-white/5 rounded-2xl p-2.5 border border-white/10">
-                            <span class="text-[10px] text-slate-400 block">Planifié</span>
-                            <span id="mob-hours" class="font-display font-bold text-sm text-white">39h00</span>
-                        </div>
-                        <div class="bg-white/5 rounded-2xl p-2.5 border border-white/10">
-                            <span class="text-[10px] text-slate-400 block">Récup (RCR)</span>
-                            <span id="mob-rcr" class="font-display font-bold text-sm text-emerald-400">+4h00</span>
-                        </div>
-                        <div class="bg-white/5 rounded-2xl p-2.5 border border-white/10">
-                            <span class="text-[10px] text-slate-400 block">Solde CP</span>
-                            <span id="mob-cp" class="font-display font-bold text-sm text-amber-300">15.5 j</span>
                         </div>
                     </div>
                 </div>
@@ -702,9 +354,11 @@
                         <div>
                             <span class="font-bold block">Relevé Semaine 51 prêt</span>
                             <span class="text-[11px] text-indigo-100">Vérifier et signer électroniquement</span>
-                        </div>
+                <button onclick="closeAccountSettingsModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 text-lg leading-none">×</button>
+            </div>
                         <span class="px-2.5 py-1 rounded-xl bg-white/20 font-bold">Signer </span>
-                    </div>
+                <button onclick="closeSharePlanningModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-200 text-lg leading-none">×</button>
+            </div>
 
                     <div class="grid grid-cols-2 gap-2">
                         <button onclick="openMobileActionModal('swap')" class="py-2.5 px-3 rounded-2xl bg-white border border-slate-200 text-xs font-bold text-slate-800 hover:bg-slate-50 transition"> Échanger un shift</button>
@@ -772,7 +426,7 @@
                         <span id="mob-nav-sign-dot" class="w-2 h-2 rounded-full bg-rose-500 absolute -top-0.5 right-2"></span>
                         <i data-lucide="pen-tool" class="w-4 h-4"></i>
                         <span>Signer sem.</span>
-                    </button>
+                    <button onclick="closeEmargementModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-200 text-lg leading-none">×</button>
                 </div>
             </div>
         </section>
@@ -787,8 +441,9 @@
                 <div>
                     <h3 class="font-display font-bold text-base text-slate-900">Réglages du Compte Client</h3>
                     <p class="text-[11px] text-slate-500">Informations de votre établissement et gestion de votre compte.</p>
-                </div>
-                <button onclick="closeAccountSettingsModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100"></button>
+                <button onclick="closeCertProofModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 text-lg leading-none">×</button>
+            </div>
+                <button onclick="closeShiftModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 text-lg leading-none">×</button>
             </div>
 
             <!-- Informations du compte actif -->
@@ -796,15 +451,18 @@
                 <div class="flex items-center justify-between">
                     <span class="font-semibold text-slate-500">Établissement / Espace :</span>
                     <span id="acc-settings-company" class="font-bold text-slate-900">—</span>
-                </div>
+                <button onclick="closeForecastModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 text-lg leading-none">×</button>
+            </div>
                 <div class="flex items-center justify-between">
                     <span class="font-semibold text-slate-500">Email connecté :</span>
                     <span id="acc-settings-email" class="font-bold text-slate-900">—</span>
-                </div>
+                <button onclick="closeSignatureModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 text-lg leading-none">×</button>
+            </div>
                 <div class="flex items-center justify-between">
                     <span class="font-semibold text-slate-500">Profil / Rôle :</span>
                     <span id="acc-settings-role" class="font-bold text-indigo-700 uppercase">—</span>
-                </div>
+                <button onclick="closeMobileActionModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 text-lg leading-none">×</button>
+            </div>
             </div>
 
             <!-- Zone dangereuse : Suppression définitive du compte -->
@@ -1044,13 +702,74 @@
                 </div>
                 <div>
                     <label class="font-bold text-slate-700 block mb-1">Statut de la journée</label>
-                    <select id="shift-type-select" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-semibold">
+                    <select id="shift-type-select" onchange="toggleShiftWorkFields()" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-semibold">
                         <option value="WORK">Travaillé (Shift)</option>
                         <option value="RH">Repos Hebdomadaire (RH)</option>
                         <option value="CP">Congés Payés (CP)</option>
                         <option value="RCR">Récupération (RCR)</option>
                         <option value="CFA">Formation / CFA</option>
                     </select>
+                </div>
+
+                <!-- Saisie manuelle des horaires & de la pause -->
+                <div id="shift-work-fields" class="space-y-3 p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                    <div>
+                        <span class="text-[11px] font-bold text-slate-700 block mb-1.5">Service 1 (horaires)</span>
+                        <div class="grid grid-cols-3 gap-2">
+                            <div>
+                                <label class="text-[10px] text-slate-500 block mb-0.5">Début</label>
+                                <input type="time" id="shift-s1-start" value="09:00" oninput="updateShiftModalTotalPreview()" class="w-full rounded-xl border border-slate-300 bg-white px-2 py-2 font-semibold">
+                            </div>
+                            <div>
+                                <label class="text-[10px] text-slate-500 block mb-0.5">Fin</label>
+                                <input type="time" id="shift-s1-end" value="17:00" oninput="updateShiftModalTotalPreview()" class="w-full rounded-xl border border-slate-300 bg-white px-2 py-2 font-semibold">
+                            </div>
+                            <div>
+                                <label class="text-[10px] text-slate-500 block mb-0.5">Pause (min)</label>
+                                <input type="number" id="shift-s1-break-min" value="0" min="0" max="180" step="5" oninput="updateShiftModalTotalPreview()" class="w-full rounded-xl border border-slate-300 bg-white px-2 py-2 font-semibold">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-3 pt-1 border-t border-slate-200/80">
+                        <label class="flex items-center gap-2 font-semibold text-slate-700 cursor-pointer">
+                            <input type="checkbox" id="shift-has-s2" onchange="toggleShiftS2Fields()" class="rounded text-indigo-600">
+                            <span>Ajouter un 2<sup>e</sup> service (coupure)</span>
+                        </label>
+                    </div>
+
+                    <div id="shift-s2-fields" class="hidden">
+                        <div class="grid grid-cols-3 gap-2">
+                            <div>
+                                <label class="text-[10px] text-slate-500 block mb-0.5">Début S2</label>
+                                <input type="time" id="shift-s2-start" value="18:30" oninput="updateShiftModalTotalPreview()" class="w-full rounded-xl border border-slate-300 bg-white px-2 py-2 font-semibold">
+                            </div>
+                            <div>
+                                <label class="text-[10px] text-slate-500 block mb-0.5">Fin S2</label>
+                                <input type="time" id="shift-s2-end" value="22:30" oninput="updateShiftModalTotalPreview()" class="w-full rounded-xl border border-slate-300 bg-white px-2 py-2 font-semibold">
+                            </div>
+                            <div>
+                                <label class="text-[10px] text-slate-500 block mb-0.5">Pause (min)</label>
+                                <input type="number" id="shift-s2-break-min" value="0" min="0" max="180" step="5" oninput="updateShiftModalTotalPreview()" class="w-full rounded-xl border border-slate-300 bg-white px-2 py-2 font-semibold">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2 pt-1 border-t border-slate-200/80">
+                        <div>
+                            <label class="text-[10px] font-bold text-slate-600 block mb-0.5">Pause totale</label>
+                            <div id="shift-break-total-preview" class="w-full rounded-xl bg-amber-50 border border-amber-200 text-amber-800 font-display font-bold text-sm px-2.5 py-2 text-center">0 min</div>
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-bold text-slate-600 block mb-0.5">Total travaillé</label>
+                            <div id="shift-total-preview" class="w-full rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-800 font-display font-extrabold text-sm px-2.5 py-2 text-center">0h00</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="text-[10px] font-bold text-slate-600 block mb-0.5">Note / remarque (optionnel)</label>
+                        <input type="text" id="shift-note-input" placeholder="Ex: Ouverture, inventaire, soirée..." class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5">
+                    </div>
                 </div>
             </div>
             <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
@@ -1151,12 +870,16 @@
 
         function calcDayWorkedMinutes(sh) {
             if (!sh || sh.type !== 'WORK') return 0;
-            let total = Math.max(0, timeToMinutes(sh.s1End) - timeToMinutes(sh.s1Start));
+            const s1Gross = Math.max(0, timeToMinutes(sh.s1End) - timeToMinutes(sh.s1Start));
+            const s1Break = sh.s1BreakMin !== undefined ? (parseInt(sh.s1BreakMin, 10) || 0) : (parseInt(sh.breakMin, 10) || 0);
+            let total = Math.max(0, s1Gross - Math.max(0, s1Break));
+
             if (sh.hasS2 && sh.s2Start && sh.s2End) {
-                total += Math.max(0, timeToMinutes(sh.s2End) - timeToMinutes(sh.s2Start));
+                const s2Gross = Math.max(0, timeToMinutes(sh.s2End) - timeToMinutes(sh.s2Start));
+                const s2Break = parseInt(sh.s2BreakMin || 0, 10) || 0;
+                total += Math.max(0, s2Gross - Math.max(0, s2Break));
             }
-            const brk = parseInt(sh.breakMin || 0, 10);
-            return Math.max(0, total - (isNaN(brk) ? 0 : brk));
+            return Math.max(0, total);
         }
 
         function formatMinutes(totalMin) {
@@ -1553,6 +1276,40 @@
         // -------------------------------------------------------------------------
         // MODALE ÉDITION DE SHIFT
         // -------------------------------------------------------------------------
+        function toggleShiftWorkFields() {
+            const type = document.getElementById('shift-type-select').value;
+            const workBox = document.getElementById('shift-work-fields');
+            if (workBox) workBox.classList.toggle('hidden', type !== 'WORK');
+        }
+
+        function toggleShiftS2Fields() {
+            const hasS2 = document.getElementById('shift-has-s2').checked;
+            const s2Box = document.getElementById('shift-s2-fields');
+            if (s2Box) s2Box.classList.toggle('hidden', !hasS2);
+            updateShiftModalTotalPreview();
+        }
+
+        function updateShiftModalTotalPreview() {
+            const previewEl = document.getElementById('shift-total-preview');
+            const breakTotalEl = document.getElementById('shift-break-total-preview');
+            if (!previewEl) return;
+            const hasS2 = document.getElementById('shift-has-s2').checked;
+            const s1BreakMin = Math.max(0, parseInt(document.getElementById('shift-s1-break-min').value || '0', 10) || 0);
+            const s2BreakMin = hasS2 ? Math.max(0, parseInt(document.getElementById('shift-s2-break-min').value || '0', 10) || 0) : 0;
+            const tempShift = {
+                type: 'WORK',
+                s1Start: document.getElementById('shift-s1-start').value || '00:00',
+                s1End: document.getElementById('shift-s1-end').value || '00:00',
+                s1BreakMin,
+                hasS2,
+                s2Start: document.getElementById('shift-s2-start').value || '00:00',
+                s2End: document.getElementById('shift-s2-end').value || '00:00',
+                s2BreakMin
+            };
+            if (breakTotalEl) breakTotalEl.textContent = `${s1BreakMin + s2BreakMin} min`;
+            previewEl.textContent = formatMinutes(calcDayWorkedMinutes(tempShift));
+        }
+
         function openShiftModal(empId, dayKey) {
             const emp = state.employees.find(e => e.id === empId);
             const dayObj = DAYS.find(d => d.key === dayKey);
@@ -1561,42 +1318,72 @@
             document.getElementById('modal-shift-subtitle').textContent = `${emp.name} • ${dayObj.label} ${dayObj.date}`;
             const current = state.shifts[empId]?.[dayKey] || { type: 'RH' };
             document.getElementById('shift-type-select').value = current.type || 'RH';
+            document.getElementById('shift-s1-start').value = current.s1Start || '09:00';
+            document.getElementById('shift-s1-end').value = current.s1End || '17:00';
+            document.getElementById('shift-s1-break-min').value = current.s1BreakMin !== undefined ? current.s1BreakMin : (current.breakMin || 0);
+            document.getElementById('shift-has-s2').checked = Boolean(current.hasS2);
+            document.getElementById('shift-s2-start').value = current.s2Start || '18:30';
+            document.getElementById('shift-s2-end').value = current.s2End || '22:30';
+            document.getElementById('shift-s2-break-min').value = current.s2BreakMin !== undefined ? current.s2BreakMin : 0;
+            document.getElementById('shift-note-input').value = current.note || '';
+            toggleShiftWorkFields();
+            toggleShiftS2Fields();
+            updateShiftModalTotalPreview();
             const m = document.getElementById('shift-modal');
             m.classList.remove('hidden');
             m.classList.add('flex');
         }
 
         function applyQuickShiftPreset(preset) {
-            const { empId, dayKey } = editingShiftTarget;
-            if (!empId || !dayKey) return;
-            state.shifts[empId] = state.shifts[empId] || {};
             const presets = {
-                MIDI: { type: 'WORK', s1Start: '10:00', s1End: '15:00', hasS2: false, breakMin: 0 },
-                SOIR: { type: 'WORK', s1Start: '18:00', s1End: '23:00', hasS2: false, breakMin: 0 },
-                COUPURE: { type: 'WORK', s1Start: '10:30', s1End: '15:00', hasS2: true, s2Start: '18:30', s2End: '22:30', breakMin: 0 },
-                JOURNEE: { type: 'WORK', s1Start: '09:00', s1End: '17:00', hasS2: false, breakMin: 45 },
+                MIDI: { type: 'WORK', s1Start: '10:00', s1End: '15:00', s1BreakMin: 0, hasS2: false, s2BreakMin: 0 },
+                SOIR: { type: 'WORK', s1Start: '18:00', s1End: '23:00', s1BreakMin: 0, hasS2: false, s2BreakMin: 0 },
+                COUPURE: { type: 'WORK', s1Start: '10:30', s1End: '15:00', s1BreakMin: 0, hasS2: true, s2Start: '18:30', s2End: '22:30', s2BreakMin: 0 },
+                JOURNEE: { type: 'WORK', s1Start: '09:00', s1End: '17:00', s1BreakMin: 45, hasS2: false, s2BreakMin: 0 },
                 CFA: { type: 'CFA', note: 'Formation / CFA' },
                 RH: { type: 'RH' }
             };
-            state.shifts[empId][dayKey] = presets[preset] || { type: 'RH' };
-            saveCurrentTenantState();
-            closeShiftModal();
-            renderAllManager();
-            showToast('Créneau mis à jour !', 'success');
+            const p = presets[preset] || { type: 'RH' };
+            document.getElementById('shift-type-select').value = p.type;
+            if (p.type === 'WORK') {
+                document.getElementById('shift-s1-start').value = p.s1Start;
+                document.getElementById('shift-s1-end').value = p.s1End;
+                document.getElementById('shift-s1-break-min').value = p.s1BreakMin || 0;
+                document.getElementById('shift-has-s2').checked = Boolean(p.hasS2);
+                if (p.s2Start) document.getElementById('shift-s2-start').value = p.s2Start;
+                if (p.s2End) document.getElementById('shift-s2-end').value = p.s2End;
+                document.getElementById('shift-s2-break-min').value = p.s2BreakMin || 0;
+            }
+            if (p.note !== undefined) document.getElementById('shift-note-input').value = p.note;
+            toggleShiftWorkFields();
+            toggleShiftS2Fields();
+            updateShiftModalTotalPreview();
         }
 
         function saveShiftModal() {
             const { empId, dayKey } = editingShiftTarget;
             if (!empId || !dayKey) return;
             const type = document.getElementById('shift-type-select').value;
+            const note = document.getElementById('shift-note-input').value.trim();
             state.shifts[empId] = state.shifts[empId] || {};
             if (type === 'WORK') {
-                const prev = state.shifts[empId][dayKey];
-                state.shifts[empId][dayKey] = (prev && prev.type === 'WORK')
-                    ? prev
-                    : { type: 'WORK', s1Start: '09:00', s1End: '17:00', hasS2: false, breakMin: 45 };
+                const hasS2 = document.getElementById('shift-has-s2').checked;
+                const s1BreakMin = Math.max(0, parseInt(document.getElementById('shift-s1-break-min').value || '0', 10) || 0);
+                const s2BreakMin = hasS2 ? Math.max(0, parseInt(document.getElementById('shift-s2-break-min').value || '0', 10) || 0) : 0;
+                state.shifts[empId][dayKey] = {
+                    type: 'WORK',
+                    s1Start: document.getElementById('shift-s1-start').value || '09:00',
+                    s1End: document.getElementById('shift-s1-end').value || '17:00',
+                    s1BreakMin,
+                    hasS2,
+                    s2Start: hasS2 ? (document.getElementById('shift-s2-start').value || '18:30') : '',
+                    s2End: hasS2 ? (document.getElementById('shift-s2-end').value || '22:30') : '',
+                    s2BreakMin,
+                    breakMin: s1BreakMin + s2BreakMin,
+                    note
+                };
             } else {
-                state.shifts[empId][dayKey] = { type };
+                state.shifts[empId][dayKey] = { type, note };
             }
             saveCurrentTenantState();
             closeShiftModal();
