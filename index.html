@@ -2269,27 +2269,11 @@
                     periodMode: 'week',
                     selectedPole: 'ALL',
                     isPublished: false,
-                    monthlyForecastCA: 35000,
-                    forecasts: { lun: 1200, mar: 1300, mer: 1400, jeu: 1500, ven: 1800, sam: 2100, dim: 900 },
-                    employees: [
-                        {
-                            id: 'emp_1', matricule: 'EMP-001', name: 'Camille Durand', initials: 'CD',
-                            email: '', phone: '', role: 'Responsable Équipe', pole: 'Équipe Principale',
-                            contractHours: 35, accessRole: 'manager', pin: '1234', loadedHourlyRate: 22.5,
-                            rcrMinutes: 0, cpDays: 5, signatureStatus: 'pending', signatureData: null, signedAt: null, signatureHash: null
-                        }
-                    ],
-                    shifts: {
-                        emp_1: {
-                            lun: { type: 'WORK', s1Start: '09:00', s1End: '17:00', hasS2: false, breakMin: 45, autoBreak: true, role: 'Responsable Équipe', note: '' },
-                            mar: { type: 'WORK', s1Start: '09:00', s1End: '17:00', hasS2: false, breakMin: 45, autoBreak: true, role: 'Responsable Équipe', note: '' },
-                            mer: { type: 'WORK', s1Start: '09:00', s1End: '17:00', hasS2: false, breakMin: 45, autoBreak: true, role: 'Responsable Équipe', note: '' },
-                            jeu: { type: 'WORK', s1Start: '09:00', s1End: '17:00', hasS2: false, breakMin: 45, autoBreak: true, role: 'Responsable Équipe', note: '' },
-                            ven: { type: 'WORK', s1Start: '09:00', s1End: '17:00', hasS2: false, breakMin: 45, autoBreak: true, role: 'Responsable Équipe', note: '' },
-                            sam: { type: 'RH' },
-                            dim: { type: 'RH' }
-                        }
-                    },
+                    monthlyForecastCA: 0,
+                    forecasts: { lun: 0, mar: 0, mer: 0, jeu: 0, ven: 0, sam: 0, dim: 0 },
+                    employees: [],
+                    shifts: {},
+                    weeks: {},
                     requests: [],
                     punchLogs: []
                 };
@@ -2960,14 +2944,21 @@
                 } else if (currentSession.tenantId === 'demo_central') {
                     localStorage.removeItem('proplan_demo_state_v1');
                 }
+                localStorage.removeItem(STORAGE_SESSION);
 
                 // Tenter la suppression de la ligne dans Supabase si configuré
-                if (supabaseClient && currentSession.tenantId) {
+                if (supabaseClient && currentSession.tenantId && currentSession.tenantId !== 'demo_central') {
                     try {
                         await supabaseClient
                             .from('proplan_tenants')
                             .delete()
                             .eq('tenant_id', currentSession.tenantId);
+                        if (currentSession.email) {
+                            await supabaseClient
+                                .from('proplan_tenants')
+                                .delete()
+                                .eq('owner_email', currentSession.email);
+                        }
                         await supabaseClient.auth.signOut();
                     } catch (sbErr) {
                         console.warn('Suppression distante Supabase non effectuée ou hors ligne:', sbErr);
@@ -2976,14 +2967,12 @@
 
                 closeAccountSettingsModal();
                 logout();
-                showToast('Votre compte client et ses données associées ont été supprimés.', 'info');
+                showToast('Votre compte client et toutes ses données ont été supprimés définitivement.', 'info');
             } catch (err) {
-                errEl.textContent = err?.message || 'Une erreur est survenue lors de la suppression du compte.';
+                errEl.textContent = err.message || 'Erreur lors de la suppression du compte.';
                 errEl.classList.remove('hidden');
             }
         }
-
-        let activeMobileModalMode = 'swap';
 
         function initMobileSelector() {
             const sel = document.getElementById('mobile-emp-select');
@@ -3313,15 +3302,14 @@
                 return;
             }
 
-            // 2. Sinon restaurer session si existante
-            const savedSession = localStorage.getItem(STORAGE_SESSION);
-            if (savedSession) {
-                try {
-                    applyAuthenticatedSession(JSON.parse(savedSession));
-                } catch (e) {
-                    localStorage.removeItem(STORAGE_SESSION);
-                }
-            }
+            // 2. Par défaut sur le lien GitHub : toujours afficher la page d'accueil / connexion
+            // On nettoie toute ancienne session résiduelle pour éviter d'ouvrir un planning préétabli
+            localStorage.removeItem(STORAGE_SESSION);
+            currentSession = null;
+            const appShell = document.getElementById('app-shell');
+            const authScreen = document.getElementById('auth-screen');
+            if (appShell) appShell.classList.add('hidden');
+            if (authScreen) authScreen.classList.remove('hidden');
         });
     </script>
 </body>
