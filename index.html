@@ -347,21 +347,254 @@
                     </div>
                 </div>
 
+                <!-- Navigation Onglets (Gérant) -->
+                <nav id="admin-nav-tabs" class="hidden items-center gap-1 bg-white/5 p-1 rounded-2xl border border-white/10">
+                    <button id="tab-manager" onclick="switchView('manager')" class="px-3.5 py-1.5 rounded-xl text-xs transition flex items-center gap-2 bg-indigo-600 text-white font-bold shadow-sm">
+                        <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i>
+                        <span>Planning</span>
+                    </button>
+                    <button id="tab-kiosk" onclick="switchView('kiosk')" class="px-3.5 py-1.5 rounded-xl text-xs transition flex items-center gap-2 text-slate-300 hover:bg-white/10">
+                        <i data-lucide="tablet" class="w-3.5 h-3.5"></i>
+                        <span>Borne</span>
+                    </button>
+                    <button id="tab-mobile" onclick="switchView('mobile')" class="px-3.5 py-1.5 rounded-xl text-xs transition flex items-center gap-2 text-slate-300 hover:bg-white/10">
+                        <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+                        <span>Mobile</span>
+                    </button>
+                </nav>
+
+                <!-- Actions droite -->
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="openAccountSettingsModal()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white transition" title="Réglages du compte">
+                        <i data-lucide="settings" class="w-4 h-4"></i>
+                    </button>
+                    <button type="button" onclick="logout()" class="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-rose-200 text-xs font-bold transition flex items-center gap-1.5">
+                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline">Déconnexion</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ================================================================= -->
+        <!-- VUE 1 : TABLEAU DE BORD GÉRANT / MANAGER & PLANNING               -->
+        <!-- ================================================================= -->
+        <main id="view-manager" class="flex-1 max-w-[1600px] w-full mx-auto p-4 sm:p-6 space-y-5">
+            <!-- Barre d'outils Planning -->
+            <div class="premium-card rounded-3xl p-4 sm:p-5 border border-slate-200/80 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-3">
+                    <div class="flex items-center bg-slate-100 rounded-2xl p-1 border border-slate-200">
+                        <button type="button" onclick="changeWeek(-1)" class="px-2.5 py-1.5 rounded-xl hover:bg-white text-slate-700 font-bold transition" title="Semaine précédente">‹</button>
+                        <span id="week-label" class="px-3 text-xs font-display font-bold text-slate-900">Semaine 51 (14/12 – 20/12)</span>
+                        <button type="button" onclick="changeWeek(1)" class="px-2.5 py-1.5 rounded-xl hover:bg-white text-slate-700 font-bold transition" title="Semaine suivante">›</button>
+                    </div>
+                    <span id="planning-status-badge" class="inline-flex items-center gap-1 text-[11px] font-bold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full">Brouillon en cours</span>
+                    <div class="hidden sm:flex items-center bg-slate-100 p-1 rounded-2xl border border-slate-200 text-xs">
+                        <button id="btn-period-week" onclick="setPlanningPeriod('week')" class="px-3 py-1.5 rounded-xl font-bold bg-white text-slate-900 shadow-sm transition">Semaine</button>
+                        <button id="btn-period-month" onclick="setPlanningPeriod('month')" class="px-3 py-1.5 rounded-xl font-medium text-slate-600 hover:text-slate-900 transition">Mois</button>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                    <button id="btn-manage-team" onclick="openTeamModal()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-bold transition flex items-center gap-1.5">
+                        <i data-lucide="users" class="w-3.5 h-3.5"></i>
+                        <span>Gérer l'Équipe</span>
+                    </button>
+                    <button id="btn-edit-ca" onclick="openForecastModal()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-bold transition">CA Prévisionnel</button>
+                    <button id="btn-export-csv" onclick="exportPayrollCSV()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-bold transition">Export CSV</button>
+                    <button onclick="openEmargementModal()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-bold transition">PDF Émargement</button>
+                    <button onclick="publishPlanning()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold shadow-sm transition">Publier &amp; Diffuser</button>
+                </div>
+            </div>
+
+            <!-- KPIs Financiers (Gérant uniquement) -->
+            <section id="gerant-kpi-section" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="premium-card rounded-3xl p-5 border border-slate-200/80">
+                    <span class="text-xs font-semibold text-slate-500">Masse Salariale Chargée</span>
+                    <div class="flex items-baseline gap-2 mt-1">
+                        <span id="kpi-payroll" class="font-display text-3xl font-extrabold text-slate-900">0 €</span>
+                        <span id="kpi-hours" class="text-xs font-semibold text-indigo-600">• 0h00</span>
+                    </div>
+                    <div class="text-[11px] text-slate-500 mt-1">Coût moyen : <b id="kpi-avg-cost">0.00 €/h</b></div>
+                </div>
+                <div class="premium-card rounded-3xl p-5 border border-slate-200/80">
+                    <span class="text-xs font-semibold text-slate-500">CA Prévisionnel Semaine</span>
+                    <div class="flex items-baseline gap-2 mt-1">
+                        <span id="kpi-revenue" class="font-display text-3xl font-extrabold text-slate-900">0 €</span>
+                    </div>
+                    <div class="text-[11px] text-slate-500 mt-1">Productivité : <b id="kpi-productivity">0 €/h</b></div>
+                </div>
+                <div class="premium-card rounded-3xl p-5 border border-slate-200/80">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-500">Ratio Masse Salariale</span>
+                        <span id="kpi-ratio-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Optimal</span>
+                    </div>
+                    <div id="kpi-ratio" class="font-display text-3xl font-extrabold text-emerald-600 mt-1">0.0 %</div>
+                    <div class="w-full h-2 bg-slate-100 rounded-full mt-2 overflow-hidden">
+                        <div id="kpi-ratio-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="premium-card rounded-3xl p-5 border border-slate-200/80">
+                    <span class="text-xs font-semibold text-slate-500">Conformité &amp; Signatures</span>
+                    <div id="kpi-signatures-count" class="font-display text-2xl font-extrabold text-slate-900 mt-1">0 / 0 signés</div>
+                    <div id="kpi-alerts-count" class="text-xs font-bold text-emerald-600 mt-1">0 alerte</div>
+                </div>
+            </section>
+
+            <!-- Filtres par service -->
+            <div id="pole-filters-container" class="flex flex-wrap items-center gap-1.5 bg-slate-100/80 p-1.5 rounded-2xl border border-slate-200/80 w-fit text-xs"></div>
+
+            <!-- Tableau Planning + Panneaux latéraux -->
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+                <div class="xl:col-span-9 premium-card rounded-3xl border border-slate-200/80 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs border-collapse">
+                            <thead id="schedule-thead" class="bg-slate-50 border-b border-slate-200"></thead>
+                            <tbody id="schedule-tbody" class="divide-y divide-slate-100"></tbody>
+                            <tfoot id="schedule-tfoot" class="bg-slate-100/90 border-t border-slate-200 font-bold"></tfoot>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="xl:col-span-3 space-y-4">
+                    <div class="premium-card rounded-3xl p-4 border border-slate-200/80 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-display font-bold text-sm text-slate-900">Signatures Semaine</h3>
+                            <span id="panel-sig-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">0/0</span>
+                        </div>
+                        <div id="weekly-signatures-list" class="space-y-2 text-xs"></div>
+                    </div>
+
+                    <div class="premium-card rounded-3xl p-4 border border-slate-200/80 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-display font-bold text-sm text-slate-900">Alertes Légales</h3>
+                            <span id="panel-alert-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">0</span>
+                        </div>
+                        <div id="legal-alerts-list" class="space-y-2 text-xs"></div>
+                    </div>
+
+                    <div class="premium-card rounded-3xl p-4 border border-slate-200/80 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-display font-bold text-sm text-slate-900">Demandes en attente</h3>
+                            <span id="pending-requests-count" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">0</span>
+                        </div>
+                        <div id="requests-list" class="space-y-2 text-xs"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- ================================================================= -->
+        <!-- VUE 2 : BORNE POINTEUSE TABLETTE                                  -->
+        <!-- ================================================================= -->
+        <section id="view-kiosk" class="hidden flex-1 bg-slate-950 text-white p-4 sm:p-8 flex items-center justify-center">
+            <div class="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-5 space-y-4">
+                    <span id="kiosk-space-badge" class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">Borne Pointeuse</span>
+                    <div id="kiosk-clock" class="font-display text-5xl sm:text-6xl font-extrabold tracking-tight text-white">00:00:00</div>
+                    <div id="kiosk-date" class="text-sm text-slate-400 capitalize"></div>
+                    <div class="pt-3 border-t border-white/10 space-y-2">
+                        <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">Derniers pointages</span>
+                        <div id="kiosk-feed-list" class="space-y-2"></div>
+                    </div>
+                    <div class="pt-2 text-[11px] text-slate-400 break-all">
+                        Lien direct tablette : <code id="kiosk-direct-url-display" class="text-indigo-300"></code>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 bg-slate-900 border border-white/10 rounded-[32px] p-6 sm:p-8 shadow-2xl">
+                    <!-- Écran saisie PIN -->
+                    <div id="kiosk-pin-screen" class="space-y-5 text-center">
+                        <h3 class="font-display font-bold text-xl">Saisissez votre code PIN</h3>
+                        <div class="flex justify-center gap-4">
+                            <span class="pin-dot w-4 h-4 rounded-full border-2 border-slate-500 transition"></span>
+                            <span class="pin-dot w-4 h-4 rounded-full border-2 border-slate-500 transition"></span>
+                            <span class="pin-dot w-4 h-4 rounded-full border-2 border-slate-500 transition"></span>
+                            <span class="pin-dot w-4 h-4 rounded-full border-2 border-slate-500 transition"></span>
+                        </div>
+                        <p id="kiosk-pin-error" class="text-xs text-rose-400 font-semibold h-4"></p>
+                        <div class="grid grid-cols-3 gap-3 max-w-xs mx-auto">
+                            <button type="button" onclick="kioskPress('1')" class="h-14 rounded-2xl bg-white/5 hover:bg-white/15 font-display text-xl font-bold transition">1</button>
+                            <button type="button" onclick="kioskPress('2')" class="h-14 rounded-2xl bg-white/5 hover:bg-white/15 font-display text-xl font-bold transition">2</button>
+                            <button type="button" onclick="kioskPress('3')" class="h-14 rounded-2xl bg-white/5 hover:bg-white/15 font-display text-xl font-bold transition">3</button>
+                            <button type="button" onclick="kioskPress('4')" class="h-14 rounded-2xl bg-white/5 hover:bg-white/15 font-display text-xl font-bold transition">4</button>
+                            <button type="button" onclick="kioskPress('5')" class="h-14 rounded-2xl bg-white/5 hover:bg-white/15 font-display text-xl font-bold transition">5</button>
+                            <button type="button" onclick="kioskPress('6')" class="h-14 rounded-2xl bg-white/5 hover:bg-white/15 font-display text-xl font-bold transition">6</button>
+                            <button type="button" onclick="kioskPress('7')" class="h-14 rounded-2xl bg-white/5 hover:bg-white/15 font-display text-xl font-bold transition">7</button>
+                            <button type="button" onclick="kioskPress('8')" class="h-14 rounded-2xl bg-white/5 hover:bg-white/15 font-display text-xl font-bold transition">8</button>
+                            <button type="button" onclick="kioskPress('9')" class="h-14 rounded-2xl bg-white/5 hover:bg-white/15 font-display text-xl font-bold transition">9</button>
+                            <button type="button" onclick="kioskClear()" class="h-14 rounded-2xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs font-bold transition">Effacer</button>
+                            <button type="button" onclick="kioskPress('0')" class="h-14 rounded-2xl bg-white/5 hover:bg-white/15 font-display text-xl font-bold transition">0</button>
+                            <button type="button" onclick="kioskValidatePin()" class="h-14 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">OK</button>
+                        </div>
+                    </div>
+
+                    <!-- Écran salarié connecté sur borne -->
+                    <div id="kiosk-employee-screen" class="hidden space-y-5 text-center">
+                        <div class="flex flex-col items-center gap-2">
+                            <div id="kiosk-emp-avatar" class="w-16 h-16 rounded-2xl bg-indigo-600 font-display text-2xl font-extrabold flex items-center justify-center"></div>
+                            <h3 id="kiosk-emp-name" class="font-display font-bold text-xl"></h3>
+                            <p id="kiosk-emp-role" class="text-xs text-slate-400"></p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button type="button" onclick="recordPunch('Arrivée / Prise de poste', 'emerald')" class="py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 font-bold text-sm transition">Arrivée</button>
+                            <button type="button" onclick="recordPunch('Départ / Fin de poste', 'rose')" class="py-4 rounded-2xl bg-rose-600 hover:bg-rose-500 font-bold text-sm transition">Départ</button>
+                            <button type="button" onclick="recordPunch('Début de pause', 'amber')" class="py-3.5 rounded-2xl bg-amber-600 hover:bg-amber-500 font-bold text-sm transition">Début Pause</button>
+                            <button type="button" onclick="recordPunch('Retour de pause', 'indigo')" class="py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 font-bold text-sm transition">Fin Pause</button>
+                        </div>
+                        <button type="button" onclick="openKioskSignatureModal()" class="w-full py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-xs font-bold transition">Signer mon relevé d'heures</button>
+                        <button type="button" onclick="kioskLogout()" class="text-xs text-slate-400 hover:text-white underline">Annuler / Changer de salarié</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- VUE 3 : APPLICATION MOBILE SALARIÉ                                -->
+        <!-- ================================================================= -->
+        <section id="view-mobile" class="hidden flex-1 py-8 px-4 flex flex-col items-center justify-center gap-4">
+            <div id="mobile-emp-selector-box" class="flex items-center gap-2 text-xs bg-white px-4 py-2 rounded-2xl border border-slate-200 shadow-sm">
+                <span class="font-bold text-slate-600">Salarié affiché :</span>
+                <select id="mobile-emp-select" onchange="renderMobileApp()" class="font-bold text-indigo-700 bg-transparent focus:outline-none"></select>
+            </div>
+
+            <div class="w-full max-w-[390px] h-[720px] bg-slate-50 rounded-[44px] phone-frame flex flex-col overflow-hidden">
+                <!-- En-tête mobile salarié -->
+                <div class="bg-slate-950 text-white p-5 pt-7 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div id="mob-emp-avatar" class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-indigo-500 to-violet-500 font-display font-bold flex items-center justify-center text-sm"></div>
+                        <div>
+                            <h3 id="mob-emp-name" class="font-display font-bold text-base leading-tight"></h3>
+                            <span id="mob-emp-badge" class="text-[11px] text-slate-400"></span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 text-center text-[10px]">
+                        <div class="p-2 rounded-xl bg-white/10">
+                            <span class="text-slate-400 block">Heures</span>
+                            <b id="mob-hours" class="text-xs text-white">0h00</b>
+                        </div>
+                        <div class="p-2 rounded-xl bg-white/10">
+                            <span class="text-slate-400 block">Récup (RCR)</span>
+                            <b id="mob-rcr" class="text-xs text-emerald-400">+0h00</b>
+                        </div>
+                        <div class="p-2 rounded-xl bg-white/10">
+                            <span class="text-slate-400 block">Solde CP</span>
+                            <b id="mob-cp" class="text-xs text-amber-300">0 j</b>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Contenu Onglet 1 : Mon Planning -->
                 <div id="mob-tab-planning-content" class="flex-1 overflow-y-auto p-4 space-y-3">
-                    <!-- Bannière Signature en attente -->
                     <div id="mob-sign-banner" onclick="switchMobileTab('sign')" class="cursor-pointer p-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-xs flex items-center justify-between shadow-md">
                         <div>
                             <span class="font-bold block">Relevé Semaine 51 prêt</span>
                             <span class="text-[11px] text-indigo-100">Vérifier et signer électroniquement</span>
-                <button onclick="closeAccountSettingsModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 text-lg leading-none">×</button>
-            </div>
-                        <span class="px-2.5 py-1 rounded-xl bg-white/20 font-bold">Signer </span>
-                <button onclick="closeSharePlanningModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-200 text-lg leading-none">×</button>
-            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-xl bg-white/20 font-bold">Signer</span>
+                    </div>
 
                     <div class="grid grid-cols-2 gap-2">
-                        <button onclick="openMobileActionModal('swap')" class="py-2.5 px-3 rounded-2xl bg-white border border-slate-200 text-xs font-bold text-slate-800 hover:bg-slate-50 transition"> Échanger un shift</button>
+                        <button onclick="openMobileActionModal('swap')" class="py-2.5 px-3 rounded-2xl bg-white border border-slate-200 text-xs font-bold text-slate-800 hover:bg-slate-50 transition">Échanger un shift</button>
                         <button onclick="openMobileActionModal('leave')" class="py-2.5 px-3 rounded-2xl bg-white border border-slate-200 text-xs font-bold text-slate-800 hover:bg-slate-50 transition">+ Poser Congé / RCR</button>
                     </div>
 
@@ -387,7 +620,6 @@
                         <code id="mob-sig-hash-preview" class="text-[9px] font-mono text-slate-700 break-all"></code>
                     </div>
 
-                    <!-- Zone Formulaire Signature -->
                     <div id="mob-sig-form-zone" class="space-y-3">
                         <label class="flex items-start gap-2 text-[11px] text-slate-700 cursor-pointer">
                             <input type="checkbox" id="mob-sig-certify-cb" class="mt-0.5 rounded text-indigo-600">
@@ -398,7 +630,7 @@
                         </div>
                         <div class="flex gap-2">
                             <button onclick="clearMobileSigCanvas()" class="px-3 py-2 rounded-xl border border-slate-300 text-slate-600 font-bold">Effacer</button>
-                            <button onclick="submitMobileWeeklySignature()" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Valider & Signer</button>
+                            <button onclick="submitMobileWeeklySignature()" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Valider &amp; Signer</button>
                         </div>
                         <button onclick="toggleMobileContestBox()" class="w-full text-center text-[11px] font-semibold text-rose-600 hover:underline">Signaler une erreur sur mes heures</button>
                         <div id="mob-contest-box" class="hidden space-y-2 p-3 rounded-2xl bg-rose-50 border border-rose-200">
@@ -407,9 +639,8 @@
                         </div>
                     </div>
 
-                    <!-- Zone Déjà Signée -->
                     <div id="mob-sig-locked-zone" class="hidden p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2 text-center">
-                        <span class="text-xs font-bold text-emerald-800 block"> Relevé signé & verrouillé</span>
+                        <span class="text-xs font-bold text-emerald-800 block">Relevé signé &amp; verrouillé</span>
                         <img id="mob-sig-locked-img" alt="Signature" class="h-14 mx-auto object-contain bg-white rounded-xl p-1 border border-emerald-200">
                         <div id="mob-sig-locked-date" class="text-[10px] text-emerald-700 font-semibold"></div>
                         <code id="mob-sig-locked-hash" class="block text-[9px] font-mono text-slate-500 break-all"></code>
@@ -426,7 +657,38 @@
                         <span id="mob-nav-sign-dot" class="w-2 h-2 rounded-full bg-rose-500 absolute -top-0.5 right-2"></span>
                         <i data-lucide="pen-tool" class="w-4 h-4"></i>
                         <span>Signer sem.</span>
-                    <button onclick="closeEmargementModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-200 text-lg leading-none">×</button>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODALE : RÉGLAGES DU COMPTE CLIENT & SUPPRESSION DE COMPTE            -->
+    <!-- ===================================================================== -->
+    <div id="account-settings-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-5 text-xs">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div>
+                    <h3 class="font-display font-bold text-base text-slate-900">Réglages du Compte Client</h3>
+                    <p class="text-[11px] text-slate-500">Informations de votre établissement et gestion de votre compte.</p>
+                </div>
+                <button type="button" onclick="closeAccountSettingsModal()" class="w-8 h-8 rounded-xl text-slate-400 hover:bg-slate-100 text-lg leading-none flex items-center justify-center">×</button>
+            </div>
+
+            <!-- Informations du compte actif -->
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                <div class="flex items-center justify-between">
+                    <span class="font-semibold text-slate-500">Établissement / Espace :</span>
+                    <span id="acc-settings-company" class="font-bold text-slate-900">—</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="font-semibold text-slate-500">Email connecté :</span>
+                    <span id="acc-settings-email" class="font-bold text-slate-900">—</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="font-semibold text-slate-500">Profil / Rôle :</span>
+                    <span id="acc-settings-role" class="font-bold text-indigo-700 uppercase">—</span>
                 </div>
             </div>
         </section>
@@ -914,7 +1176,48 @@
         // -------------------------------------------------------------------------
         // MOTEUR PRINCIPAL MANAGER & PLANNING
         // -------------------------------------------------------------------------
+        const BASE_WEEK_START = new Date(2026, 11, 14); // Lundi 14 décembre 2026 (Semaine 51)
+
+        function getWeekDays(offset = 0) {
+            const labels = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+            const keys = ['lun', 'mar', 'mer', 'jeu', 'ven', 'sam', 'dim'];
+            const start = new Date(BASE_WEEK_START);
+            start.setDate(start.getDate() + (offset * 7));
+            return keys.map((key, idx) => {
+                const d = new Date(start);
+                d.setDate(start.getDate() + idx);
+                const dd = String(d.getDate()).padStart(2, '0');
+                const mm = String(d.getMonth() + 1).padStart(2, '0');
+                return { key, label: labels[idx], date: `${dd}/${mm}`, fullDate: d };
+            });
+        }
+
+        function ensureCurrentWeekBucket() {
+            const offset = state.weekOffset || 0;
+            const weekKey = `w_${offset}`;
+            state.weeks = state.weeks || {};
+            if (!state.weeks[weekKey]) {
+                // La semaine 0 reprend les shifts existants pour ne rien perdre
+                if (offset === 0 && state.shifts) {
+                    state.weeks[weekKey] = JSON.parse(JSON.stringify(state.shifts));
+                } else {
+                    const emptyWeek = {};
+                    (state.employees || []).forEach(emp => {
+                        emptyWeek[emp.id] = {};
+                        ['lun', 'mar', 'mer', 'jeu', 'ven', 'sam', 'dim'].forEach(k => {
+                            emptyWeek[emp.id][k] = { type: 'RH' };
+                        });
+                    });
+                    state.weeks[weekKey] = emptyWeek;
+                }
+            }
+            // Pointer state.shifts sur la semaine active pour compatibilité totale
+            state.shifts = state.weeks[weekKey];
+            return state.shifts;
+        }
+
         function renderAllManager() {
+            ensureCurrentWeekBucket();
             renderPoleFilters();
             renderScheduleTable();
             renderKPIs();
@@ -936,6 +1239,8 @@
             const mBtn = document.getElementById('btn-period-month');
             const weekLbl = document.getElementById('week-label');
             const statusBadge = document.getElementById('planning-status-badge');
+            const days = getWeekDays(state.weekOffset || 0);
+            const rangeText = `${days[0].date} – ${days[6].date}`;
             if (wBtn && mBtn) {
                 wBtn.className = state.periodMode !== 'month'
                     ? 'px-3 py-1.5 rounded-xl font-bold bg-white text-slate-900 shadow-sm transition'
@@ -947,7 +1252,7 @@
             if (weekLbl) {
                 weekLbl.textContent = state.periodMode === 'month'
                     ? 'Décembre 2026 • Synthèse Mensuelle'
-                    : `Semaine ${51 + (state.weekOffset || 0)} • Planning Équipe`;
+                    : `Semaine ${51 + (state.weekOffset || 0)} (${rangeText})`;
             }
             if (statusBadge) {
                 statusBadge.textContent = state.isPublished ? ' Planning publié' : 'Brouillon en cours';
@@ -959,8 +1264,11 @@
 
         function changeWeek(delta) {
             state.weekOffset = (state.weekOffset || 0) + delta;
+            ensureCurrentWeekBucket();
             saveCurrentTenantState();
             renderAllManager();
+            const days = getWeekDays(state.weekOffset || 0);
+            showToast(`Semaine ${51 + (state.weekOffset || 0)} (${days[0].date} au ${days[6].date})`, 'info');
         }
 
         function renderPoleFilters() {
@@ -990,10 +1298,11 @@
             const tfoot = document.getElementById('schedule-tfoot');
             if (!thead || !tbody || !tfoot) return;
 
+            const days = getWeekDays(state.weekOffset || 0);
             const emps = getFilteredEmployees();
             thead.innerHTML = `
                 <th class="p-3.5 font-display font-bold text-slate-700 min-w-[180px] sticky left-0 bg-slate-50 z-10 border-r border-slate-200/80">Collaborateur</th>
-                ${DAYS.map(d => `
+                ${days.map(d => `
                     <th class="p-3 text-center font-display font-bold text-slate-700 min-w-[115px] border-r border-slate-200/60">
                         <div>${d.label}</div>
                         <div class="text-[10px] font-medium text-slate-400">${d.date}</div>
@@ -1009,12 +1318,12 @@
             }
 
             const dayTotals = {};
-            DAYS.forEach(d => dayTotals[d.key] = 0);
+            days.forEach(d => dayTotals[d.key] = 0);
             let grandTotalMin = 0;
 
             tbody.innerHTML = emps.map(emp => {
                 let empTotalMin = 0;
-                const cells = DAYS.map(d => {
+                const cells = days.map(d => {
                     const sh = state.shifts[emp.id]?.[d.key] || { type: 'RH' };
                     const mins = calcDayWorkedMinutes(sh);
                     empTotalMin += mins;
@@ -1068,7 +1377,7 @@
             tfoot.innerHTML = `
                 <tr>
                     <td class="p-3 text-slate-700 sticky left-0 bg-slate-100/90 z-10 border-r border-slate-200">Total heures / jour</td>
-                    ${DAYS.map(d => `<td class="p-3 text-center text-slate-800 border-r border-slate-200/60">${formatMinutes(dayTotals[d.key])}</td>`).join('')}
+                    ${days.map(d => `<td class="p-3 text-center text-slate-800 border-r border-slate-200/60">${formatMinutes(dayTotals[d.key])}</td>`).join('')}
                     <td class="p-3 text-center text-indigo-700 font-display">${formatMinutes(grandTotalMin)}</td>
                 </tr>
             `;
@@ -1312,11 +1621,11 @@
 
         function openShiftModal(empId, dayKey) {
             const emp = state.employees.find(e => e.id === empId);
-            const dayObj = DAYS.find(d => d.key === dayKey);
+            const days = getWeekDays(state.weekOffset || 0);
+            const dayObj = days.find(d => d.key === dayKey);
             if (!emp || !dayObj) return;
             editingShiftTarget = { empId, dayKey };
-            document.getElementById('modal-shift-subtitle').textContent = `${emp.name} • ${dayObj.label} ${dayObj.date}`;
-            const current = state.shifts[empId]?.[dayKey] || { type: 'RH' };
+            document.getElementById('modal-shift-subtitle').textContent = `${emp.name} • ${dayObj.label} ${dayObj.date} (Sem. ${51 + (state.weekOffset || 0)})`;
             document.getElementById('shift-type-select').value = current.type || 'RH';
             document.getElementById('shift-s1-start').value = current.s1Start || '09:00';
             document.getElementById('shift-s1-end').value = current.s1End || '17:00';
@@ -1363,6 +1672,7 @@
         function saveShiftModal() {
             const { empId, dayKey } = editingShiftTarget;
             if (!empId || !dayKey) return;
+            ensureCurrentWeekBucket();
             const type = document.getElementById('shift-type-select').value;
             const note = document.getElementById('shift-note-input').value.trim();
             state.shifts[empId] = state.shifts[empId] || {};
@@ -2569,32 +2879,31 @@
 
             // Cloisonnement strict des 3 niveaux d'accès
             if (gerant) {
-                adminNavTabs.classList.remove('hidden');
-                adminNavTabs.classList.add('flex');
-                gerantKpiSection.classList.remove('hidden');
+                if (adminNavTabs) { adminNavTabs.classList.remove('hidden'); adminNavTabs.classList.add('flex'); }
+                if (gerantKpiSection) gerantKpiSection.classList.remove('hidden');
                 if (btnEditCa) btnEditCa.classList.remove('hidden');
-                btnManageTeam.classList.remove('hidden');
-                btnExportCsv.classList.remove('hidden');
+                if (btnManageTeam) btnManageTeam.classList.remove('hidden');
+                if (btnExportCsv) btnExportCsv.classList.remove('hidden');
                 if (headerPlanBtn) headerPlanBtn.classList.remove('hidden');
-                mobileSelectorBox.classList.remove('hidden');
+                if (mobileSelectorBox) mobileSelectorBox.classList.remove('hidden');
                 switchView('manager');
             } else if (session.role === 'manager') {
-                adminNavTabs.classList.add('hidden');
-                gerantKpiSection.classList.add('hidden');
+                if (adminNavTabs) adminNavTabs.classList.add('hidden');
+                if (gerantKpiSection) gerantKpiSection.classList.add('hidden');
                 if (btnEditCa) btnEditCa.classList.add('hidden');
-                btnManageTeam.classList.add('hidden');
-                btnExportCsv.classList.add('hidden');
+                if (btnManageTeam) btnManageTeam.classList.add('hidden');
+                if (btnExportCsv) btnExportCsv.classList.add('hidden');
                 if (headerPlanBtn) headerPlanBtn.classList.add('hidden');
                 switchView('manager');
             } else if (session.role === 'tablette') {
-                adminNavTabs.classList.add('hidden');
+                if (adminNavTabs) adminNavTabs.classList.add('hidden');
                 if (headerPlanBtn) headerPlanBtn.classList.add('hidden');
                 switchView('kiosk');
             } else {
                 // Salarié : accès uniquement à son propre planning mobile
-                adminNavTabs.classList.add('hidden');
+                if (adminNavTabs) adminNavTabs.classList.add('hidden');
                 if (headerPlanBtn) headerPlanBtn.classList.add('hidden');
-                mobileSelectorBox.classList.add('hidden');
+                if (mobileSelectorBox) mobileSelectorBox.classList.add('hidden');
                 const sel = document.getElementById('mobile-emp-select');
                 if (sel && session.employeId) sel.value = session.employeId;
                 switchView('mobile');
